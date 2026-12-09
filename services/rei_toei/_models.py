@@ -193,9 +193,15 @@ class ValidationResult:
 
 @dataclass
 class ExecutionResult:
-    """Result of Strudel pattern execution"""
+    """Result of Strudel pattern execution."""
     success: bool
     pattern_id: str
     message: str
     error: Optional[str] = None
     execution_time_ms: Optional[int] = None
+    # Legacy constructors may omit these fields. No inferred outcome is supplied.
+    outcome: Optional[str] = None
+    attempt_id: Optional[str] = None
+    code_sha256: Optional[str] = None
+    substituted: bool = False
+    transport: Optional[str] = None

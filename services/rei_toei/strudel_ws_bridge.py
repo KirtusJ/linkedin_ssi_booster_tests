@@ -36,43 +36,42 @@ def _json_response(payload: Dict[str, Any]) -> str:
 
 async def _handle_message(raw_message: str) -> str:
     started = time.time()
-
     try:
         payload = json.loads(raw_message)
     except json.JSONDecodeError as exc:
         return _json_response({"status": "error", "error": f"invalid_json: {exc}"})
-
+    if not isinstance(payload, dict):
+        return _json_response({"status": "error", "error": "invalid_payload"})
     msg_type = str(payload.get("type", "")).strip().lower()
     if msg_type == "ping":
         return _json_response({"status": "ok", "type": "pong"})
-
     if msg_type != "eval":
         return _json_response({"status": "error", "error": f"unsupported_type: {msg_type or 'missing'}"})
-
     code = payload.get("code")
     if not isinstance(code, str) or not code.strip():
         return _json_response({"status": "error", "error": "missing_code"})
-
-    ok = await asyncio.to_thread(send_to_strudel_mcp, code)
+    metadata = payload.get("metadata", {})
+    if not isinstance(metadata, dict):
+        return _json_response({"status": "error", "error": "invalid_metadata"})
+    # Old clients may omit the attempt fields. For bound requests verify the
+    # exact received code before dispatch; this is not authentication or deduplication.
+    if "attempt_id" in metadata or "code_sha256" in metadata:
+        import hashlib
+        attempt = metadata.get("attempt_id")
+        digest = hashlib.sha256(code.encode("utf-8")).hexdigest()
+        if not isinstance(attempt, str) or not attempt or metadata.get("code_sha256") != digest:
+            return _json_response({"status": "error", "error": "invalid_attempt_binding", "metadata": metadata})
+    try:
+        ok = await asyncio.to_thread(send_to_strudel_mcp, code)
+    except Exception:
+        logger.exception("Strudel MCP helper raised; effect may be unknown")
+        ok = False
     elapsed_ms = int((time.time() - started) * 1000)
-
-    if not ok:
-        return _json_response(
-            {
-                "status": "error",
-                "error": "mcp_execution_failed",
-                "elapsed_ms": elapsed_ms,
-            }
-        )
-
-    return _json_response(
-        {
-            "status": "ok",
-            "transport": "mcp-stdio",
-            "elapsed_ms": elapsed_ms,
-            "metadata": payload.get("metadata", {}),
-        }
-    )
+    if ok is not True:
+        return _json_response({"status": "error", "error": "mcp_execution_failed",
+                               "elapsed_ms": elapsed_ms, "metadata": metadata})
+    return _json_response({"status": "ok", "transport": "mcp-stdio",
+                           "elapsed_ms": elapsed_ms, "metadata": metadata})
 
 
 async def _connection_handler(websocket: Any) -> None:

@@ -142,12 +142,8 @@ async def handle_rei_generate_strudel(args, ai, rei_config: ReiToeiConfig) -> No
         try:
             # execute_strudel_pattern takes a StrudelPattern object
             result = await execute_strudel_pattern(strudel_pattern)
-            if result.success:
-                print(str(Fore.GREEN) + "\u2705  Pattern executing in Strudel!" + str(Style.RESET_ALL))
-                if result.message:
-                    print(str(Fore.CYAN) + f"   {result.message}" + str(Style.RESET_ALL))
-            else:
-                print(str(Fore.YELLOW) + f"\u26a0\ufe0f  Execution failed: {result.error}" + str(Style.RESET_ALL))
+            color = Fore.GREEN if result.success else Fore.YELLOW
+            print(str(color) + f"   {result.message}" + str(Style.RESET_ALL))
         except Exception as _exec_err:
             print(
                 str(Fore.YELLOW)

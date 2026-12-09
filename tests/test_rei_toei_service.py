@@ -3349,7 +3349,11 @@ def test_execute_strudel_pattern_success():
         # Create async mock for websocket
         mock_ws = AsyncMock()
         mock_ws.send = AsyncMock()
-        mock_ws.recv = AsyncMock(return_value='{"status": "ok"}')
+        async def receive_ack():
+            request = json.loads(mock_ws.send.call_args.args[0])
+            return json.dumps({"status": "ok", "transport": "mcp-stdio",
+                               "metadata": request["metadata"]})
+        mock_ws.recv = AsyncMock(side_effect=receive_ack)
         
         # Create async context manager
         mock_connect.return_value.__aenter__ = AsyncMock(return_value=mock_ws)
@@ -3361,7 +3365,9 @@ def test_execute_strudel_pattern_success():
     assert isinstance(result, ExecutionResult)
     assert result.success is True
     assert result.pattern_id == "pat_001"
-    assert "successfully" in result.message.lower()
+    assert result.outcome == "acknowledged"
+    assert result.transport == "websocket"
+    assert "playback not observed" in result.message.lower()
     assert result.error is None
 
 

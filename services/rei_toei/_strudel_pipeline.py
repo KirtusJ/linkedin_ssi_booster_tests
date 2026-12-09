@@ -434,165 +434,113 @@ def validate_strudel_syntax(strudel_code: str) -> "ValidationResult":
 
 
 async def execute_strudel_pattern(
-    pattern: "StrudelPattern",
-    websocket_url: Optional[str] = None
+    pattern: "StrudelPattern", websocket_url: Optional[str] = None
 ) -> "ExecutionResult":
-    """
-    Execute a Strudel pattern.
+    """Report an attributable backend acknowledgment, not observed playback.
 
-    Execution strategy:
-    1) Try WebSocket bridge at STRUDEL_WS_URL (default ws://localhost:4321)
-    2) Fallback to stdio MCP flow via agents/strudel_mcp_agent.py helper
-    
-    Args:
-        pattern: The StrudelPattern to execute
-        websocket_url: Optional WebSocket URL (defaults to STRUDEL_WS_URL env var)
-        
-    Returns:
-        ExecutionResult: Execution result with success status and timing
-        
-    Raises:
-        Exception: Raised internally and converted into ExecutionResult failure
+    Only fall back to stdio if WebSocket dispatch has not begun. A send error,
+    timeout, or lost reply after that boundary leaves the effect unknown.
     """
     import asyncio
+    import hashlib
+    import math
+    import uuid
     from services.rei_toei._models import ExecutionResult
-    
-    logger.info(f"Executing Strudel pattern: {pattern.pattern_id}")
-    
-    # Get WebSocket URL from env or use default.
-    # Set STRUDEL_WS_URL to empty/off/none/disabled to skip WS and use MCP stdio directly.
+
     if websocket_url is None:
         websocket_url = os.getenv("STRUDEL_WS_URL", "ws://localhost:4321")
-
     ws_disabled = str(websocket_url).strip().lower() in {"", "off", "none", "disabled"}
+    code = pattern.strudel_code
+    substituted = bool(_find_runtime_invalid_constructs(code))
+    if substituted:
+        code = _get_safe_audible_fallback_pattern()
+    attempt_id = str(uuid.uuid4())
+    code_digest = hashlib.sha256(code.encode("utf-8")).hexdigest()
+    started = time.monotonic()
 
-    if ws_disabled:
-        websocket_error = "WebSocket execution disabled by STRUDEL_WS_URL"
-        logger.info("%s; using stdio MCP execution", websocket_error)
-    else:
-        logger.debug(f"Connecting to Strudel WebSocket bridge at {websocket_url}")
-    
-    exec_code = pattern.strudel_code
-    runtime_issues = _find_runtime_invalid_constructs(exec_code)
-    used_safe_fallback = False
-    if runtime_issues:
-        exec_code = _get_safe_audible_fallback_pattern()
-        used_safe_fallback = True
-        logger.warning(
-            "Pattern %s contains runtime-invalid constructs (%s); "
-            "executing safe audible fallback pattern instead",
-            pattern.pattern_id,
-            "; ".join(runtime_issues),
+    def result(outcome, transport, detail=None):
+        success = outcome == "acknowledged"
+        subject = "safe fallback pattern" if substituted else "requested pattern"
+        message = (
+            f"Backend acknowledged {subject} via {transport}; playback not observed"
+            if success else f"{subject.capitalize()}: {detail}"
+        )
+        return ExecutionResult(
+            success=success, pattern_id=pattern.pattern_id, message=message,
+            error=None if success else detail,
+            execution_time_ms=int((time.monotonic() - started) * 1000),
+            outcome=outcome, attempt_id=attempt_id, code_sha256=code_digest,
+            substituted=substituted, transport=transport,
         )
 
-    # Build WebSocket payload
-    payload = {
-        "type": "eval",
-        "code": exec_code,
-        "metadata": {
-            "pattern_id": pattern.pattern_id,
-            "title": pattern.title,
-            "theme": pattern.theme,
-            "bpm": pattern.bpm,
-            "duration_bars": pattern.duration_bars,
-            "generated_at": pattern.generated_at
-        }
+    metadata = {
+        "pattern_id": pattern.pattern_id,
+        "attempt_id": attempt_id,
+        "code_sha256": code_digest,
+        "title": pattern.title,
+        "theme": pattern.theme,
+        "bpm": pattern.bpm,
+        "duration_bars": pattern.duration_bars,
+        "generated_at": pattern.generated_at,
     }
-    
-    start_time = time.time()
-    
-    websocket_error: Optional[str] = None
-
+    dispatch_started = False
+    observed = None
+    pre_dispatch_error = None
     if not ws_disabled:
+        # The bridge invokes a potentially slow MCP flow (including an audio
+        # hold), so a five-second timeout cannot establish normal failure.
         try:
-            # Import websockets for WebSocket connection
+            ack_timeout = float(os.getenv("STRUDEL_WS_ACK_TIMEOUT_SECONDS", "300"))
+            if not math.isfinite(ack_timeout) or ack_timeout <= 0:
+                raise ValueError("expected a finite positive number")
+        except ValueError as exc:
+            return result("not_dispatched", "websocket", f"Invalid acknowledgment timeout: {exc}")
+        try:
             import websockets
-            
-            # websockets>=12 uses open_timeout/close_timeout (not timeout).
-            async with websockets.connect(
-                websocket_url,
-                open_timeout=10,
-                close_timeout=5,
-            ) as websocket:
-                # Send payload
-                await websocket.send(json.dumps(payload))
-                logger.debug("Sent pattern code to Strudel WebSocket bridge")
-                
-                # Wait for acknowledgment (optional, with timeout)
-                try:
-                    response = await asyncio.wait_for(websocket.recv(), timeout=5.0)
-                    response_data = json.loads(response)
-                    logger.debug(f"Received response: {response_data}")
-                except asyncio.TimeoutError:
-                    logger.debug("No response from Strudel server (expected for one-way eval)")
-                    response_data = {"status": "sent"}
-            
-            elapsed_ms = int((time.time() - start_time) * 1000)
-            
-            result = ExecutionResult(
-                success=True,
-                pattern_id=pattern.pattern_id,
-                message=(
-                    f"Pattern executed successfully via WebSocket bridge ({elapsed_ms}ms)"
-                    if not used_safe_fallback
-                    else f"Pattern executed via safe fallback through WebSocket bridge ({elapsed_ms}ms)"
-                ),
-                error=None,
-                execution_time_ms=elapsed_ms
-            )
-            
-            logger.info(f"Pattern execution successful: {pattern.pattern_id} ({elapsed_ms}ms)")
-            return result
-            
-        except Exception as e:
-            websocket_error = str(e)
-            logger.warning("WebSocket execution failed, attempting stdio MCP fallback: %s", websocket_error)
 
-    # Fallback path: call Strudel MCP over stdio helper.
+            payload = json.dumps({"type": "eval", "code": code, "metadata": metadata})
+            async with websockets.connect(websocket_url, open_timeout=10, close_timeout=5) as ws:
+                # Set before awaiting send: an exception may follow partial delivery.
+                dispatch_started = True
+                await ws.send(payload)
+                reply = json.loads(await asyncio.wait_for(ws.recv(), timeout=ack_timeout))
+                if isinstance(reply, dict) and isinstance(reply.get("metadata"), dict):
+                    binding = all(reply["metadata"].get(key) == metadata[key]
+                                  for key in ("attempt_id", "pattern_id", "code_sha256"))
+                else:
+                    binding = False
+                if binding and reply.get("status") == "ok" and reply.get("transport") == "mcp-stdio":
+                    observed = result("acknowledged", "websocket")
+                elif binding and reply.get("status") == "error":
+                    observed = result("backend_reported_error", "websocket",
+                                      f"Backend reported error: {reply.get('error', 'unspecified')}; effect may be unknown")
+                else:
+                    observed = result("unknown", "websocket", "Missing or unattributable acknowledgment; execution unknown")
+            return observed
+        except Exception as exc:
+            if observed is not None:
+                # A later socket-close failure does not erase an obtained result.
+                return observed
+            if dispatch_started:
+                return result("unknown", "websocket",
+                              f"Acknowledgment not established ({type(exc).__name__}); execution unknown")
+            pre_dispatch_error = str(exc)
+            logger.warning("WebSocket unavailable before dispatch; using stdio: %s", exc)
+
+    # Disabled WebSocket or an observed pre-dispatch failure: one direct attempt.
+    def stdio_detail(detail):
+        return f"WebSocket unavailable: {pre_dispatch_error}; {detail}" if pre_dispatch_error else detail
+
     try:
         from agents.strudel_mcp_agent import send_to_strudel_mcp
-
-        stdio_ok = await asyncio.to_thread(send_to_strudel_mcp, exec_code)
-        elapsed_ms = int((time.time() - start_time) * 1000)
-
-        if stdio_ok:
-            return ExecutionResult(
-                success=True,
-                pattern_id=pattern.pattern_id,
-                message=(
-                    f"Pattern executed successfully via stdio MCP fallback ({elapsed_ms}ms)"
-                    if not used_safe_fallback
-                    else f"Pattern executed via safe fallback through stdio MCP ({elapsed_ms}ms)"
-                ),
-                error=None,
-                execution_time_ms=elapsed_ms,
-            )
-
-        error_msg = "Failed to execute pattern via stdio MCP fallback"
-        if websocket_error:
-            error_msg = f"WebSocket failed ({websocket_error}); {error_msg}"
-
-        return ExecutionResult(
-            success=False,
-            pattern_id=pattern.pattern_id,
-            message="Pattern execution failed",
-            error=error_msg,
-            execution_time_ms=elapsed_ms,
-        )
-    except Exception as stdio_error:
-        elapsed_ms = int((time.time() - start_time) * 1000)
-        error_msg = f"Stdio MCP fallback error: {stdio_error}"
-        if websocket_error:
-            error_msg = f"WebSocket failed ({websocket_error}); {error_msg}"
-
-        logger.error(error_msg)
-        return ExecutionResult(
-            success=False,
-            pattern_id=pattern.pattern_id,
-            message="Pattern execution failed",
-            error=error_msg,
-            execution_time_ms=elapsed_ms,
-        )
+    except Exception as exc:
+        return result("not_dispatched", "stdio", stdio_detail(f"MCP helper unavailable: {exc}"))
+    try:
+        if await asyncio.to_thread(send_to_strudel_mcp, code) is True:
+            return result("acknowledged", "stdio")
+        return result("backend_reported_error", "stdio", stdio_detail("MCP helper reported failure; effect may be unknown"))
+    except Exception as exc:
+        return result("unknown", "stdio", stdio_detail(f"MCP helper raised {type(exc).__name__}; execution unknown"))
 
 
 def save_pattern_to_library(

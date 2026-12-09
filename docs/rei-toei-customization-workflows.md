@@ -344,7 +344,7 @@ Example target shape (requires code changes):
 ### Strudel Implementation Notes
 
 - Loader compatibility: `load_strudel_patterns()` supports both top-level `templates` and legacy `pattern_library`.
-- Execution transport: `execute_strudel_pattern()` attempts WebSocket first, then falls back to stdio MCP execution.
+- Execution transport: `execute_strudel_pattern()` attempts WebSocket first and falls back to stdio only before possible dispatch. The result distinguishes acknowledged, backend-reported-error, unknown, and not-dispatched outcomes. A positive acknowledgment does not verify audible playback.
 - Domain key compatibility: Strudel prompt assembly accepts either `core_functions`/`transformations` or `basic_functions`/`pattern_transformations`.
 
 ### Issue: Generated lyrics don't match persona

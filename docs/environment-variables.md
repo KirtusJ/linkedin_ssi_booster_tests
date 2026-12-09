@@ -976,6 +976,18 @@ STRUDEL_MCP_COMMAND="bash /app/scripts/strudel_mcp_patched.sh"
 # STRUDEL_MCP_COMMAND="npx -y @williamzujkowski/live-coding-music-mcp"
 ```
 
+### `STRUDEL_WS_ACK_TIMEOUT_SECONDS`
+
+Maximum time to wait for the bridge's attributable acknowledgment after dispatch. Must be finite and positive. The bridge may take longer than the playback hold because it initializes, invokes, and tears down the MCP flow.
+
+**Default:** `300` seconds (provisional, not a measured live-performance target).
+
+```bash
+STRUDEL_WS_ACK_TIMEOUT_SECONDS=300
+```
+
+A timeout or lost/malformed reply after possible dispatch means execution is unknown; the client does not retry automatically over stdio. Stdio fallback remains available before WebSocket dispatch. A positive acknowledgment is a backend success report, not proof of audible playback.
+
 ### `STRUDEL_PLAYBACK_HOLD_SECONDS`
 
 How long the MCP subprocess stays alive after `playback` is triggered, so audio has time to become audible before teardown.
