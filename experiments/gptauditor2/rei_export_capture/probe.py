@@ -87,6 +87,8 @@ def main():
         ('22 inconsistent source format', frame(payload.replace('84912b5ec1b9b2542ad038e3866813d26685a1d2','unknown')), None),
         ('23 mixed source line endings with bare CR', frame(payload.replace('sound(', 'sou\rnd(', 1)), None),
         ('24 completion tempo outside bounds', frame(payload.replace('147','201'),V.replace('147','201')), None),
+        ('25 actual standalone failed action retains history', normal+V.replace('export_verified','export_failed'), payload),
+        ('26 actual standalone refused action retains history', normal+V.replace('export_verified','export_refused'), payload),
     ]
     rows=[]
     for case, log, expected in cases:
@@ -96,6 +98,9 @@ def main():
     accepted, rejected = new.scan(normal+B+'partial')
     assert len(accepted)==1 and len(rejected)==1
     assert accepted[0].begin_line==1 and accepted[0].completion_line < rejected[0].begin_line
+    for action in ('export_failed', 'export_refused'):
+        a, r = new.scan(normal+V.replace('export_verified',action))
+        assert len(a)==1 and len(r)==1 and r[0].begin_line==r[0].end_line
     # The v1 guest record supplies no attempt identity or expected content hash.
     # These adverse fixtures intentionally fail a stronger provenance criterion.
     altered = payload.replace('gain(0.7)', 'gain(0.9)', 1)
@@ -106,7 +111,7 @@ def main():
     # Exercise actual CLI capture and its no-overwrite behavior in a temp directory.
     with tempfile.TemporaryDirectory() as d:
         root = Path(d); log = root/'serial.log'; out = root/'new.strudel'
-        log.write_bytes((normal+B+'partial').replace('\n','\r\n').encode())
+        log.write_bytes((normal+V.replace('export_verified','export_failed')+B+'partial').replace('\n','\r\n').encode())
         cmd = [sys.executable, str(args.candidate.resolve()), str(log), str(out)]
         first = subprocess.run(cmd, capture_output=True, text=True)
         second = subprocess.run(cmd, capture_output=True, text=True)
