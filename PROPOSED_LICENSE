@@ -1,121 +1,44 @@
 # Scarlett Research & SSI Booster
-## Licence and Contribution Agreement
+## Proposed SSI Booster pilot addendum
 
-**Proposed agreement | Version 1.0 | December 8, 2026**
+**Review draft v1.1 | December 8, 2026 | Not an offer, a licence grant, or evidence of acceptance**
 
-### 1. Parties
+### 1. Parties and purpose
 
-This agreement is between:
+Proposed parties: **Kirtus Justus**, publishing as Scarlett Research, and **Shawn Jackson Dyck**, developer of SSI Booster, each acting in an individual capacity unless a different contracting party and its authorized signer are identified in the signed addendum.
 
-- **Kirtus Justus**, publishing as Scarlett Research, hereafter referred to as the Licensor.
-- **Shawn Jackson Dyck**, developer of SSI Booster, hereafter referred to as the Recipient.
+The pilot is limited to comparing ACR-assisted work with ordinary test-and-fix on the same SSI Booster cases, starting from the pinned baseline `84912b5ec1b9b2542ad038e3866813d26685a1d2`. The parties agree separately on the cases, success criteria and budget before comparative testing. Neither party commits to spending, support, maintenance, adoption, production integration or a broader partnership.
 
-The parties intend to facilitate collaborative research, software development and empirical evaluation while retaining their respective intellectual property and operational independence.
+### 2. Existing permissions stay in place
 
-### 2. Licence grant
+The [repository MIT licence](LICENSE) continues to apply to the SSI Booster material it already covers. Preserve its copyright and permission notices. The [independent ACR reference permission](https://github.com/KirtusJ/acr-protocol/blob/532032da7f9b6182f3da14076672cb0a590ec90f/LICENSE.md) continues to govern use of its public Core references, including internal copying and professional reviews on its stated terms. This addendum neither replaces nor limits any existing grant. Third-party material retains its own terms.
 
-The Licensor grants the Recipient a worldwide, nonexclusive, royalty-free licence to access, reproduce, inspect, modify and apply the covered materials for personal and commercial purposes.
+### 3. Optional supplemental grant
 
-The covered materials initially comprise:
+If both parties sign this addendum and complete Schedule A, Kirtus grants Shawn a worldwide, nonexclusive, royalty-free licence to access, copy, adapt and apply only the listed materials in Shawn's own personal and commercial SSI Booster work, including paid research, development and consulting. There is no licence fee, royalty, revenue share, equity requirement or mandatory purchase. Neither commercial success nor the end of the collaboration creates a fee. Each party pays its own operational costs unless it separately agrees in writing to share an expense.
 
-- Adversarial Claim Review (ACR) Core 1.0 and its associated specifications, contracts and documentation.
-- Scarlett Core and all six specialist modules, including their associated materials within the agreed Scarlett distribution.
-- Additional Scarlett, PCP or PCP OS materials expressly identified and supplied under this agreement.
+This grant covers only material Kirtus owns or is authorized to license, in the versions listed. It does not permit public redistribution, sublicensing, embedding the material in customer-distributed software, exposing it through a hosted customer service, or providing copies to contractors or other third parties, unless the signed schedule expressly permits the specific use. It does not restrict independently permitted activity under section 2. No rights to names, logos, artwork or claims of certification or endorsement are granted.
 
-The grant applies only to materials that the Licensor owns or is authorized to license. Third-party materials retain their respective licensing conditions.
+No Scarlett Core package, specialist module, Rei material, UIRA, PCP, PCP OS or Scarlett OS material is included merely because it appears in a repository or project discussion. Any scope extension requires a separate written agreement. PCP OS is alpha-stage software and is outside this pilot.
 
-The Recipient may use these materials in commercial research, development, consulting and product operations without paying licensing fees to the Licensor.
+### 4. Contributions and publication
 
-### 3. Financial terms
+Each party retains rights in their pre-existing material and in original work they create, subject to any licence they actually grant. Only code, tests and documentation intentionally submitted for inclusion in SSI Booster and cleared by the contributor for MIT licensing are offered as MIT contributions. Preserve applicable notices and identify third-party material and its terms. Neither party is required to merge or maintain a contribution.
 
-| Item | Terms |
-|---|---|
-| Personal-use licence | Free |
-| Commercial-use licence | Free |
-| Royalties | None |
-| Revenue sharing | None |
-| Equity requirements | None |
-| Exclusivity | None |
-| Mandatory purchases | None |
+Do not put restricted material or excerpts in a public branch, PR, fixture, prompt, build, log or release. Keep it separate from public contributions. Each party may publish its own original findings, including negative or inconclusive findings, with accurate attribution and limitations. Publishing jointly created artifacts requires both parties' written approval of the artifacts and any redactions, without giving either party a veto over publication of the other's independently publishable findings. Do not disclose the other party's confidential information, credentials, personal information or restricted material without permission.
 
-No licensing fee shall become payable as a consequence of commercial success, termination of the experimental collaboration, or unfavorable or inconclusive research findings.
+### 5. Duration and responsibility
 
-External computing, hosting, API and other operational expenses remain separate and shall be undertaken only by mutual agreement where shared expenditure is involved.
+The supplemental grant has no fixed expiry and survives the end of the pilot by itself. If either party materially breaches the terms of that grant, the other may give written notice identifying the breach and allowing a reasonable opportunity to remedy it. If the breach is not remedied within that period, the non-breaching party may end the supplemental grant by written notice. Existing independent permissions are unaffected. Ownership, confidentiality and restrictions on publishing joint artifacts survive.
 
-### 4. Distribution and intellectual property
+Materials are supplied as available, without any promise of accuracy, security, fitness, performance or production readiness, subject to applicable law. Neither party owes support or a service level. British Columbia law and applicable Canadian federal law govern this addendum.
 
-Each party retains ownership of their respective pre-existing intellectual property.
+### 6. Schedule A and signatures
 
-The Recipient may commercially use the covered materials, produce independent implementations and publish original findings arising from their application.
+**Schedule A is empty in this draft. No additional Scarlett material is granted.** For each item, record its title, exact repository and path or package filename, immutable commit or version and checksum as applicable, rights holder or licensing authority, and any expressly agreed additional uses or recipients. If no supplemental materials are needed, the pilot can proceed under section 2 without signing this addendum.
 
-Public redistribution or sublicensing of separately restricted Scarlett materials requires express permission unless already authorized under an existing licence.
+This addendum takes effect only when both parties sign the same completed text and Schedule A. Publication of this draft or agreement to run the pilot is not assent to this addendum.
 
-Nothing in this agreement restricts rights already granted under the MIT licence, independent ACR reference permission, or other applicable licences.
+Kirtus Justus: ____________________  Date: __________
 
-This agreement does not alter Scarlett's general public licensing arrangements.
-
-### 5. Open-source contributions
-
-New code, tests, documentation and independently authored improvements intentionally contributed to SSI Booster shall be made available under its existing MIT licence, subject to the contributor having authority to grant those rights.
-
-Contributors shall preserve applicable copyright notices, acknowledge third-party dependencies and appropriately identify their contributions.
-
-Neither party is required to accept, merge, maintain or incorporate contributions into their respective projects.
-
-No transfer of ownership over unrelated intellectual property is implied.
-
-### 6. Experimental independence
-
-The initial collaboration shall focus on a bounded comparative evaluation of SSI Booster against an agreed, pinned baseline.
-
-Both parties remain free to conduct independent development and research. Neither party shall be obligated to adopt ACR, integrate Scarlett infrastructure or enter into a broader commercial partnership.
-
-The experimental methodology, acceptance criteria and resource commitments shall be agreed separately before comparative testing.
-
-### 7. Research findings and publication
-
-Both parties may report positive, negative and inconclusive experimental findings, provided that such reporting accurately represents the evidence, methodology, limitations and respective contributions.
-
-Neither party shall be obligated to produce favorable findings or endorse the other's products.
-
-Confidential information, credentials, personal information and restricted third-party materials shall not be disclosed without appropriate authorization.
-
-### 8. Development status and warranties
-
-ACR remains subject to empirical evaluation. PCP OS is alpha-stage software, and Scarlett OS remains under development.
-
-Materials are supplied as available, without guarantees of performance, production readiness, security, factual accuracy or fitness for a particular purpose, subject to applicable law.
-
-No mandatory technical support, maintenance or service-level commitment is established by this agreement.
-
-### 9. Duration and termination
-
-The licence for agreed versions is intended to remain effective indefinitely, subject to compliance with this agreement.
-
-Either party may discontinue future collaborative activities without affecting previously granted rights solely because the collaboration has ended.
-
-Material breaches may be addressed through written notice and a reasonable opportunity to remedy the breach.
-
-Additional versions and materials may be incorporated through mutual written agreement without introducing licensing fees.
-
-### 10. Governing law
-
-This agreement shall be governed by the laws of British Columbia and applicable federal laws of Canada.
-
-### 11. Acceptance
-
-This agreement becomes effective upon acceptance and signature by both parties, with the covered versions and materials confirmed in writing.
-
-**Kirtus Justus**  
-Scarlett Research
-
-Signature: __________________________
-
-Date: ______________________________
-
-**Shawn Jackson Dyck**  
-SSI Booster
-
-Signature: __________________________
-
-Date: ______________________________
+Shawn Jackson Dyck: ________________  Date: __________
