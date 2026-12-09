@@ -49,3 +49,22 @@ The new client deliberately stops automatic retry after possible delivery; this 
 
 ## Decision
 Proceed with full-checkout regression tests and a lower-layer MCP response-correlation probe. Maintain the frozen baseline, record unfavorable controls, and request maintainer confirmation of acknowledgment versus playback semantics. No changes to main or upstream; no merge or deployment authorized.
+
+## Executed lower-layer limitation probe
+
+After the 33 candidate controls, GPTAuditor1 executed nine additional source-excerpt controls against the unchanged MCP helper (source blob `c43063df8f3cd3c65a9c93ac86d39c3377bd1bd3`, normalized lines 157–197 and 266–398). Source, runner and exact raw JSON results are preserved alongside the candidate log. To reproduce: `python evaluation/rei_execution_candidate/mcp_probe.py`. This is a mock subprocess/stdout replay, with no subprocess launched, no actual audio, and no real MCP server.
+
+| Supplied edit-pattern response | Helper return |
+|---|---|
+| Matching positive nested envelope | True |
+| Wrong JSON-RPC response ID (99, expected 3) | True |
+| Notification with no result | True |
+| Standard result-level isError true with plain error text | True |
+| Missing result | True |
+| Malformed nested text envelope | True |
+| Explicit RPC error | False |
+| Explicit nested tool error | False |
+| EOF | False |
+
+All nine expected existing observations reproduced. Five adverse returns are false-positive helper acknowledgments under the proposed response-validation contract, not observed production playback. A correctly attributed bridge response can therefore still report success derived from the weaker helper. Candidate approval remains on HOLD. Next: define and test correlated JSON-RPC response handling, notification processing, result-envelope requirements and unknown outcomes before accepting end-to-end claims. Do not use this control set as an unseen accuracy benchmark.
+

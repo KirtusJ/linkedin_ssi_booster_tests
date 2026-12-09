@@ -1,0 +1,174 @@
+def _mcp_send(proc: subprocess.Popen, payload: Dict[str, Any], timeout: float = 20.0) -> Optional[Dict[str, Any]]:
+    """Send one JSON-RPC request line and read one JSON-RPC response line."""
+    if proc.stdin is None or proc.stdout is None:
+        return None
+
+    proc.stdin.write(json.dumps(payload) + "\n")
+    proc.stdin.flush()
+
+    ready, _, _ = select.select([proc.stdout], [], [], timeout)
+    if not ready:
+        return None
+
+    line = proc.stdout.readline()
+    if not line:
+        return None
+
+    try:
+        return json.loads(line.strip())
+    except json.JSONDecodeError:
+        logger.error("❌ MCP server returned non-JSON response: %s", line[:200])
+        return None
+
+
+def _extract_tool_envelope(response: Dict[str, Any]) -> Optional[Dict[str, Any]]:
+    """Extract wrapped envelope JSON from MCP tools/call response content text."""
+    try:
+        content = response.get("result", {}).get("content", [])
+        if not content:
+            return None
+        text = content[0].get("text", "")
+        if not text:
+            return None
+        return json.loads(text)
+    except Exception:
+        return None
+
+
+def _contains_legacy_alias_syntax(strudel_code: str) -> bool:
+    """Return True when deprecated legacy aliases are present."""
+    return bool(re.search(r"(^|\n)\s*s\(", strudel_code) or ".s(" in strudel_code)
+
+def send_to_strudel_mcp(strudel_code: str) -> bool:
+    """Launch Strudel MCP server via stdio and call tools over JSON-RPC."""
+    code = strudel_code.strip()
+    if _contains_legacy_alias_syntax(code):
+        logger.error("❌ Legacy Strudel aliases are not supported. Use sound(...) and .sound(...), not s(...) or .s(...)")
+        return False
+
+    logger.info("🚀 Sending code to Strudel MCP via JSON-RPC stdio (%d chars)...", len(code))
+
+    cmd = shlex.split(STRUDEL_MCP_COMMAND)
+    if not cmd:
+        logger.error("❌ STRUDEL_MCP_COMMAND is empty")
+        return False
+
+    proc = subprocess.Popen(
+        cmd,
+        stdin=subprocess.PIPE,
+        stdout=subprocess.PIPE,
+        stderr=None,
+        text=True,
+        bufsize=1,
+    )
+
+    try:
+        # 1) MCP initialize handshake
+        init_payload = {
+            "jsonrpc": "2.0",
+            "id": 1,
+            "method": "initialize",
+            "params": {
+                "protocolVersion": "2024-11-05",
+                "capabilities": {},
+                "clientInfo": {"name": "linkedin-ssi-booster-strudel-agent", "version": "0.0.2.7"},
+            },
+        }
+        init_resp = _mcp_send(proc, init_payload)
+        if not init_resp or "error" in init_resp:
+            logger.error("❌ MCP initialize failed: %s", init_resp)
+            return False
+
+        # 2) Initialize browser/session in Strudel toolchain
+        init_tool_payload = {
+            "jsonrpc": "2.0",
+            "id": 2,
+            "method": "tools/call",
+            "params": {"name": "init", "arguments": {}},
+        }
+        tool_init_resp = _mcp_send(proc, init_tool_payload, timeout=60.0)
+        if not tool_init_resp or "error" in tool_init_resp:
+            logger.error("❌ tools/call init failed: %s", tool_init_resp)
+            return False
+
+        init_envelope = _extract_tool_envelope(tool_init_resp)
+        if init_envelope and init_envelope.get("isError"):
+            logger.error("❌ init returned tool error: %s", init_envelope)
+            return False
+
+        # Some Linux/Playwright environments need the browser window foregrounded
+        # once so the first audio context gesture is established reliably.
+        if SHOW_BROWSER_WINDOW:
+            show_payload = {
+                "jsonrpc": "2.0",
+                "id": 21,
+                "method": "tools/call",
+                "params": {
+                    "name": "browser_window",
+                    "arguments": {"action": "show"},
+                },
+            }
+            show_resp = _mcp_send(proc, show_payload, timeout=20.0)
+            if not show_resp or "error" in show_resp:
+                logger.warning("⚠️ browser_window show unavailable or failed: %s", show_resp)
+
+        # 3) Write generated pattern into editor
+        write_payload = {
+            "jsonrpc": "2.0",
+            "id": 3,
+            "method": "tools/call",
+            "params": {
+                "name": "edit_pattern",
+                "arguments": {"mode": "write", "pattern": code},
+            },
+        }
+        write_payload["params"]["arguments"]["auto_play"] = WRITE_AUTO_PLAY
+        write_resp = _mcp_send(proc, write_payload, timeout=60.0)
+        if not write_resp or "error" in write_resp:
+            logger.error("❌ tools/call edit_pattern failed: %s", write_resp)
+            return False
+
+        envelope = _extract_tool_envelope(write_resp)
+        if envelope and envelope.get("isError"):
+            logger.error("❌ edit_pattern returned tool error: %s", envelope)
+            return False
+
+        # 4) Optionally call transport play after write.
+        # Some Strudel sessions can toggle/interrupt when both auto_play and explicit play are used.
+        if CALL_PLAYBACK_AFTER_WRITE:
+            play_payload = {
+                "jsonrpc": "2.0",
+                "id": 4,
+                "method": "tools/call",
+                "params": {"name": "playback", "arguments": {"action": "play"}},
+            }
+            play_resp = _mcp_send(proc, play_payload, timeout=60.0)
+            if not play_resp or "error" in play_resp:
+                logger.error("❌ tools/call playback failed: %s", play_resp)
+                return False
+
+            play_envelope = _extract_tool_envelope(play_resp)
+            if play_envelope and play_envelope.get("isError"):
+                logger.error("❌ playback returned tool error: %s", play_envelope)
+                return False
+        else:
+            logger.info("▶️ Skipping explicit playback call; relying on edit_pattern(auto_play=%s)", WRITE_AUTO_PLAY)
+
+        # Keep process alive briefly so container audio output is actually audible.
+        if PLAYBACK_HOLD_SECONDS > 0:
+            logger.info("🔊 Holding playback for %.1fs before teardown", PLAYBACK_HOLD_SECONDS)
+            time.sleep(PLAYBACK_HOLD_SECONDS)
+
+        logger.info("✨ Code sent successfully to Strudel MCP")
+        return True
+    except Exception as e:
+        logger.error("❌ Failed to execute Strudel MCP flow: %s", e)
+        return False
+    finally:
+        if proc.poll() is None:
+            proc.terminate()
+            try:
+                proc.wait(timeout=5)
+            except subprocess.TimeoutExpired:
+                proc.kill()
+                proc.wait()

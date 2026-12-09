@@ -1,0 +1,167 @@
+{
+  "source_git_blob": "c43063df8f3cd3c65a9c93ac86d39c3377bd1bd3",
+  "excerpt_sha256": "72490d26f629ec9e8f7ab0ade39be73a88c7fcf25a674a315f772c255f55da50",
+  "cases": 9,
+  "observations": [
+    {
+      "case": "positive",
+      "helper_return": true,
+      "request_ids": [
+        1,
+        2,
+        3
+      ],
+      "edit_response": {
+        "jsonrpc": "2.0",
+        "id": 3,
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"isError\": false}"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "case": "wrong_id",
+      "helper_return": true,
+      "request_ids": [
+        1,
+        2,
+        3
+      ],
+      "edit_response": {
+        "jsonrpc": "2.0",
+        "id": 99,
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"isError\": false}"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "case": "notification",
+      "helper_return": true,
+      "request_ids": [
+        1,
+        2,
+        3
+      ],
+      "edit_response": {
+        "jsonrpc": "2.0",
+        "method": "notifications/message",
+        "params": {}
+      }
+    },
+    {
+      "case": "top_level_tool_error",
+      "helper_return": true,
+      "request_ids": [
+        1,
+        2,
+        3
+      ],
+      "edit_response": {
+        "jsonrpc": "2.0",
+        "id": 3,
+        "result": {
+          "isError": true,
+          "content": [
+            {
+              "type": "text",
+              "text": "write failed"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "case": "missing_result",
+      "helper_return": true,
+      "request_ids": [
+        1,
+        2,
+        3
+      ],
+      "edit_response": {
+        "jsonrpc": "2.0",
+        "id": 3
+      }
+    },
+    {
+      "case": "malformed_nested_envelope",
+      "helper_return": true,
+      "request_ids": [
+        1,
+        2,
+        3
+      ],
+      "edit_response": {
+        "jsonrpc": "2.0",
+        "id": 3,
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "not-json"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "case": "rpc_error",
+      "helper_return": false,
+      "request_ids": [
+        1,
+        2,
+        3
+      ],
+      "edit_response": {
+        "jsonrpc": "2.0",
+        "id": 3,
+        "error": {
+          "code": -32603,
+          "message": "failed"
+        }
+      }
+    },
+    {
+      "case": "nested_tool_error",
+      "helper_return": false,
+      "request_ids": [
+        1,
+        2,
+        3
+      ],
+      "edit_response": {
+        "jsonrpc": "2.0",
+        "id": 3,
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"isError\": true}"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "case": "eof",
+      "helper_return": false,
+      "request_ids": [
+        1,
+        2,
+        3
+      ],
+      "edit_response": null
+    }
+  ]
+}

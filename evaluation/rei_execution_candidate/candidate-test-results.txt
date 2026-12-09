@@ -1,0 +1,38 @@
+test_29_legacy_client (__main__.BridgeTests.test_29_legacy_client) ... ok
+test_30_wrong_code_digest (__main__.BridgeTests.test_30_wrong_code_digest) ... ok
+test_31_invalid_payload_and_metadata (__main__.BridgeTests.test_31_invalid_payload_and_metadata) ... ok
+test_32_replayed_dispatch_not_deduplicated (__main__.BridgeTests.test_32_replayed_dispatch_not_deduplicated) ... ok
+test_01_positive (__main__.ExecutionTests.test_01_positive) ... ok
+test_02_backend_error (__main__.ExecutionTests.test_02_backend_error) ... ok
+test_03_timeout (__main__.ExecutionTests.test_03_timeout) ... ok
+test_04_wrong_pattern (__main__.ExecutionTests.test_04_wrong_pattern) ... ok
+test_05_malformed (__main__.ExecutionTests.test_05_malformed) ... ok
+test_06_direct_success (__main__.ExecutionTests.test_06_direct_success) ... ok
+test_07_direct_error (__main__.ExecutionTests.test_07_direct_error) ... ok
+test_08_substitution (__main__.ExecutionTests.test_08_substitution) ... ok
+test_09_missing_metadata (__main__.ExecutionTests.test_09_missing_metadata) ... ok
+test_10_pong (__main__.ExecutionTests.test_10_pong) ... ok
+test_11_null (__main__.ExecutionTests.test_11_null) ... ok
+test_12_connect_failure (__main__.ExecutionTests.test_12_connect_failure) ... ok
+test_13_processed_then_malformed (__main__.ExecutionTests.test_13_processed_then_malformed) ... ok
+test_14_processed_then_disconnect (__main__.ExecutionTests.test_14_processed_then_disconnect) ... ok
+test_15_processed_then_timeout (__main__.ExecutionTests.test_15_processed_then_timeout) ... ok
+test_16_stale_same_pattern (__main__.ExecutionTests.test_16_stale_same_pattern) ... ok
+test_17_wrong_attempt (__main__.ExecutionTests.test_17_wrong_attempt) ... ok
+test_18_wrong_digest (__main__.ExecutionTests.test_18_wrong_digest) ... ok
+test_19_missing_attempt (__main__.ExecutionTests.test_19_missing_attempt) ... ok
+test_20_wrong_transport (__main__.ExecutionTests.test_20_wrong_transport) ... ok
+test_21_unbound_error (__main__.ExecutionTests.test_21_unbound_error) ... ok
+test_22_send_failure (__main__.ExecutionTests.test_22_send_failure) ... ok
+test_23_close_failure_after_ack (__main__.ExecutionTests.test_23_close_failure_after_ack) ... ok
+test_24_bridge_exception (__main__.ExecutionTests.test_24_bridge_exception) ... ok
+test_25_direct_exception (__main__.ExecutionTests.test_25_direct_exception) ... ok
+test_26_invalid_timeout (__main__.ExecutionTests.test_26_invalid_timeout) ... ok
+test_27_timeout_override (__main__.ExecutionTests.test_27_timeout_override) ... ok
+test_28_nonboolean_helper (__main__.ExecutionTests.test_28_nonboolean_helper) ... ok
+test_33_pre_dispatch_error_preserved (__main__.ExecutionTests.test_33_pre_dispatch_error_preserved) ... ok
+
+----------------------------------------------------------------------
+Ran 33 tests in 0.135s
+
+OK
