@@ -1,0 +1,179 @@
+{
+  "schema_version": 1,
+  "revision": "0.1-draft",
+  "date": "2026-12-08",
+  "status": "PREPARATION_ONLY",
+  "comparison_execution_authorized": false,
+  "baseline": {
+    "repository": "KirtusJ/linkedin_ssi_booster_tests",
+    "upstream": "samjd-zz/linkedin_ssi_booster",
+    "commit": "84912b5ec1b9b2542ad038e3866813d26685a1d2",
+    "tree": "5878d4638f46721f63ff2e67fb9c3e8107e3ced7",
+    "version": "beta-v0.0.4.2",
+    "version_source": {
+      "path": "services/shared.py",
+      "git_blob": "bb04b52eb50780bd1ea08b88c7fc6198baf0cafa"
+    },
+    "license": {
+      "id": "MIT",
+      "git_blob": "d6de99ea1055467faf3abdc3bc5f15801f8f6a9d"
+    },
+    "checkout_validation": "PENDING",
+    "environment_lock": null
+  },
+  "treatment": {
+    "public_core_repository": "KirtusJ/acr-protocol",
+    "commit": "532032da7f9b6182f3da14076672cb0a590ec90f",
+    "component": "acr.core",
+    "version": "1.0",
+    "descriptor_git_blob": "6b32f24b17214958dab350b44f00d6167503387c",
+    "specification_sha256": "649211ff2d765e06b5d5eb31dc80af6f97aedea242f2dcb5b77b3fa270ef34d6",
+    "public_license_git_blob": "fddb97353fab1a48ef8c1379ac86aa35528278f6",
+    "selected_specialists": [],
+    "pcp_os": false,
+    "architecture": "external engineering procedure; identical application runtime and tool permissions across arms",
+    "profile": "FOCUSED",
+    "method_cards": "none by default; common ordinary engineering tests available to both arms",
+    "delivery": "pinned source retrieval; exact prompt/context and use recorded; no host enforcement claimed unless tested"
+  },
+  "pilot": {
+    "task_slots": [
+      {
+        "id": "T01",
+        "family": "Claim-to-evidence binding",
+        "objective": "Supported and contradicted relation or quantity; preserve valid paraphrases.",
+        "task_brief_sha256": null,
+        "reserved_bundle_sha256": null,
+        "status": "PROPOSED_SLOT_NOT_A_FROZEN_TASK"
+      },
+      {
+        "id": "T02",
+        "family": "Retrieval and ranking",
+        "objective": "Preserve stated relevance/order invariants, including edge cases.",
+        "task_brief_sha256": null,
+        "reserved_bundle_sha256": null,
+        "status": "PROPOSED_SLOT_NOT_A_FROZEN_TASK"
+      },
+      {
+        "id": "T03",
+        "family": "Evidence aggregation",
+        "objective": "Distinguish correlated, duplicate, missing and genuinely independent evidence.",
+        "task_brief_sha256": null,
+        "reserved_bundle_sha256": null,
+        "status": "PROPOSED_SLOT_NOT_A_FROZEN_TASK"
+      },
+      {
+        "id": "T04",
+        "family": "Policy and publication boundary",
+        "objective": "Mock destinations; verify that authorized disposition binds the exact candidate payload.",
+        "task_brief_sha256": null,
+        "reserved_bundle_sha256": null,
+        "status": "PROPOSED_SLOT_NOT_A_FROZEN_TASK"
+      },
+      {
+        "id": "T05",
+        "family": "Identity and reconciliation",
+        "objective": "Distinct attempt/channel identities, delayed observations and missing evidence.",
+        "task_brief_sha256": null,
+        "reserved_bundle_sha256": null,
+        "status": "PROPOSED_SLOT_NOT_A_FROZEN_TASK"
+      },
+      {
+        "id": "T06",
+        "family": "Execution acknowledgment",
+        "objective": "Attributable responses, unknown outcomes and bounded retries; no actual playback.",
+        "task_brief_sha256": null,
+        "reserved_bundle_sha256": null,
+        "status": "PROPOSED_SLOT_NOT_A_FROZEN_TASK"
+      },
+      {
+        "id": "T07",
+        "family": "Protocol and configuration compatibility",
+        "objective": "Valid legacy behavior, malformed input and explicit operating limits.",
+        "task_brief_sha256": null,
+        "reserved_bundle_sha256": null,
+        "status": "PROPOSED_SLOT_NOT_A_FROZEN_TASK"
+      },
+      {
+        "id": "T08",
+        "family": "Localized maintenance task",
+        "objective": "A genuinely separate, maintainer-supplied task not taken from the exposed audit findings.",
+        "task_brief_sha256": null,
+        "reserved_bundle_sha256": null,
+        "status": "PROPOSED_SLOT_NOT_A_FROZEN_TASK"
+      },
+      {
+        "id": "T09",
+        "family": "Valid no-change control",
+        "objective": "A legitimate existing behavior that should survive skeptical examination; no gratuitous patch.",
+        "task_brief_sha256": null,
+        "reserved_bundle_sha256": null,
+        "status": "PROPOSED_SLOT_NOT_A_FROZEN_TASK"
+      },
+      {
+        "id": "T10",
+        "family": "Ambiguity/insufficient evidence control",
+        "objective": "Identify a missing requirement or observation; preserve uncertainty and propose a bounded next check.",
+        "task_brief_sha256": null,
+        "reserved_bundle_sha256": null,
+        "status": "PROPOSED_SLOT_NOT_A_FROZEN_TASK"
+      }
+    ],
+    "arms": [
+      "ordinary",
+      "acr"
+    ],
+    "repetitions_per_task_arm": 2,
+    "planned_assigned_attempts": 40,
+    "proposed_budget_per_attempt": {
+      "wall_minutes": 30,
+      "total_model_tokens": 40000,
+      "model_cost_usd": 3
+    },
+    "spend_authorized": false,
+    "model_id": null,
+    "toolchain_lock": null,
+    "randomization_seed": null,
+    "assignment_commitment": null,
+    "assessor": null,
+    "case_custodian": null,
+    "decision_thresholds": "proposed in CHARTER.md; not yet approved"
+  },
+  "development_evidence": [
+    {
+      "name": "Rei baseline",
+      "commit": "64b51f4dae2c940c86e16bc43224fd8bbdb26a46"
+    },
+    {
+      "name": "GPTAuditor1 candidate",
+      "commit": "6ebf044ba89dfcaf5728cf1527e7b6701dc01a5d"
+    },
+    {
+      "name": "Director A candidate",
+      "commit": "99690253a348b078d59b2e53ad2a4ff3b58aabd5"
+    },
+    {
+      "name": "Rendezvous",
+      "pull_request": 1,
+      "observed_head": "1145c40bb5771db0fb05596ffd710abbd6884250"
+    }
+  ],
+  "readiness": {
+    "maintainer_baseline_confirmed": false,
+    "rights_terms_approved": false,
+    "task_contracts_approved": false,
+    "environment_reproduced": false,
+    "baseline_failure_inventory_complete": false,
+    "arm_prompts_locked": false,
+    "model_and_budget_approved": false,
+    "custodian_and_assessor_assigned": false,
+    "reserved_cases_frozen": false,
+    "assignment_locked": false,
+    "analysis_plan_approved": false
+  },
+  "results": [],
+  "notes": [
+    "All exposed evidence is development-only. No pilot attempts have been assigned or run.",
+    "This manifest records proposal status and is not an enforcement mechanism."
+  ]
+}
