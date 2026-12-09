@@ -1,0 +1,13 @@
+[package]
+name = "rei-pcpos-cli"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+description = "Host command-line companion to the native Rei PCP OS pattern workbench"
+
+[[bin]]
+name = "rei-pcpos"
+path = "src/main.rs"
+
+[dependencies]
+rei-pattern-core = { path = "../core" }

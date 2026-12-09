@@ -1,0 +1,44 @@
+{
+  "format": "rei-vendored-source/1",
+  "repository": "https://github.com/KirtusJ/pcp-os",
+  "commit": "92623fa6759bbb4e4f27ce5aa381de213a55ae0c",
+  "upstream_directory": "store/native/guest",
+  "content_status": "Original UTF-8 source bytes preserved without modifications.",
+  "crate": "pcp-game-guest",
+  "version": "0.1.0",
+  "files": [
+    {
+      "path": "Cargo.toml",
+      "upstream_path": "store/native/guest/Cargo.toml",
+      "git_blob_sha1": "b7244cf0c8d716b34674634380afc152730d6534",
+      "url": "https://github.com/KirtusJ/pcp-os/blob/92623fa6759bbb4e4f27ce5aa381de213a55ae0c/store/native/guest/Cargo.toml"
+    },
+    {
+      "path": "src/lib.rs",
+      "upstream_path": "store/native/guest/src/lib.rs",
+      "git_blob_sha1": "2f468ee603021809f401d9f83d2b7280aa97bb7d",
+      "url": "https://github.com/KirtusJ/pcp-os/blob/92623fa6759bbb4e4f27ce5aa381de213a55ae0c/store/native/guest/src/lib.rs"
+    },
+    {
+      "path": "src/abi.rs",
+      "upstream_path": "store/native/guest/src/abi.rs",
+      "git_blob_sha1": "24413fac4dc3e27c70883b7a944b8187f3d91802",
+      "url": "https://github.com/KirtusJ/pcp-os/blob/92623fa6759bbb4e4f27ce5aa381de213a55ae0c/store/native/guest/src/abi.rs"
+    },
+    {
+      "path": "src/device.rs",
+      "upstream_path": "store/native/guest/src/device.rs",
+      "git_blob_sha1": "e5cd92eb3fc3e1fd6d42c6d377c997cb4ca8fa9e",
+      "url": "https://github.com/KirtusJ/pcp-os/blob/92623fa6759bbb4e4f27ce5aa381de213a55ae0c/store/native/guest/src/device.rs"
+    },
+    {
+      "path": "src/ink.rs",
+      "upstream_path": "store/native/guest/src/ink.rs",
+      "git_blob_sha1": "21267d2def071d857b0708c449b26b06c00b5c4d",
+      "url": "https://github.com/KirtusJ/pcp-os/blob/92623fa6759bbb4e4f27ce5aa381de213a55ae0c/store/native/guest/src/ink.rs"
+    }
+  ],
+  "license": "Proprietary; all rights reserved. Copyright © 2026 Kirtus Justus.",
+  "license_source": "https://github.com/KirtusJ/pcp-os/blob/92623fa6759bbb4e4f27ce5aa381de213a55ae0c/README.md#rights",
+  "note": "Vendored for the rights holder's authorized Rei native-application development. No relicensing or broader distribution grant is implied."
+}

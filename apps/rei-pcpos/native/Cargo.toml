@@ -1,0 +1,16 @@
+[package]
+name = "rei-pcpos"
+version = "0.1.0"
+edition = "2021"
+publish = false
+description = "Native Rust Rei pattern workbench for PCP OS"
+
+[[bin]]
+name = "rei-pcpos"
+path = "src/main.rs"
+test = false
+bench = false
+
+[dependencies]
+rei-pattern-core = { path = "../core" }
+pcp-game-guest = { path = "../vendor/pcpos-guest" }

@@ -1,0 +1,12 @@
+[workspace]
+members = ["core", "cli", "native"]
+default-members = ["core", "cli"]
+exclude = ["vendor/pcpos-guest"]
+resolver = "2"
+
+[profile.release]
+opt-level = "s"
+lto = false
+codegen-units = 1
+panic = "abort"
+strip = "symbols"
