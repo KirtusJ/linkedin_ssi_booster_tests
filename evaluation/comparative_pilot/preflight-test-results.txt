@@ -1,0 +1,30 @@
+test_assume_unchanged_edit (__main__.CheckoutTests.test_assume_unchanged_edit) ... ok
+test_clean_exact_checkout (__main__.CheckoutTests.test_clean_exact_checkout) ... ok
+test_ignored_file (__main__.CheckoutTests.test_ignored_file) ... ok
+test_symlink_replacement (__main__.CheckoutTests.test_symlink_replacement) ... ok
+test_tracked_edit (__main__.CheckoutTests.test_tracked_edit) ... ok
+test_untracked_file (__main__.CheckoutTests.test_untracked_file) ... ok
+test_wrong_commit (__main__.CheckoutTests.test_wrong_commit) ... ok
+test_wrong_tree (__main__.CheckoutTests.test_wrong_tree) ... ok
+test_changed_source (__main__.CoreTests.test_changed_source) ... ok
+test_descriptor_mapping_mismatch_even_if_hash_matches (__main__.CoreTests.test_descriptor_mapping_mismatch_even_if_hash_matches) ... ok
+test_exact_fixture_bytes (__main__.CoreTests.test_exact_fixture_bytes) ... ok
+test_missing_license (__main__.CoreTests.test_missing_license) ... ok
+test_symlink (__main__.CoreTests.test_symlink) ... ok
+test_traversal (__main__.CoreTests.test_traversal) ... ok
+test_absent_checkouts_hold (__main__.ManifestTests.test_absent_checkouts_hold) ... ok
+test_added_specialist (__main__.ManifestTests.test_added_specialist) ... ok
+test_boolean_repetitions_rejected (__main__.ManifestTests.test_boolean_repetitions_rejected) ... ok
+test_duplicate_slot (__main__.ManifestTests.test_duplicate_slot) ... ok
+test_invalid_json (__main__.ManifestTests.test_invalid_json) ... ok
+test_modified_core_pin (__main__.ManifestTests.test_modified_core_pin) ... ok
+test_results_not_empty (__main__.ManifestTests.test_results_not_empty) ... ok
+test_spend_flag (__main__.ManifestTests.test_spend_flag) ... ok
+test_successful_source_preflight_still_holds (__main__.ManifestTests.test_successful_source_preflight_still_holds) ... ok
+test_valid_draft_is_not_authority (__main__.ManifestTests.test_valid_draft_is_not_authority) ... ok
+test_wrong_count (__main__.ManifestTests.test_wrong_count) ... ok
+
+----------------------------------------------------------------------
+Ran 25 tests in 0.544s
+
+OK

@@ -1,0 +1,82 @@
+{
+  "schema_version": 1,
+  "phase": "preparation_only",
+  "date": "2026-12-08",
+  "subject": {
+    "repository": "KirtusJ/acr-protocol",
+    "commit": "532032da7f9b6182f3da14076672cb0a590ec90f",
+    "descriptor_version": "1.0",
+    "component": "acr.core"
+  },
+  "procedure": "GitHub recursive tree and commit-pinned UTF-8 file fetch; recomputed Git SHA-1 blob identity and byte length from returned text; recomputed SHA-256 and compared the four entries against the verified descriptor. JavaScript digest routines checked against SHA-1/SHA-256 abc and empty Git blob vectors. No newline restoration or normalization was needed.",
+  "files": [
+    {
+      "path": "method/RELEASE/Core_Descriptor.json",
+      "git_blob": "6b32f24b17214958dab350b44f00d6167503387c",
+      "bytes": 545,
+      "sha256": "9f5998dd75e921afe490687783787847916428f7ee7bcea410a88dad04646fb0",
+      "git_identity_match": true,
+      "descriptor_match": null
+    },
+    {
+      "path": "method/MODULES/01_Core/SOURCE/Specification.md",
+      "git_blob": "e9eab2c9fb4a91a3a60fe5c50b6d390537124e24",
+      "bytes": 138793,
+      "sha256": "649211ff2d765e06b5d5eb31dc80af6f97aedea242f2dcb5b77b3fa270ef34d6",
+      "git_identity_match": true,
+      "descriptor_match": true
+    },
+    {
+      "path": "method/SUPPLEMENTS/Core_Conditional/Command_Interface.md",
+      "git_blob": "226027a8a78003380c556f34ca3ef0a9e975db90",
+      "bytes": 12004,
+      "sha256": "001871e7e3ffae3314b37c54cd4d923a83bf62331947e9731a60de0da2a0c68b",
+      "git_identity_match": true,
+      "descriptor_match": true
+    },
+    {
+      "path": "method/SUPPLEMENTS/Core_Conditional/Methods_Catalog.md",
+      "git_blob": "b1726621838ba4522f53a093e4f4be41d2cad451",
+      "bytes": 13690,
+      "sha256": "b80d9b7ee61afa93d761ae51c8f07f5eddfad599ba787ed3baae2230954bf621",
+      "git_identity_match": true,
+      "descriptor_match": true
+    },
+    {
+      "path": "method/SUPPLEMENTS/Core_Conditional/Record_Contracts.md",
+      "git_blob": "c8f367326796e0517b2b1eb3942ad5181dad1726",
+      "bytes": 22759,
+      "sha256": "7f487b1f0f1c94c702a80b08ec32d24adff9771faefea2440fc7baeff35294b9",
+      "git_identity_match": true,
+      "descriptor_match": true
+    },
+    {
+      "path": "LICENSE.md",
+      "git_blob": "fddb97353fab1a48ef8c1379ac86aa35528278f6",
+      "bytes": 1582,
+      "sha256": "5db7085b8f1fe5270b22552b0c43c782288f426df765b402db8fd9a604f0084f",
+      "git_identity_match": true,
+      "descriptor_match": null
+    }
+  ],
+  "source_inventory": {
+    "ssi_baseline": {
+      "commit": "84912b5ec1b9b2542ad038e3866813d26685a1d2",
+      "regular_blobs": 437,
+      "nonregular_entries": 0,
+      "total_blob_bytes": 172554431,
+      "verified_actual_worktree": false
+    },
+    "public_acr": {
+      "regular_blobs": 341,
+      "nonregular_entries": 0,
+      "total_blob_bytes": 10288333,
+      "verified_actual_worktree": false
+    }
+  },
+  "limitations": [
+    "Only six ACR files had their bytes checked; inventories are connector metadata, not full-worktree checks.",
+    "No ACR text redistributed in the MIT repository.",
+    "No evidence of treatment uptake, conformance, efficacy, or additional permission."
+  ]
+}

@@ -8,3 +8,5 @@ GPTAuditor1 | 2026-12-08. Nonbinding preparation, not a trial or release.
 - [PERMISSION-DRAFT.md](PERMISSION-DRAFT.md): proposed fee-free personal/commercial use and MIT contribution terms, subject to signature and rights confirmation.
 
 No application source, existing LICENSE, upstream branch, baseline evidence or other directors' branch is changed by this package. No spending or comparative execution authorized. Start every future assigned run at the commit in MANIFEST.json, not at this branch. Existing work is disclosed development evidence. Neither party has accepted this revision yet.
+
+[Technical preflight and executed checker tests](TECHNICAL-PREFLIGHT.md) are now available. Full checkout qualification remains outstanding.

@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "status": "PROVISIONAL_REPORTED_INVENTORY_NOT_QUALIFIED",
+  "source_commit": "99690253a348b078d59b2e53ad2a4ff3b58aabd5",
+  "claimed_baseline": "84912b5ec1b9b2542ad038e3866813d26685a1d2",
+  "source_path": "experiments/director_a/evidence/truth-gate-existing-baseline.txt",
+  "source_git_blob": "3b7e77421fd46eedbc34b22089c6aa8e3cf3d786",
+  "reported_counts": {
+    "passed": 50,
+    "failed": 7
+  },
+  "failures": [
+    {
+      "id": "tests/test_truth_gate_dot.py::TestPerSentenceDoTScoring::test_well_supported_sentence_not_flagged_by_dot",
+      "status": "REPORTED_FAILED_NOT_RERUN"
+    },
+    {
+      "id": "tests/test_truth_gate_dot.py::TestPerSentenceDoTScoring::test_project_like_org_phrase_not_flagged_g7_ria",
+      "status": "REPORTED_FAILED_NOT_RERUN"
+    },
+    {
+      "id": "tests/test_truth_gate_dot.py::TestTruthGateMetaBackwardCompatibility::test_clean_text_passes_through",
+      "status": "REPORTED_FAILED_NOT_RERUN"
+    },
+    {
+      "id": "tests/test_truth_gate_dot.py::TestPartEFactPoolSpacySim::test_fact_sim_scores_populated_when_facts_present",
+      "status": "REPORTED_FAILED_NOT_RERUN"
+    },
+    {
+      "id": "tests/test_truth_gate_dot.py::TestPartEFactPoolSpacySim::test_low_fact_sim_flags_sentence",
+      "status": "REPORTED_FAILED_NOT_RERUN"
+    },
+    {
+      "id": "tests/test_truth_gate_dot.py::TestPartEFactPoolSpacySim::test_model2vec_semantic_similarity_can_rescue_low_spacy_fact_similarity",
+      "status": "REPORTED_FAILED_NOT_RERUN"
+    },
+    {
+      "id": "tests/test_truth_gate_dot.py::TestPartEFactPoolSpacySim::test_high_fact_sim_sentence_not_removed",
+      "status": "REPORTED_FAILED_NOT_RERUN"
+    }
+  ],
+  "separate_scoped_candidate_run": {
+    "path": "experiments/director_a/evidence/scoped-regressions/run.json",
+    "git_blob": "fdfd75df1d5c586057b09f0a2541c94af8b41707",
+    "python": "3.12.16",
+    "exit_code": 1,
+    "reported_passed": 231,
+    "reported_failed": 7,
+    "environment_overrides": {
+      "MODEL2VEC_ENABLED": "false",
+      "DATABASE_ENABLED": "false",
+      "NO_PROXY": "*",
+      "no_proxy": "*",
+      "PYTEST_DISABLE_PLUGIN_AUTOLOAD": "1",
+      "HF_HUB_OFFLINE": "1",
+      "TRANSFORMERS_OFFLINE": "1"
+    }
+  },
+  "notes": [
+    "These are prior disclosed experimental records, inspected but not independently rerun in this cycle.",
+    "The seven failures are not automatically the same as the seven stage-policy failures reported upstream. Do not waive, pool or silently exclude them.",
+    "Need a complete exact-baseline run in the agreed frozen environment, by test ID and diagnostic signature, before qualifying a regression comparison."
+  ]
+}
