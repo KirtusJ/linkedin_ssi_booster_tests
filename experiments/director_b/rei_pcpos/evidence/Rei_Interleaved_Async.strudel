@@ -1,0 +1,12 @@
+// Rei Toei / Interleaved Async
+// Template: async_await_01
+// Prepared offline from upstream defaults; not executed.
+// Tempo: 147 BPM; mood: aggressive_technical
+// Source: 84912b5ec1b9b2542ad038e3866813d26685a1d2
+// Tempo convention: 4 beats per cycle
+setcpm(147 / 4);
+stack(
+  sound("bd*2").gain(0.7),
+  sound("hh*4").early(0.25).gain(0.7 * 0.8),
+  sound("sd*2").early(0.5).gain(0.7 * 0.6)
+)

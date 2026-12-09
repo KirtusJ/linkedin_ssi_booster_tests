@@ -1,0 +1,304 @@
+{
+  "application": {
+    "bytes": 82528,
+    "check_scope": "File format only; guest execution is separate.",
+    "entry": "0x8000400000",
+    "format": "ELF64 little-endian ET_EXEC",
+    "machine": "x86_64",
+    "segments": [
+      {
+        "address": 549760008192,
+        "file_bytes": 26799,
+        "file_offset": 4096,
+        "flags": 5,
+        "memory_bytes": 26799
+      },
+      {
+        "address": 549760036864,
+        "file_bytes": 47580,
+        "file_offset": 32768,
+        "flags": 4,
+        "memory_bytes": 47580
+      },
+      {
+        "address": 549760086016,
+        "file_bytes": 256,
+        "file_offset": 81920,
+        "flags": 6,
+        "memory_bytes": 256
+      }
+    ],
+    "sha256": "9b59e1cf377ed1e5a4f1aae961c5c31a1aab84c312bd9ff4dceedaa79a795b22"
+  },
+  "auto_start": false,
+  "boot_files": [
+    {
+      "bytes": 696320,
+      "changed": false,
+      "original_sha256": "0165d1b6818d2429d73f08ca57751d131fd3a4c5611187abfb60067d7f05d442",
+      "path": "EFI/BOOT/BOOTX64.EFI",
+      "sha256": "0165d1b6818d2429d73f08ca57751d131fd3a4c5611187abfb60067d7f05d442"
+    },
+    {
+      "bytes": 341,
+      "changed": true,
+      "original_sha256": "407053950afb9eb386922aefe38d2fc3a425257e1a784a19975d352ac5aca03c",
+      "path": "EFI/BOOT/grub.cfg",
+      "sha256": "61b9544e07a1c8398174e4f03ebe9e4ad4071fd77a31fc72f094304e2341cbec"
+    },
+    {
+      "bytes": 6399,
+      "changed": false,
+      "original_sha256": "80b7b0741b3290e739c344f9e641ce6a13cca5869fc5f8c38243e0285f5c8640",
+      "path": "PCPOS/ASSET-LICENSE.MD",
+      "sha256": "80b7b0741b3290e739c344f9e641ce6a13cca5869fc5f8c38243e0285f5c8640"
+    },
+    {
+      "bytes": 23810,
+      "changed": false,
+      "original_sha256": "04bb865733036f2f978fce369ba95fe335b5967de5de0abe767b0a47a3f386ca",
+      "path": "PCPOS/ASSET-NOTICES.TXT",
+      "sha256": "04bb865733036f2f978fce369ba95fe335b5967de5de0abe767b0a47a3f386ca"
+    },
+    {
+      "bytes": 111008,
+      "changed": false,
+      "original_sha256": "f6a1d9a0702f472f5b02cf0a528586e6d4447acbad2bd92eb0fc6d70eea4df4d",
+      "path": "PCPOS/CLIP.PPM",
+      "sha256": "f6a1d9a0702f472f5b02cf0a528586e6d4447acbad2bd92eb0fc6d70eea4df4d"
+    },
+    {
+      "bytes": 614444,
+      "changed": false,
+      "original_sha256": "70ca6a81bc6f94db7d14a61630ff02c517d20a65c31273b16ff02e233018e244",
+      "path": "PCPOS/CLIP.WAV",
+      "sha256": "70ca6a81bc6f94db7d14a61630ff02c517d20a65c31273b16ff02e233018e244"
+    },
+    {
+      "bytes": 35149,
+      "changed": false,
+      "original_sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986",
+      "path": "PCPOS/GRUB-LICENSE.TXT",
+      "sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986"
+    },
+    {
+      "bytes": 1128572,
+      "changed": false,
+      "original_sha256": "c362b3b54846f865c28b3e75a8d6875281b8f62f4e9930aa36a74f1818fb9c7a",
+      "path": "PCPOS/KERNEL.ELF",
+      "sha256": "c362b3b54846f865c28b3e75a8d6875281b8f62f4e9930aa36a74f1818fb9c7a"
+    },
+    {
+      "bytes": 3036,
+      "changed": false,
+      "original_sha256": "329d287bf2bac528afc035145886284908ecd139958223c6cff6477e7372e609",
+      "path": "PCPOS/PCPOS-NOTICE.MD",
+      "sha256": "329d287bf2bac528afc035145886284908ecd139958223c6cff6477e7372e609"
+    },
+    {
+      "bytes": 82528,
+      "changed": true,
+      "original_sha256": null,
+      "path": "PCPOS/REI.ELF",
+      "sha256": "9b59e1cf377ed1e5a4f1aae961c5c31a1aab84c312bd9ff4dceedaa79a795b22"
+    },
+    {
+      "bytes": 65304,
+      "changed": false,
+      "original_sha256": "b87f1185f86961ff8afdb21315c811f0c071c474d09737613146be46cbb98b34",
+      "path": "PCPOS/SURF.ELF",
+      "sha256": "b87f1185f86961ff8afdb21315c811f0c071c474d09737613146be46cbb98b34"
+    },
+    {
+      "bytes": 221392,
+      "changed": false,
+      "original_sha256": "dbbe37072047aeb56902b7b9d113827f504585b1c531a9d1b22d701f8121ad28",
+      "path": "PCPOS/TAILOR.ELF",
+      "sha256": "dbbe37072047aeb56902b7b9d113827f504585b1c531a9d1b22d701f8121ad28"
+    }
+  ],
+  "format": "rei-pcpos-boot-tree/1",
+  "runtime": "native PCP OS guest; x86_64 UEFI",
+  "source_release": {
+    "catalog_commit": "fd42b4f0397e70f0843c48524ac9488fded702f2",
+    "inputs_sha256": "92e14abcdd51fcda2d1de46e6d5ca19cbb98a8a9e4c8e8bde7e70243acf42459",
+    "iso_bytes": 70440960,
+    "iso_sha256": "2e76936c78dccb2c269c898651f839b18dd9319b33a3d02b21f501325a741ab3",
+    "kernel_measurement": "52f8ab52fbb216fc765c845988a827635b3a1e351de36345b2e39ef0df485550",
+    "os_commit": "92623fa6759bbb4e4f27ce5aa381de213a55ae0c",
+    "url": "https://github.com/KirtusJ/pcp-os/blob/fd42b4f0397e70f0843c48524ac9488fded702f2/examples/release-media/daily-driver/image.json"
+  },
+  "source_snapshot": {
+    "excluded_binary_suffixes": [
+      ".elf",
+      ".iso",
+      ".png",
+      ".ppm",
+      ".pyc",
+      ".zip"
+    ],
+    "excluded_directories": [
+      ".git",
+      "__pycache__",
+      "dist",
+      "evidence",
+      "target"
+    ],
+    "files": [
+      {
+        "bytes": 207,
+        "path": ".cargo/config.toml",
+        "sha256": "975f22ddd1e7fd2d948652bda516142935a073bbeb724501670be7544894e499"
+      },
+      {
+        "bytes": 41,
+        "path": ".gitignore",
+        "sha256": "8992445def39f962181998a7c50ecca73128b2c4413de6d4474496cd915a1be6"
+      },
+      {
+        "bytes": 418,
+        "path": "Cargo.lock",
+        "sha256": "a11077452d6acf706a1945e839e5f2d0942b106190841d10467951011fda71d3"
+      },
+      {
+        "bytes": 230,
+        "path": "Cargo.toml",
+        "sha256": "8a50735dc3d0a35281ce973d9329262a2cb783e7a9482b3d96f0c79f802c7074"
+      },
+      {
+        "bytes": 254,
+        "path": "cli/Cargo.lock",
+        "sha256": "95fcef2efc1989f94202504e03bd09ff1081997f64877c1e9b0ae0365c61a66a"
+      },
+      {
+        "bytes": 276,
+        "path": "cli/Cargo.toml",
+        "sha256": "13e86e25eadfe0283b3b7f119f681f2e8d0aeaa23ab9293eed8af3d093f35e3a"
+      },
+      {
+        "bytes": 10106,
+        "path": "cli/src/main.rs",
+        "sha256": "4460e2dd58da93871bd985250e2d7aa7c1ef163248bd17e430fdf84ecfba8277"
+      },
+      {
+        "bytes": 160,
+        "path": "core/Cargo.lock",
+        "sha256": "8fa9685ef4276da4ee27973c629f1faee3870e77aafc87127c57c519dce9e0d8"
+      },
+      {
+        "bytes": 203,
+        "path": "core/Cargo.toml",
+        "sha256": "daa838e70de39bf71783685ac3ed6d0f5f3ba3d7f7631695ff1ed5d849a841e1"
+      },
+      {
+        "bytes": 1075,
+        "path": "core/UPSTREAM_LICENSE",
+        "sha256": "93924a9484bc58bdefb1620c78af46d3ef0bdabb7c956c66e38bb3d3c9e4eb5e"
+      },
+      {
+        "bytes": 23031,
+        "path": "core/src/catalog.rs",
+        "sha256": "55c9e9a1d99b66aa9a4c5328409a5657abd7c60b8de7d11310d8a1921601e716"
+      },
+      {
+        "bytes": 11737,
+        "path": "core/src/lib.rs",
+        "sha256": "6fe42ad420ed7d3d6f2b9ac115293e43ab79bd91d46828ccd9f072eb54bc2e43"
+      },
+      {
+        "bytes": 326,
+        "path": "native/Cargo.toml",
+        "sha256": "a32f91014862ddadc46d543db8a500f5787bc94adc2394b2da07e60e2d538b60"
+      },
+      {
+        "bytes": 3859,
+        "path": "native/assets/FONT_LICENSE.txt",
+        "sha256": "63d3ba759d12804c5b31a9d5940d855c1820d1f5999e6b0872eb1c7ff045fbc9"
+      },
+      {
+        "bytes": 22990,
+        "path": "native/assets/mono18.bin",
+        "sha256": "3f5f936b00f48e8a07ef752a9d765825142db66007ab0a93d834490ad4fa688a"
+      },
+      {
+        "bytes": 228,
+        "path": "native/build.rs",
+        "sha256": "51e893d47799d84829d90cfcc4e6e13de487f616631327ae94180d77a6b30d8e"
+      },
+      {
+        "bytes": 458,
+        "path": "native/link.ld",
+        "sha256": "87f1d6a4c433aeef4352dfa7512436d5561ea1e8b79f86dfcc64555dad50c1dc"
+      },
+      {
+        "bytes": 3675,
+        "path": "native/src/canvas.rs",
+        "sha256": "ffe215c11375299f00535b685cb5ef1d0a1435374b9e4e9d811285447fc9822e"
+      },
+      {
+        "bytes": 12897,
+        "path": "native/src/main.rs",
+        "sha256": "14a4cc0143d1205cb1a211e36b85d7902698dbfbeae66ce0e9bbf67cdae0fa56"
+      },
+      {
+        "bytes": 389,
+        "path": "tools/build_native.sh",
+        "sha256": "6d997c4224436a8dac05d7cab10fa2917867d895252b1cb5e25217e027eadb23"
+      },
+      {
+        "bytes": 5738,
+        "path": "tools/import_templates.py",
+        "sha256": "818ecdb569d367f6548c19f6dbfb020ae1025394172a5b71f5706bad3961d4c5"
+      },
+      {
+        "bytes": 9805,
+        "path": "tools/prepare_boot.py",
+        "sha256": "b21f459741df7c20d198158600bcd40d89099b83c9067d9e79b9b76c6fb17f45"
+      },
+      {
+        "bytes": 2668,
+        "path": "tools/run_guest.sh",
+        "sha256": "5f593b93926e70a8a3814657c096b78c2215747c3b2a7ec6e1c007e771f26075"
+      },
+      {
+        "bytes": 85,
+        "path": "vendor/pcpos-guest/Cargo.toml",
+        "sha256": "b8591abc4b768540bcdad7485f86715131f24d72df103fbec08b2b62e02c892c"
+      },
+      {
+        "bytes": 542,
+        "path": "vendor/pcpos-guest/UPSTREAM_RIGHTS.md",
+        "sha256": "645e5d9568e9c807adb562c3392adf72024a74beadb13b4ee31d9ea5bc41d9ae"
+      },
+      {
+        "bytes": 2154,
+        "path": "vendor/pcpos-guest/provenance.json",
+        "sha256": "4d9394d7bc8191c176743538cec4319743fba7994132d52847ea54e941192d52"
+      },
+      {
+        "bytes": 1611,
+        "path": "vendor/pcpos-guest/src/abi.rs",
+        "sha256": "5a8ff0f07b863cfc7d3f9d7e9487fd207454d6d7834c9b9bc727c2474a07f648"
+      },
+      {
+        "bytes": 6136,
+        "path": "vendor/pcpos-guest/src/device.rs",
+        "sha256": "b3d565cceb830bc2ff68b4ac17f31e4311cb3a080eb8d227aa41ea8b5381db57"
+      },
+      {
+        "bytes": 2850,
+        "path": "vendor/pcpos-guest/src/ink.rs",
+        "sha256": "d63b9fad37ad007b1c7c46d63a688c0495467740707457dc781f90ef80c5535f"
+      },
+      {
+        "bytes": 1017,
+        "path": "vendor/pcpos-guest/src/lib.rs",
+        "sha256": "86f662b5eb5681ff397b16b810bd217a1515c2138fbcf936ba2c10761c488c0f"
+      }
+    ],
+    "kind": "local source-file digests",
+    "source_to_binary_attestation": "not performed"
+  },
+  "status": "Prepared and byte-checked; no guest launched by this helper.",
+  "storage": "Read-only boot media; application exports are volatile guest-session files."
+}

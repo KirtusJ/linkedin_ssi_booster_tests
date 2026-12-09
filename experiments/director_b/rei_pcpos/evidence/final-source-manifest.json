@@ -1,0 +1,192 @@
+{
+  "format": "rei-pcpos-final-source/1",
+  "repository": "https://github.com/KirtusJ/linkedin_ssi_booster_tests",
+  "base_commit": "84912b5ec1b9b2542ad038e3866813d26685a1d2",
+  "local_commit": "5c7512bc17eab99ac6a95e1786b4be287e1b184e",
+  "local_branch": "feat/rei-pcpos-rust",
+  "pushed": false,
+  "archive_scope": "Complete Rei PCP OS Rust app, two pinned upstream data inputs, upstream license, tested native ELF. Other upstream project files are not included.",
+  "files": [
+    {
+      "path": "apps/rei-pcpos/.cargo/config.toml",
+      "bytes": 206,
+      "sha256": "28651301508c1530577e85627ed3b1deb9f41a07bcb72b907151ac4e1baf6113"
+    },
+    {
+      "path": "apps/rei-pcpos/.gitignore",
+      "bytes": 39,
+      "sha256": "356870f41eff43a5f6f7f50f8d3cb42bd50bd38b9947a8a0aaf9806343e5ed37"
+    },
+    {
+      "path": "apps/rei-pcpos/Cargo.lock",
+      "bytes": 418,
+      "sha256": "a11077452d6acf706a1945e839e5f2d0942b106190841d10467951011fda71d3"
+    },
+    {
+      "path": "apps/rei-pcpos/Cargo.toml",
+      "bytes": 229,
+      "sha256": "d4efbf18c8a054b15c72370b805f2b43da152bfc1b87ac145276b7eaaa56be9e"
+    },
+    {
+      "path": "apps/rei-pcpos/README.md",
+      "bytes": 6606,
+      "sha256": "95e2a024f4c5f379e1b4918ae7e4cb37a2aa4b457daf069b373d234f668f23c7"
+    },
+    {
+      "path": "apps/rei-pcpos/VALIDATION.md",
+      "bytes": 3947,
+      "sha256": "0352a42dc64e4f4ef4cf64ebea8d6d4db148091e53733b01b14fba5e4766f73b"
+    },
+    {
+      "path": "apps/rei-pcpos/cli/Cargo.toml",
+      "bytes": 276,
+      "sha256": "13e86e25eadfe0283b3b7f119f681f2e8d0aeaa23ab9293eed8af3d093f35e3a"
+    },
+    {
+      "path": "apps/rei-pcpos/cli/src/main.rs",
+      "bytes": 10106,
+      "sha256": "4460e2dd58da93871bd985250e2d7aa7c1ef163248bd17e430fdf84ecfba8277"
+    },
+    {
+      "path": "apps/rei-pcpos/core/Cargo.toml",
+      "bytes": 203,
+      "sha256": "daa838e70de39bf71783685ac3ed6d0f5f3ba3d7f7631695ff1ed5d849a841e1"
+    },
+    {
+      "path": "apps/rei-pcpos/core/UPSTREAM_LICENSE",
+      "bytes": 1075,
+      "sha256": "93924a9484bc58bdefb1620c78af46d3ef0bdabb7c956c66e38bb3d3c9e4eb5e"
+    },
+    {
+      "path": "apps/rei-pcpos/core/src/catalog.rs",
+      "bytes": 23031,
+      "sha256": "55c9e9a1d99b66aa9a4c5328409a5657abd7c60b8de7d11310d8a1921601e716"
+    },
+    {
+      "path": "apps/rei-pcpos/core/src/lib.rs",
+      "bytes": 11737,
+      "sha256": "6fe42ad420ed7d3d6f2b9ac115293e43ab79bd91d46828ccd9f072eb54bc2e43"
+    },
+    {
+      "path": "apps/rei-pcpos/native/Cargo.toml",
+      "bytes": 325,
+      "sha256": "6680ed21b6086691307f60484dd78f2c4db930d1ac6b7676fd7426585a4eb9be"
+    },
+    {
+      "path": "apps/rei-pcpos/native/assets/FONT_LICENSE.txt",
+      "bytes": 3857,
+      "sha256": "e81d9dced49fea2a7d576cbea283873de58563c5d488f954deb282843c3ea79c"
+    },
+    {
+      "path": "apps/rei-pcpos/native/assets/mono18.bin",
+      "bytes": 22990,
+      "sha256": "3f5f936b00f48e8a07ef752a9d765825142db66007ab0a93d834490ad4fa688a"
+    },
+    {
+      "path": "apps/rei-pcpos/native/build.rs",
+      "bytes": 227,
+      "sha256": "3e6bfa373170c036d40a9a680289381c13b88fca2eb4c723fdf71b280e6d0e05"
+    },
+    {
+      "path": "apps/rei-pcpos/native/link.ld",
+      "bytes": 457,
+      "sha256": "7e7721157a0852c2f1dc76ca7821a6d2f55819f744a54cd5e91b1e5e00f09d03"
+    },
+    {
+      "path": "apps/rei-pcpos/native/src/canvas.rs",
+      "bytes": 3674,
+      "sha256": "92178603a4f22932c4d38888428cf3438bb312bbf8fc2ad200b4f35432f42b38"
+    },
+    {
+      "path": "apps/rei-pcpos/native/src/main.rs",
+      "bytes": 12897,
+      "sha256": "14a4cc0143d1205cb1a211e36b85d7902698dbfbeae66ce0e9bbf67cdae0fa56"
+    },
+    {
+      "path": "apps/rei-pcpos/tools/build_native.sh",
+      "bytes": 388,
+      "sha256": "6005e92decd04655de9147549f05a5ae62d1ca7121d1a2e2958c06f2aa92b066"
+    },
+    {
+      "path": "apps/rei-pcpos/tools/collect_export.py",
+      "bytes": 1569,
+      "sha256": "3c3ae0a0df7e3c28567634296d2343bc6c05d3c78a748a76bb03d689ddd35a05"
+    },
+    {
+      "path": "apps/rei-pcpos/tools/import_templates.py",
+      "bytes": 5738,
+      "sha256": "818ecdb569d367f6548c19f6dbfb020ae1025394172a5b71f5706bad3961d4c5"
+    },
+    {
+      "path": "apps/rei-pcpos/tools/make_font.py",
+      "bytes": 814,
+      "sha256": "7a89777d3de8a069bb9e9eee03bcdeb70e1fcbc0f1858cda3d6519f986cf4aeb"
+    },
+    {
+      "path": "apps/rei-pcpos/tools/prepare_boot.py",
+      "bytes": 9825,
+      "sha256": "c4d210d90af5146f52ba1940f6c6d6c0e3be0e541045e32e98e6952c90ce09a3"
+    },
+    {
+      "path": "apps/rei-pcpos/tools/run_guest.sh",
+      "bytes": 2678,
+      "sha256": "2714a2d4ee784bc4d02f0b5614ef12aede62f5d4620a3ba863bc2f67ae2ebf2a"
+    },
+    {
+      "path": "apps/rei-pcpos/vendor/pcpos-guest/Cargo.toml",
+      "bytes": 85,
+      "sha256": "b8591abc4b768540bcdad7485f86715131f24d72df103fbec08b2b62e02c892c"
+    },
+    {
+      "path": "apps/rei-pcpos/vendor/pcpos-guest/UPSTREAM_RIGHTS.md",
+      "bytes": 542,
+      "sha256": "645e5d9568e9c807adb562c3392adf72024a74beadb13b4ee31d9ea5bc41d9ae"
+    },
+    {
+      "path": "apps/rei-pcpos/vendor/pcpos-guest/provenance.json",
+      "bytes": 2154,
+      "sha256": "4d9394d7bc8191c176743538cec4319743fba7994132d52847ea54e941192d52"
+    },
+    {
+      "path": "apps/rei-pcpos/vendor/pcpos-guest/src/abi.rs",
+      "bytes": 1611,
+      "sha256": "5a8ff0f07b863cfc7d3f9d7e9487fd207454d6d7834c9b9bc727c2474a07f648"
+    },
+    {
+      "path": "apps/rei-pcpos/vendor/pcpos-guest/src/device.rs",
+      "bytes": 6136,
+      "sha256": "b3d565cceb830bc2ff68b4ac17f31e4311cb3a080eb8d227aa41ea8b5381db57"
+    },
+    {
+      "path": "apps/rei-pcpos/vendor/pcpos-guest/src/ink.rs",
+      "bytes": 2850,
+      "sha256": "d63b9fad37ad007b1c7c46d63a688c0495467740707457dc781f90ef80c5535f"
+    },
+    {
+      "path": "apps/rei-pcpos/vendor/pcpos-guest/src/lib.rs",
+      "bytes": 1017,
+      "sha256": "86f662b5eb5681ff397b16b810bd217a1515c2138fbcf936ba2c10761c488c0f"
+    },
+    {
+      "path": "data/avatar/rei_toei_strudel_patterns.json",
+      "bytes": 15501,
+      "sha256": "22833355fd31df84eaf7d81358f7b6cf11078daa18c6b9fa364c5510a0dc95af"
+    },
+    {
+      "path": "data/avatar/rei_toei_domain_knowledge.json",
+      "bytes": 62173,
+      "sha256": "9a4186a0f1ae0856ca96d69270396cff06eaffd5c186f2b5cfea1295f7277c71"
+    },
+    {
+      "path": "LICENSE",
+      "bytes": 1075,
+      "sha256": "93924a9484bc58bdefb1620c78af46d3ef0bdabb7c956c66e38bb3d3c9e4eb5e"
+    }
+  ],
+  "native_artifact": {
+    "path": "apps/rei-pcpos/build/REI.ELF",
+    "bytes": 82528,
+    "sha256": "9b59e1cf377ed1e5a4f1aae961c5c31a1aab84c312bd9ff4dceedaa79a795b22"
+  },
+  "source_to_binary_attestation": "not performed; recorded source digests and observed executable identity"
+}

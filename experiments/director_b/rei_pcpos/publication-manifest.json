@@ -1,0 +1,127 @@
+{
+  "format": "director-b-rei-publication/1",
+  "repository": "KirtusJ/linkedin_ssi_booster_tests",
+  "branch": "experiment/director-b-rei-pcpos",
+  "rendezvous": "https://github.com/KirtusJ/linkedin_ssi_booster_tests/pull/1",
+  "author_role": "Director B",
+  "baseline_commit": "84912b5ec1b9b2542ad038e3866813d26685a1d2",
+  "application_source_commit": "5c7512bc17eab99ac6a95e1786b4be287e1b184e",
+  "application_source_tree": "86f74d991d3df8ebb1ca3c20e04b734f0b919e9e",
+  "scope": "Publication of existing application sources and recorded execution evidence; no new runtime result or source-to-binary attestation.",
+  "historical_receipts": "Original source manifests retain their original local-commit and pushed=false cutoff; they do not describe subsequent branch publication.",
+  "files": [
+    {
+      "path": "README.md",
+      "bytes": 7417,
+      "sha256": "97c78ba0d0987bb5c52764192734639ef5fe771a74d52e258f41a8beb133f463"
+    },
+    {
+      "path": "artifacts/REI.ELF",
+      "bytes": 82528,
+      "sha256": "9b59e1cf377ed1e5a4f1aae961c5c31a1aab84c312bd9ff4dceedaa79a795b22"
+    },
+    {
+      "path": "artifacts/Rei_PCP_OS_Execution_Evidence.zip",
+      "bytes": 580517,
+      "sha256": "a30e5d80f06ed9c7fc9b1bbd51235200f654f802ebf52a2ae9964272301f71a4"
+    },
+    {
+      "path": "artifacts/Rei_PCP_OS_Rust.zip",
+      "bytes": 107617,
+      "sha256": "3569860cacb057ac525f5030d4a660310675625bdc77993299abe1537a43049a"
+    },
+    {
+      "path": "boot/Boot_Review.md",
+      "bytes": 4575,
+      "sha256": "d6cc7762e8c3f4a10660971168b72f9ff83374ddaaead270f91f5978d5d0d5f9"
+    },
+    {
+      "path": "boot/PCP_OS_Boot_Evidence.zip",
+      "bytes": 275132,
+      "sha256": "ac1c9dbdba5ec0fcb0f152aef9ccb5caf501d6cb2c53dc3d99326a74cb8c26c5"
+    },
+    {
+      "path": "boot/boot-receipt.json",
+      "bytes": 6191,
+      "sha256": "c8335cb04730e5a03d77298c736237a530c55938d3d738d6dc0008212a225e05"
+    },
+    {
+      "path": "evidence/README.md",
+      "bytes": 2277,
+      "sha256": "d2ebea36ef40733e750765950663898ea9b756286637e523ee4c90f55e0d1863"
+    },
+    {
+      "path": "evidence/Rei_Interleaved_Async.strudel",
+      "bytes": 396,
+      "sha256": "147204df33772432c742601ed62c6a5e79dd01da5887c94a43d3722b87eaaf4d"
+    },
+    {
+      "path": "evidence/SHA256SUMS",
+      "bytes": 1252,
+      "sha256": "a05942f79df75b06b16e91e2262a963300d39ff6189c36217c441382e16d9627"
+    },
+    {
+      "path": "evidence/command.sh",
+      "bytes": 481,
+      "sha256": "2c91640797ee6278c9a1d65b0b0262a341b24cbbfb311a2f69b7a944e51f2cd9"
+    },
+    {
+      "path": "evidence/execution-receipt.json",
+      "bytes": 2205,
+      "sha256": "857e0dabd6375831457446eefc3d752f926a9c3925bd933de0b4fc9a42b6250a"
+    },
+    {
+      "path": "evidence/final-source-manifest.json",
+      "bytes": 6707,
+      "sha256": "ba58fe37b75792d410fec9f080e9c36875a988da62d5f9fc9ca1b1c846c22d13"
+    },
+    {
+      "path": "evidence/initial-firmware.sha256",
+      "bytes": 148,
+      "sha256": "69260bbb291e8161a6a80170d5127e4d01801d2d40e6fad6868863cf30eb998f"
+    },
+    {
+      "path": "evidence/preparation-manifest.json",
+      "bytes": 10209,
+      "sha256": "09845c5c33cd9e3a5c28482844a15c26b563be25c855fafb46fb300c0bacdc18"
+    },
+    {
+      "path": "evidence/qmp-transcript.json",
+      "bytes": 21209,
+      "sha256": "f437ac2391bcf356ed7ca89a6b9be9b364f1b4f26a01617d478c08b938bad994"
+    },
+    {
+      "path": "evidence/screenshots/Rei_Pattern_Workbench.png",
+      "bytes": 148594,
+      "sha256": "8cdfacfcbe40a231265b9b3109bec78a366b333b0fd41f6ad9095588cd8e109f"
+    },
+    {
+      "path": "evidence/screenshots/after-exit.png",
+      "bytes": 86346,
+      "sha256": "bda98ce20f2826cd9bc80803027b58076806b897580389041c2fde1de724166c"
+    },
+    {
+      "path": "evidence/screenshots/programs.png",
+      "bytes": 74772,
+      "sha256": "25ec644ddd59707990f423559f0e284685c4a5f27f501b0cf6adbdbc6fe1d401"
+    },
+    {
+      "path": "evidence/screenshots/rei-initial.png",
+      "bytes": 148594,
+      "sha256": "8cdfacfcbe40a231265b9b3109bec78a366b333b0fd41f6ad9095588cd8e109f"
+    },
+    {
+      "path": "evidence/screenshots/rei-sources.png",
+      "bytes": 150796,
+      "sha256": "cf897a62a4ac2e9b449f4c34ccecf00884788841208731bc8d51d74affa93ce9"
+    },
+    {
+      "path": "evidence/serial.log",
+      "bytes": 12301,
+      "sha256": "49cd8a5489a9edf795c7435e9f9a3367722be85369a37b223f78b592477864e1"
+    }
+  ],
+  "published_source_commit": "d2ce3da906c1636dddafce4081ed69afb5e475ca",
+  "published_source_full_tree": "a68b5239f2aca5ed62f6dd3d7de94303b7557acc",
+  "publication_transport": "GitHub connector; original CLI push could not authenticate; published source has identical full tree and new commit metadata."
+}

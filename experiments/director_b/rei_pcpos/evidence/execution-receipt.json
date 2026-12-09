@@ -1,0 +1,71 @@
+{
+  "format": "rei-pcpos-execution-evidence/1",
+  "application": "Rei Pattern Workbench 0.1",
+  "local_commit": "5c7512bc17eab99ac6a95e1786b4be287e1b184e",
+  "native_elf": {
+    "path": "apps/rei-pcpos/build/REI.ELF",
+    "bytes": 82528,
+    "sha256": "9b59e1cf377ed1e5a4f1aae961c5c31a1aab84c312bd9ff4dceedaa79a795b22"
+  },
+  "runtime": {
+    "os": "PCP OS kernel 0.3.1",
+    "architecture": "x86-64",
+    "firmware": "OVMF UEFI",
+    "emulator": "QEMU 10.0.13",
+    "framebuffer": [
+      1920,
+      1080
+    ],
+    "launch": "Programs menu",
+    "kernel_modified": false
+  },
+  "observed_sequence": [
+    "native launch",
+    "tempo 142 -> 147",
+    "mood aggressive_technical",
+    "concept event loop -> async_await_01",
+    "export with exact guest readback",
+    "empty concept leaves selection unchanged",
+    "source view",
+    "exit 0",
+    "relaunch"
+  ],
+  "export": {
+    "bytes": 396,
+    "sha256": "147204df33772432c742601ed62c6a5e79dd01da5887c94a43d3722b87eaaf4d",
+    "matches_host_cli_bytes": true,
+    "guest_storage": "volatile session store"
+  },
+  "exit": {
+    "kernel_state": "DONE",
+    "code": 0,
+    "allocated_frames_returned": 291,
+    "free_frames_before": 246272,
+    "free_frames_after": 246272,
+    "sound_ms": 0
+  },
+  "final_observed_status": {
+    "at": "2026-12-09T01:01:04.695Z",
+    "status": "running",
+    "source": "QMP final-delivery-status"
+  },
+  "host_validation": {
+    "core_tests_passed": 8,
+    "cli_tests_passed": 5,
+    "template_bodies_compared": 15,
+    "concept_names_compared": 60,
+    "catalog_pins_checked": true,
+    "note": "Observed during development; raw test stdout is not included in this archive."
+  },
+  "limitations": [
+    "Template preparation only; no LLM, Suno or audio engine execution.",
+    "Emulated guest execution; no physical hardware qualification.",
+    "No source-to-binary attestation or independent native boot replication.",
+    "Preparation manifest predates final helper/documentation cleanup; final source identities are recorded separately."
+  ],
+  "source_archive": {
+    "filename": "Rei_PCP_OS_Rust.zip",
+    "bytes": 107617,
+    "sha256": "3569860cacb057ac525f5030d4a660310675625bdc77993299abe1537a43049a"
+  }
+}

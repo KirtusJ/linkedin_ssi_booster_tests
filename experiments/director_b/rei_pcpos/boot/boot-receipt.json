@@ -1,0 +1,113 @@
+{
+  "request": "Boot into PCP OS x86-64 UEFI 1920x1080p",
+  "review_lifecycle": "this prompt",
+  "review_profile": "FOCUSED",
+  "review_gates": [
+    "G1",
+    "G5",
+    "G6"
+  ],
+  "interpretation": "Boot the published PCP OS model-free desktop in a fresh emulated x86-64 UEFI virtual machine, with an actual 1920x1080 framebuffer.",
+  "launch_utc": "2026-12-09T00:38:12.196Z",
+  "observed_utc": "2026-12-09T00:39:05.125Z",
+  "repository_head": "fd42b4f0397e70f0843c48524ac9488fded702f2",
+  "manifest_url": "https://github.com/KirtusJ/pcp-os/blob/fd42b4f0397e70f0843c48524ac9488fded702f2/examples/release-media/daily-driver/image.json",
+  "image_manifest": {
+    "profile": "model-free",
+    "archive": "pcp-os-x86_64-uefi-model-free.zip",
+    "filename": "pcp-os-x86_64-uefi-model-free.iso",
+    "bytes": 70440960,
+    "sha256": "2e76936c78dccb2c269c898651f839b18dd9319b33a3d02b21f501325a741ab3",
+    "inputs_sha256": "92e14abcdd51fcda2d1de46e6d5ca19cbb98a8a9e4c8e8bde7e70243acf42459",
+    "kernel_measurement": "52f8ab52fbb216fc765c845988a827635b3a1e351de36345b2e39ef0df485550"
+  },
+  "build_os_source": "92623fa6759bbb4e4f27ce5aa381de213a55ae0c",
+  "command": "/workspace/scratch/fd0d15177bf4/boot-runtime/qemu-system-x86_64 -name PCP-OS-ACR-Boot -machine q35 -accel tcg -cpu max -m 1024 -drive if=pflash,unit=0,format=raw,readonly=on,file=code.fd -drive if=pflash,unit=1,format=raw,file=vars.fd -drive media=cdrom,format=raw,readonly=on,file=desktop.iso -boot order=d -nic none -no-reboot -vga std -display none -monitor none -serial file:serial.log -qmp stdio -pidfile qemu.pid",
+  "qmp_session": 55229,
+  "qemu_pid": "2",
+  "checks": {
+    "iso_sha256_matches_pinned_manifest": true,
+    "iso_bytes_match_pinned_manifest": true,
+    "inputs_sha256_matches_pinned_manifest": true,
+    "uefi_boot_messages": true,
+    "pcp_kernel_banner": true,
+    "qmp_cpu_target_x86_64": true,
+    "qmp_cpu_cs64": true,
+    "qmp_efer_long_mode_active": true,
+    "guest_long_mode_true": true,
+    "running_kernel_measurement_matches": true,
+    "guest_display_1920x1080": true,
+    "desktop_1920x1080_1x": true,
+    "raw_framebuffer_1920x1080": true,
+    "qmp_final_running": true,
+    "no_failed_startup_checks": true,
+    "no_safe_state_announcement": true,
+    "open_programs_qmp_accepted": true,
+    "return_desktop_qmp_accepted": true,
+    "programs_frame_changed": true
+  },
+  "startup_pass_lines": 71,
+  "startup_fail_lines": 0,
+  "guest_display_dimensions": [
+    1920,
+    1080
+  ],
+  "cpu_efer": "0000000000000d01",
+  "final_qmp_status": {
+    "status": "running",
+    "running": true
+  },
+  "sha256": {
+    "desktop.iso": "2e76936c78dccb2c269c898651f839b18dd9319b33a3d02b21f501325a741ab3",
+    "code.fd": "624e06de18b4fa535e90db7160d00d3d07d206422b89999bf1e27d920264e4e0",
+    "vars.fd": "470da9b514c0bb1ad1f6580c0296f955c351ace00efa6f8b3b3580264005690d",
+    "image.json": "3876520c14a39c31171808f17cf4830a6b36a845c2475cc7978bcac2a9270f82",
+    "inputs.json": "92e14abcdd51fcda2d1de46e6d5ca19cbb98a8a9e4c8e8bde7e70243acf42459",
+    "serial.log": "93da82c250642beb11ec980dd837eae2cbf4bb35126a51ab4c7609be53f13321",
+    "desktop-initial.ppm": "502f29e29ae07394c7f378629b868b713d03aceec1df256efbf2e68983366189",
+    "programs.ppm": "cd9189b868d6255e333e20fb760d244897ddeaaf7fbd344b4b9233285f9c3bd8",
+    "desktop-final.ppm": "502f29e29ae07394c7f378629b868b713d03aceec1df256efbf2e68983366189",
+    "PCP_OS_1920x1080.png": "9bb11606e7632503c265ae75076bb85a22e2545a155c2782fab7dc027df34639"
+  },
+  "disposition": "SUPPORTED_IN_SCOPE",
+  "review_status": "CLOSED_COMPLETE",
+  "guest_status": "RUNNING at final observed QMP readback; left at the desktop.",
+  "visual_observation": "Parent inspected desktop and Programs captures; menu displayed Tailorbird and Surfbird; no application was launched.",
+  "method": {
+    "component": "acr.core",
+    "version": "1.0",
+    "creator": "Kirtus Justus",
+    "specification_sha256": "39efd83b4122545455124f20420f212590a06064f391b259e93ea968449e6b7f",
+    "descriptor": "f15686b385002bf597c2625bc18e98a390531a21ce91f64bdb249f2fe04a86a7",
+    "specialist_modules_selected": [],
+    "delivery": "TOOL_ASSISTED",
+    "grounding": "EXTERNAL_INSPECTED",
+    "execution": "EXECUTED",
+    "observability": "INSPECTABLE",
+    "fidelity_reference": {
+      "id": "pcp.core",
+      "source_revision": "PCP-2026-11-10-R13",
+      "specification_sha256": "4d3b109b32a731cead9c0514acaf97e5c70af46be1b97f63e9a71a69e196d068",
+      "standing": "Historical experimental reference; not conflated with enterprise acr.core 1.0."
+    }
+  },
+  "adverse_observations": [
+    "Repository guide describes prior runs with 72 kernel checks. This attempt emitted 71 pass lines and zero fail lines. The reason for that count difference was not investigated in this short boot review.",
+    "Boot loader emitted WARNING: no console will be available to OS. The kernel subsequently produced serial output and a working graphical desktop.",
+    "Guest reports one processor, no sound device it drives, and no FM synthesiser in this configuration."
+  ],
+  "limits": [
+    "Fresh emulated QEMU x86-64 UEFI boot only; physical hardware qualification and Secure Boot excluded.",
+    "Model-free image; no model service or application correctness assessment.",
+    "No independent source-to-binary rebuild or attestation verification performed.",
+    "Self-test pass lines are guest reports, not independently validated guarantees.",
+    "No long-term reliability, persistence, performance, security certification, or shutdown assessment.",
+    "Older packaged build-17 OS documents are a distinct source from this booted image."
+  ],
+  "second_reader": {
+    "scope": "Same-run evidence readback; no independent repeat boot.",
+    "result": "Confirmed UEFI messages, QMP x86_64 target, CS64 and EFER long mode, image identity, exact PPM dimensions and payload lengths, 71 pass/0 fail, changed Programs frame, restored desktop, final QMP running state, and all ten recorded file digests.",
+    "supervisor_readback": "Parent read the completed second-reader report and had directly inspected original command outputs and all three screenshots.",
+    "blocking_overclaim_found": false
+  }
+}
