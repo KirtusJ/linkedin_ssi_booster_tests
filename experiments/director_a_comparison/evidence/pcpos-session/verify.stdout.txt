@@ -1,0 +1,4 @@
+chain intact: 9 events, head c0426db4edc7f6d2c1f3c327d71db9ab1ca5e993efb281a8da4c7af1b50228a1
+guards replayed: 0 problem(s)
+register file SHA-256: a173ff3d54ab1d6a24e19430c68d403fd09bd1209b4f1136af50c6ddc2a4d740
+A pass is a fact about these bytes. It authenticates nobody and establishes nothing about whether a finding is right.

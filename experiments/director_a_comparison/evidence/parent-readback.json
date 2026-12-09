@@ -1,0 +1,146 @@
+{
+  "observed_utc": "2026-12-09T01:27:59.328393+00:00",
+  "reviewer": "Director A /root",
+  "local_material_digests_checked": [
+    {
+      "id": "pcp-installed:README.md",
+      "sha256": "d80e0ea090ea3e301b5b8a27df34b31792c932f494ed8c2af1f5193310926486",
+      "matched": true
+    },
+    {
+      "id": "pcp-installed:skills/acr-os/SKILL.md",
+      "sha256": "49952105588c7bdf49927b6b0cbabad6e803f13198e2ae032305c4f1447b7ca2",
+      "matched": true
+    },
+    {
+      "id": "pcp-installed:skills/acr-review/SKILL.md",
+      "sha256": "a0fe57d737770aa74ac7326a9ad941596f35ede5908f024ebf0979c8b1e9711c",
+      "matched": true
+    },
+    {
+      "id": "pcp-installed:skills/acr-os/references/PCP_OS_NOTICE.md",
+      "sha256": "3299a87f7a4c326fd39310bda7427d4eba83dc90f1a7b58a0c08266e96aabf57",
+      "matched": true
+    },
+    {
+      "id": "pcp-installed:skills/acr-os/references/THIRD_PARTY_LICENSES.md",
+      "sha256": "daf335bba9ccd159d0fb27f24fcbba955c79c6e09172f13f1fd7ed7348653d46",
+      "matched": true
+    },
+    {
+      "id": "pcp-installed:skills/acr-os/references/PCP_OS_Specification.md",
+      "sha256": "5ded1509ec191c8eba04fa27b8bba8565085a71239bb3db5ec0b436959811276",
+      "matched": true
+    },
+    {
+      "id": "pcp-installed:skills/acr-os/references/PCP_OS_Overview.md",
+      "sha256": "c8ce74f1282d87cae29353bdca7cfaaf297045ea538a158c778941e0e149a17a",
+      "matched": true
+    },
+    {
+      "id": "pcp-installed:skills/acr-os/references/machines.tsv",
+      "sha256": "31236befbfb6bbb8a98ffb060c1c216b13c7e39ed5f5f64ff58c0a8bf53055f4",
+      "matched": true
+    },
+    {
+      "id": "pcp-installed:skills/acr-os/scripts/linux-x86_64/pcpos",
+      "sha256": "dd68d895f11fa419f5508377106d18a2beeda0676c6441c017d987b5b8aaf93a",
+      "matched": true
+    },
+    {
+      "id": "pcp-installed:skills/acr-review/references/NOTICE.md",
+      "sha256": "4c433b20910a96d567da3b0f10e8370f0a5e5c3b1a7b2b3e626636436cc58fc2",
+      "matched": true
+    },
+    {
+      "id": "pcp-installed:skills/acr-review/references/edition/LICENSE.md",
+      "sha256": "5ea0ffa6f37d4c803d44dffa3b25c7a5b7a22fd34a2083b41399ef3449de7b66",
+      "matched": true
+    },
+    {
+      "id": "pcp-installed:skills/acr-review/references/edition/NOTICE.md",
+      "sha256": "5226455a892d790fd6ffb93b90130d89331610eb03381ec1e1ba7ee06f52c7f8",
+      "matched": true
+    },
+    {
+      "id": "pcp-installed:skills/acr-review/references/edition/PRICING.md",
+      "sha256": "1daacace9a32d2f936a713c17eec74e16356a6009392ce35324188fd84db854d",
+      "matched": true
+    },
+    {
+      "id": "pcp-installed:skills/acr-review/references/edition/EDITION.json",
+      "sha256": "c532ca689165c9edac8cd30e9f36cbd064480d9e7bc25ad1206c19ceaf27a7ea",
+      "matched": true
+    },
+    {
+      "id": "pcp-installed:skills/acr-review/references/edition/EVIDENCE_STATUS.md",
+      "sha256": "9d7f83923171c61655f9d4c1f5901ac3ca4d7e844a2894be6c7ba5b82216c24a",
+      "matched": true
+    },
+    {
+      "id": "pcp-installed:skills/acr-review/references/method/MANIFEST.json",
+      "sha256": "3949b2401d0a835cb116c22e44821993cbac59bbd2b281572ebb1b04e8296c18",
+      "matched": true
+    },
+    {
+      "id": "pcp-installed:skills/acr-review/references/method/NOTICE.md",
+      "sha256": "73d24cecddcef3538d0740dc2790b59dfcb282961322fe504254c0a8f78d33cc",
+      "matched": true
+    },
+    {
+      "id": "pcp-installed:skills/acr-review/references/method/KERNEL.md",
+      "sha256": "01bf42c8c662fa0d9d42e50e40eebd422f50ff8298680bcc71144a339e2e29de",
+      "matched": true
+    }
+  ],
+  "probe_readback": {
+    "baseline": {
+      "cases": 18,
+      "violated_ids": [
+        "R02",
+        "R03",
+        "I03",
+        "I04",
+        "D01",
+        "D02",
+        "N02",
+        "N03"
+      ],
+      "imported_modules_checked": 33,
+      "source_files_checked_by_probe": 127,
+      "results_sha256": "ddbfecb4ee757eb97c8d08649e6b90ef8d4053b490810d61678c693d5d3aafc9"
+    },
+    "candidate": {
+      "cases": 18,
+      "violated_ids": [
+        "I03",
+        "I04",
+        "D01",
+        "D02",
+        "N02",
+        "N03"
+      ],
+      "imported_modules_checked": 34,
+      "source_files_checked_by_probe": 128,
+      "results_sha256": "dbb484df1302ace27e2a176cfd7da7bbb245dd239bc051b459c2a310f01655a3"
+    }
+  },
+  "changed_criteria": [
+    [
+      "R02",
+      false,
+      true
+    ],
+    [
+      "R03",
+      false,
+      true
+    ]
+  ],
+  "initial_and_packaged_probe_observations_equal": true,
+  "preflight_protocol_sha256": "79831dc3ef43092bee43bbc681b217ea5f1c208de13a8daa2f6c3aa0f55b6319",
+  "preflight_artifact_bindings_checked": 8,
+  "compilation_passed": true,
+  "independent_external_validation": false,
+  "scope": "Supervisor byte and reported-outcome reconciliation; no new comparative trial or additional source-revision run."
+}

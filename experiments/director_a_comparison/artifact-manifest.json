@@ -1,0 +1,322 @@
+{
+  "schema": "director-a-comparison-preparation-manifest/1",
+  "created_utc": "2026-12-09T01:28:51.035955+00:00",
+  "baseline_commit": "84912b5ec1b9b2542ad038e3866813d26685a1d2",
+  "files": [
+    {
+      "path": "README.md",
+      "size": 50501,
+      "sha256": "29d050a0dd5acf64721eed5c61e561b2b5da524e6d915ce3d6197095568b7ef3"
+    },
+    {
+      "path": "docs/testing-and-dev.md",
+      "size": 81110,
+      "sha256": "8f61ce0ca321f24bb309890782c7fe4a749255078a9db65409d7bb72e81a34dd"
+    },
+    {
+      "path": "evidence/development-probes/baseline-junit.xml",
+      "size": 8133,
+      "sha256": "0b9bcad89e11791b4a1ba74ecb25352fc8b34a45e8132fa361389815b4b34304"
+    },
+    {
+      "path": "evidence/development-probes/baseline-results.json",
+      "size": 28246,
+      "sha256": "ddbfecb4ee757eb97c8d08649e6b90ef8d4053b490810d61678c693d5d3aafc9"
+    },
+    {
+      "path": "evidence/development-probes/baseline-run.json",
+      "size": 1675,
+      "sha256": "16a51edbc40b0d0000753594f6ea227fe87b8b6f71afd821a9f2880e49e7f656"
+    },
+    {
+      "path": "evidence/development-probes/baseline-source-manifest.json",
+      "size": 33399,
+      "sha256": "3b0ad0527008ed8b04233955f0f826e1af7248e2598b21f89b99d62f5c791f0e"
+    },
+    {
+      "path": "evidence/development-probes/baseline-stderr.txt",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "evidence/development-probes/baseline-stdout.txt",
+      "size": 5741,
+      "sha256": "e9abf32e30f0e909159a0c3124cdd94b6fdd8641ed97d67998da710566fd0726"
+    },
+    {
+      "path": "evidence/development-probes/candidate-junit.xml",
+      "size": 6667,
+      "sha256": "2a8627f01139405638a15cb3e9eb525d933475251847a4248b7c73a04211dcb0"
+    },
+    {
+      "path": "evidence/development-probes/candidate-results.json",
+      "size": 28662,
+      "sha256": "dbb484df1302ace27e2a176cfd7da7bbb245dd239bc051b459c2a310f01655a3"
+    },
+    {
+      "path": "evidence/development-probes/candidate-run.json",
+      "size": 1682,
+      "sha256": "aac2209604a5d509c36888be2e7d9f70e62ef09a8206b54bd6747c1da1e91591"
+    },
+    {
+      "path": "evidence/development-probes/candidate-source-manifest.json",
+      "size": 33671,
+      "sha256": "d65cbf8f8c9ddb828a82315cdac905d5dd12e5ea8efa2e10eac584b0e651d77b"
+    },
+    {
+      "path": "evidence/development-probes/candidate-stderr.txt",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "evidence/development-probes/candidate-stdout.txt",
+      "size": 4437,
+      "sha256": "c04f76c6fa0e7aced4a175409a868b7752de3bc245770faa0b5aadc94b20233f"
+    },
+    {
+      "path": "evidence/development-probes/final-layout/baseline-junit.xml",
+      "size": 8093,
+      "sha256": "07033d87d922644451f971d2ee545a0830977d846dbb65773dded97bcd12e106"
+    },
+    {
+      "path": "evidence/development-probes/final-layout/baseline-results.json",
+      "size": 28246,
+      "sha256": "ddbfecb4ee757eb97c8d08649e6b90ef8d4053b490810d61678c693d5d3aafc9"
+    },
+    {
+      "path": "evidence/development-probes/final-layout/baseline-run.json",
+      "size": 1696,
+      "sha256": "49cee0034bbe50d915fde5ba25fd0b1a02d1a8e842ca5fa5b18aaa9f6ee9088f"
+    },
+    {
+      "path": "evidence/development-probes/final-layout/baseline-source-manifest.json",
+      "size": 33399,
+      "sha256": "3b0ad0527008ed8b04233955f0f826e1af7248e2598b21f89b99d62f5c791f0e"
+    },
+    {
+      "path": "evidence/development-probes/final-layout/baseline-stderr.txt",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "evidence/development-probes/final-layout/baseline-stdout.txt",
+      "size": 5701,
+      "sha256": "e50e3d3ec99abda29a4bf1a62d4223a645be83a8ffa65fd99f943d9a407aa750"
+    },
+    {
+      "path": "evidence/development-probes/final-layout/candidate-junit.xml",
+      "size": 6637,
+      "sha256": "3f750b8f2b0441a2dc0971183c514600cb4bfb55ae9dd159dba3bb03f865b159"
+    },
+    {
+      "path": "evidence/development-probes/final-layout/candidate-results.json",
+      "size": 28662,
+      "sha256": "dbb484df1302ace27e2a176cfd7da7bbb245dd239bc051b459c2a310f01655a3"
+    },
+    {
+      "path": "evidence/development-probes/final-layout/candidate-run.json",
+      "size": 1703,
+      "sha256": "c793c30e95c3c979620acf94578eb7dbc329056e8181e759c9f63fd870cf273c"
+    },
+    {
+      "path": "evidence/development-probes/final-layout/candidate-source-manifest.json",
+      "size": 33671,
+      "sha256": "d65cbf8f8c9ddb828a82315cdac905d5dd12e5ea8efa2e10eac584b0e651d77b"
+    },
+    {
+      "path": "evidence/development-probes/final-layout/candidate-stderr.txt",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "evidence/development-probes/final-layout/candidate-stdout.txt",
+      "size": 4407,
+      "sha256": "929a8571dbda91f2bc47850ed1ac914a7f79df182d4bbb731b0847a7be6291f7"
+    },
+    {
+      "path": "evidence/development-probes/final-layout/summary.json",
+      "size": 626,
+      "sha256": "3efda4c4bfcb2f736347ca350a1f76a2db4bd2685222b96e07de84e7e16e0e70"
+    },
+    {
+      "path": "evidence/development-probes/initial-executed-sources/run_public_gate_probe.py.txt",
+      "size": 6122,
+      "sha256": "f67f45948fa918faf113e9f278507240ee96579f82e2f1b1c0249e54f4f39556"
+    },
+    {
+      "path": "evidence/development-probes/initial-executed-sources/test_public_gate_cases.py.txt",
+      "size": 9764,
+      "sha256": "3c0fc0b3b7d9f128191c5af1bc31c2ec7422f9d23e770970514221f5c9a55a31"
+    },
+    {
+      "path": "evidence/development-probes/public-challenge-snapshot.json",
+      "size": 12025,
+      "sha256": "1eea6044b99d51e4e9c10e9b141dbbfb9614840c0670d1c2a20a8e9f3f48f9a5"
+    },
+    {
+      "path": "evidence/development-probes/runtime-inventory.json",
+      "size": 11140,
+      "sha256": "86ad3a0025232a5c1ea87d0ab1a5f2b83bb80fb761daff69ba328a57172d9bf6"
+    },
+    {
+      "path": "evidence/development-probes/summary.json",
+      "size": 626,
+      "sha256": "de961fca047dc3c4ed59d4a68b5a4bad59fea00722bb11479c55fe25b6f01933"
+    },
+    {
+      "path": "experiments/director_a_comparison/README.md",
+      "size": 9137,
+      "sha256": "963037467d042301e512060a80e83e382618a6068902f12c1c18c74ac9cb2e47"
+    },
+    {
+      "path": "experiments/director_a_comparison/__init__.py",
+      "size": 82,
+      "sha256": "7cda230e7792a8329410800b4e4064230e75e6cce0fcfc826b5e3f907080bc23"
+    },
+    {
+      "path": "experiments/director_a_comparison/arms/acr.md",
+      "size": 1236,
+      "sha256": "56eb1bb0531fbe9cc6549567f24f3a2ef82db977e34f900b71bc40d940a8f3a9"
+    },
+    {
+      "path": "experiments/director_a_comparison/arms/ordinary.md",
+      "size": 1173,
+      "sha256": "8c0657416cec5750aa1dc6bc611247377c8df8171ebb75e1b9d127982d0c761f"
+    },
+    {
+      "path": "experiments/director_a_comparison/development_probes/README.md",
+      "size": 9352,
+      "sha256": "825fc72fa463c3546f23a18cd9710d54eeff439e78d9607abc03e2384ea6a8af"
+    },
+    {
+      "path": "experiments/director_a_comparison/development_probes/public_gate_cases.py",
+      "size": 9764,
+      "sha256": "3c0fc0b3b7d9f128191c5af1bc31c2ec7422f9d23e770970514221f5c9a55a31"
+    },
+    {
+      "path": "experiments/director_a_comparison/development_probes/run_public_gate_probe.py",
+      "size": 6117,
+      "sha256": "f247272ef331265c4869d744b2f7cf7da6ac484a3f78cfdee239b447294545a8"
+    },
+    {
+      "path": "experiments/director_a_comparison/evidence/parent-readback.json",
+      "size": 4814,
+      "sha256": "02c0f9bf949aa73b55556ba501617d868f36a8ad634f58a384f01ccd4837b422"
+    },
+    {
+      "path": "experiments/director_a_comparison/evidence/preflight/draft.stderr.txt",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "experiments/director_a_comparison/evidence/preflight/draft.stdout.txt",
+      "size": 2830,
+      "sha256": "e356667b22e50cae6b41594eb341c6e0c19e2ebfb6c83108b0d5430f474ae18d"
+    },
+    {
+      "path": "experiments/director_a_comparison/evidence/preflight/initial-draft.stderr.txt",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "experiments/director_a_comparison/evidence/preflight/initial-draft.stdout.txt",
+      "size": 2830,
+      "sha256": "820930771c0d7b31a9e3be315e921389fa0337cb0e5afde6f1b995739e91e74f"
+    },
+    {
+      "path": "experiments/director_a_comparison/evidence/preflight/initial-run.json",
+      "size": 2080,
+      "sha256": "cc264a8df461ecdb535891c4553df6dd0efd42137d71fff035b08949d04b2cf9"
+    },
+    {
+      "path": "experiments/director_a_comparison/evidence/preflight/run.json",
+      "size": 2120,
+      "sha256": "aab1989dbf283ca59b0d4d0a14e90cc7beb1961e05818a7227e8a9d57966fd32"
+    },
+    {
+      "path": "experiments/director_a_comparison/evidence/preflight/selftests.junit.xml",
+      "size": 7880,
+      "sha256": "c9d01012a2a32b9f17fd46a2addcfc8886897c8894fa2117d591254a0073b7ba"
+    },
+    {
+      "path": "experiments/director_a_comparison/evidence/preflight/selftests.stderr.txt",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "experiments/director_a_comparison/evidence/preflight/selftests.stdout.txt",
+      "size": 99,
+      "sha256": "9971ba20a8414836229bc51b46ec5106421af9e9161f22eea939cc0863d3e8a4"
+    },
+    {
+      "path": "experiments/director_a_comparison/evidence/source-observations.json",
+      "size": 946,
+      "sha256": "2cc8906dc18b75f2bdee52fbb3ef9200b82849eede14a3ee3b44a0fe928429d2"
+    },
+    {
+      "path": "experiments/director_a_comparison/license-scope-notes.md",
+      "size": 13593,
+      "sha256": "1052fcb00d028bd0937cf2aed3fed931f84936e649bc22f6daecc6c5c2bb145b"
+    },
+    {
+      "path": "experiments/director_a_comparison/material-schedule.json",
+      "size": 74766,
+      "sha256": "26247dffd880172246b9cc0fad2d82637b42d6e24cb4ecea80dc129c5cd7498e"
+    },
+    {
+      "path": "experiments/director_a_comparison/preflight.py",
+      "size": 17332,
+      "sha256": "fbaf2b73b89c85d7c99d1f78d50992a31cc322c70a951fc006f43157211a9b1f"
+    },
+    {
+      "path": "experiments/director_a_comparison/protocol.json",
+      "size": 5340,
+      "sha256": "79831dc3ef43092bee43bbc681b217ea5f1c208de13a8daa2f6c3aa0f55b6319"
+    },
+    {
+      "path": "experiments/director_a_comparison/references/ssi-baseline-LICENSE.txt",
+      "size": 1075,
+      "sha256": "93924a9484bc58bdefb1620c78af46d3ef0bdabb7c956c66e38bb3d3c9e4eb5e"
+    },
+    {
+      "path": "experiments/director_a_comparison/references/ssi-license-scope.md",
+      "size": 963,
+      "sha256": "933952f3560389766a211717516da8ffa8e5bec7f70ec2092a45ee6dc34432d7"
+    },
+    {
+      "path": "experiments/director_a_comparison/shared/isolation.md",
+      "size": 1622,
+      "sha256": "61e23fd10954d0fb8577ca1c2be25056351771741eb5e7cc77a589fff0126e8e"
+    },
+    {
+      "path": "experiments/director_a_comparison/shared/permissions.md",
+      "size": 966,
+      "sha256": "b970c45698bf8df7ad902b41840feaf8f82b17a0a25c2c1579333d7244792299"
+    },
+    {
+      "path": "experiments/director_a_comparison/shared/resources.json",
+      "size": 112,
+      "sha256": "11cd6ab7129b949232ce6f9ac329a76c335c168c76cb18293390f0475ed1fda1"
+    },
+    {
+      "path": "experiments/director_a_comparison/shared/tools.md",
+      "size": 1011,
+      "sha256": "8c1f34118247bf2fc5be19a75b63986bdd9ae5c9e467231bad1c5cc77b089bb9"
+    },
+    {
+      "path": "experiments/director_a_comparison/task-contract-template.json",
+      "size": 364,
+      "sha256": "775bdc6b848009d4b58c82043316840c8ecf5c3c37ec295ea27d18be1554bfe7"
+    },
+    {
+      "path": "tests/test_director_a_comparison_preflight.py",
+      "size": 16663,
+      "sha256": "f053d927cc22753569dec640ac53e135447efbd420910f47ba072e8f516053ad"
+    }
+  ],
+  "exclusions": [
+    "This manifest itself",
+    "evidence/pcpos-session receipts and supervisor readback created after recording"
+  ],
+  "scope": "Changed preparation artifacts and disclosed development observations only; no method-effectiveness result."
+}

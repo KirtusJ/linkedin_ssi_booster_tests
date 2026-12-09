@@ -1,0 +1,20 @@
+{
+  "schema": "director-a-source-observations/1",
+  "observation_scope": "Read-only GitHub connector responses during preparation; branch/tag state can change later.",
+  "upstream": {
+    "url": "https://api.github.com/repos/samjd-zz/linkedin_ssi_booster/commits/main",
+    "commit": "84912b5ec1b9b2542ad038e3866813d26685a1d2",
+    "tree": "5878d4638f46721f63ff2e67fb9c3e8107e3ced7"
+  },
+  "tag_lookup": {
+    "url": "https://api.github.com/repos/samjd-zz/linkedin_ssi_booster/git/matching-refs/tags/beta-v0.0.4.2",
+    "result": [],
+    "interpretation": "No matching ref returned for this exact prefix; the commit binds the baseline. This does not rule out other aliases."
+  },
+  "rendezvous": {
+    "url": "https://github.com/KirtusJ/linkedin_ssi_booster_tests/pull/1",
+    "observed_head": "1145c40bb5771db0fb05596ffd710abbd6884250",
+    "observed_base": "84912b5ec1b9b2542ad038e3866813d26685a1d2"
+  },
+  "comparison_trial_executed": false
+}

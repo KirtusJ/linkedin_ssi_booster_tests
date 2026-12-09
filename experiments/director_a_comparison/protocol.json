@@ -1,0 +1,213 @@
+{
+  "schema_version": 1,
+  "status": "draft",
+  "baseline": {
+    "repository": "https://github.com/KirtusJ/linkedin_ssi_booster_tests",
+    "commit": "84912b5ec1b9b2542ad038e3866813d26685a1d2"
+  },
+  "arms": [
+    {
+      "id": "ordinary",
+      "model": null,
+      "tools": {
+        "path": "shared/tools.md",
+        "sha256": "8c1f34118247bf2fc5be19a75b63986bdd9ae5c9e467231bad1c5cc77b089bb9"
+      },
+      "permissions": {
+        "path": "shared/permissions.md",
+        "sha256": "b970c45698bf8df7ad902b41840feaf8f82b17a0a25c2c1579333d7244792299"
+      },
+      "resources": {
+        "path": "shared/resources.json",
+        "sha256": "11cd6ab7129b949232ce6f9ac329a76c335c168c76cb18293390f0475ed1fda1"
+      },
+      "instructions": {
+        "path": "arms/ordinary.md",
+        "sha256": "8c0657416cec5750aa1dc6bc611247377c8df8171ebb75e1b9d127982d0c761f"
+      }
+    },
+    {
+      "id": "acr",
+      "model": null,
+      "tools": {
+        "path": "shared/tools.md",
+        "sha256": "8c1f34118247bf2fc5be19a75b63986bdd9ae5c9e467231bad1c5cc77b089bb9"
+      },
+      "permissions": {
+        "path": "shared/permissions.md",
+        "sha256": "b970c45698bf8df7ad902b41840feaf8f82b17a0a25c2c1579333d7244792299"
+      },
+      "resources": {
+        "path": "shared/resources.json",
+        "sha256": "11cd6ab7129b949232ce6f9ac329a76c335c168c76cb18293390f0475ed1fda1"
+      },
+      "instructions": {
+        "path": "arms/acr.md",
+        "sha256": "56eb1bb0531fbe9cc6549567f24f3a2ef82db977e34f900b71bc40d940a8f3a9"
+      },
+      "acr_artifact": null
+    }
+  ],
+  "tasks": {
+    "contract": null,
+    "holdout": null,
+    "development_ids": [
+      "published:gpta3:G01",
+      "published:gpta3:G02",
+      "published:gpta3:G03",
+      "published:gpta3:G04",
+      "published:gpta3:G05",
+      "published:gpta3:G06",
+      "published:gpta3:G07",
+      "published:gpta3:G08",
+      "published:gpta3:G09",
+      "published:gpta3:G10",
+      "published:gpta3:G11",
+      "published:gpta3:G12",
+      "published:gpta3:G13",
+      "published:gpta3:G14",
+      "published:gpta3:G15",
+      "published:gpta3:G16",
+      "published:gpta3:G17",
+      "published:gpta3:G18",
+      "published:gpta3:G19",
+      "published:gpta3:G20",
+      "published:gpta3:G21",
+      "published:gpta3:G22",
+      "published:gpta3:G23",
+      "published:gpta3:G24",
+      "published:gpta3:G25",
+      "published:gpta3:G26",
+      "published:gpta3:G27",
+      "published:gpta3:G28",
+      "published:gpta3:G29",
+      "published:gpta3:G30",
+      "published:gpta3:G31",
+      "published:gpta3:G32",
+      "published:gpta3:G33",
+      "published:gpta3:G34",
+      "published:gpta3:G35",
+      "published:gpta3:G36",
+      "published:gpta3:G37",
+      "published:gpta3:G38",
+      "published:gpta3:G39",
+      "director_a_development:R01",
+      "director_a_development:R02",
+      "director_a_development:R03",
+      "director_a_development:R04",
+      "director_a_development:R05",
+      "director_a_development:I01",
+      "director_a_development:I02",
+      "director_a_development:I03",
+      "director_a_development:I04",
+      "director_a_development:D01",
+      "director_a_development:D02",
+      "director_a_development:D03",
+      "director_a_development:D04",
+      "director_a_development:N01",
+      "director_a_development:N02",
+      "director_a_development:N03",
+      "director_a_development:N04",
+      "director_a_development:N05",
+      "G01",
+      "G02",
+      "G03",
+      "G04",
+      "G05",
+      "G06",
+      "G07",
+      "G08",
+      "G09",
+      "G10",
+      "G11",
+      "G12",
+      "G13",
+      "G14",
+      "G15",
+      "G16",
+      "G17",
+      "G18",
+      "G19",
+      "G20",
+      "G21",
+      "G22",
+      "G23",
+      "G24",
+      "G25",
+      "G26",
+      "G27",
+      "G28",
+      "G29",
+      "G30",
+      "G31",
+      "G32",
+      "G33",
+      "G34",
+      "G35",
+      "G36",
+      "G37",
+      "G38",
+      "G39",
+      "R01",
+      "R02",
+      "R03",
+      "R04",
+      "R05",
+      "I01",
+      "I02",
+      "I03",
+      "I04",
+      "D01",
+      "D02",
+      "D03",
+      "D04",
+      "N01",
+      "N02",
+      "N03",
+      "N04",
+      "N05"
+    ]
+  },
+  "evaluator": {
+    "id": null,
+    "patch_author_ids": [
+      "Director A /root",
+      "Director A delegated engineering reviewers"
+    ],
+    "appointment": null
+  },
+  "design": {
+    "repetitions": 1,
+    "order": "randomized_within_task",
+    "seed": null,
+    "isolation": {
+      "path": "shared/isolation.md",
+      "sha256": "61e23fd10954d0fb8577ca1c2be25056351771741eb5e7cc77a589fff0126e8e"
+    },
+    "primary_metric": "correct_resolution_within_budget",
+    "min_success_delta": null,
+    "max_cost_ratio": null,
+    "max_serious_regressions": null,
+    "decision_rules": null
+  },
+  "licenses": [
+    {
+      "material": "baseline",
+      "status": "documented",
+      "terms": {
+        "path": "references/ssi-baseline-LICENSE.txt",
+        "sha256": "93924a9484bc58bdefb1620c78af46d3ef0bdabb7c956c66e38bb3d3c9e4eb5e"
+      },
+      "acknowledgment": {
+        "path": "references/ssi-license-scope.md",
+        "sha256": "933952f3560389766a211717516da8ffa8e5bec7f70ec2092a45ee6dc34432d7"
+      }
+    },
+    {
+      "material": "acr_artifact",
+      "status": "unresolved",
+      "terms": null,
+      "acknowledgment": null
+    }
+  ]
+}

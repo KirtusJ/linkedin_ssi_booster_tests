@@ -1,0 +1,48 @@
+{
+  "observations": [
+    {
+      "name": "draft",
+      "argv": [
+        "/tmp/director-a-ssi-venv/bin/python",
+        "-m",
+        "experiments.director_a_comparison.preflight",
+        "experiments/director_a_comparison/protocol.json"
+      ],
+      "exit_code": 2,
+      "started_utc": "2026-12-09T01:27:31.916213+00:00",
+      "ended_utc": "2026-12-09T01:27:31.956248+00:00",
+      "environment_overrides": {},
+      "stdout_sha256": "e356667b22e50cae6b41594eb341c6e0c19e2ebfb6c83108b0d5430f474ae18d",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "selftests",
+      "argv": [
+        "/tmp/director-a-ssi-venv/bin/python",
+        "-m",
+        "pytest",
+        "--noconftest",
+        "-q",
+        "tests/test_director_a_comparison_preflight.py",
+        "--junitxml=/workspace/scratch/3cf51ba7c65b/director-a-ssi-comparison-prep/experiments/director_a_comparison/evidence/preflight/selftests.junit.xml"
+      ],
+      "exit_code": 0,
+      "started_utc": "2026-12-09T01:25:04.444521+00:00",
+      "ended_utc": "2026-12-09T01:25:04.972017+00:00",
+      "environment_overrides": {
+        "PYTEST_DISABLE_PLUGIN_AUTOLOAD": "1",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "HF_HUB_OFFLINE": "1",
+        "TRANSFORMERS_OFFLINE": "1"
+      },
+      "stdout_sha256": "9971ba20a8414836229bc51b46ec5106421af9e9161f22eea939cc0863d3e8a4",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "python_version": "Python 3.12.16",
+  "checker_sha256": "fbaf2b73b89c85d7c99d1f78d50992a31cc322c70a951fc006f43157211a9b1f",
+  "test_sha256": "f053d927cc22753569dec640ac53e135447efbd420910f47ba072e8f516053ad",
+  "protocol_sha256": "79831dc3ef43092bee43bbc681b217ea5f1c208de13a8daa2f6c3aa0f55b6319",
+  "note": "Focused synthetic checker tests; draft remains blocked. No comparative trial executed.",
+  "supersedes": "initial-draft.stdout.txt used namespace-qualified exposed IDs only; final draft includes the raw public IDs as aliases as well. Selftests were not rerun because code did not change."
+}

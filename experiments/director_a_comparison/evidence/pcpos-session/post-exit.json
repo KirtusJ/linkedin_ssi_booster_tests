@@ -1,0 +1,35 @@
+{
+  "observed_utc": "2026-12-09T01:29:02.871774+00:00",
+  "supervisor": "Director A /root",
+  "register_events": 9,
+  "register_sha256": "a173ff3d54ab1d6a24e19430c68d403fd09bd1209b4f1136af50c6ddc2a4d740",
+  "artifact_files_checked": 62,
+  "artifact_mismatches": 0,
+  "artifact_manifest_sha256": "776552dcb49b58cb9be82690d153fe651b45c0aac7870563dd27efc8da771345",
+  "native_checks": [
+    {
+      "argv": [
+        "/home/agent/.codex/plugins/cache/created-by-me-remote/pcp-acr-os-enterprise/1.0.18/skills/acr-os/scripts/linux-x86_64/pcpos",
+        "verify",
+        "/workspace/scratch/3cf51ba7c65b/director-a-ssi-comparison-prep/experiments/director_a_comparison/evidence/pcpos-session/register.jsonl"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "e216016a5908c4fd3a00722d96eedd4cddf63b7038abdc5f8ba899efda68f981",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "/home/agent/.codex/plugins/cache/created-by-me-remote/pcp-acr-os-enterprise/1.0.18/skills/acr-os/scripts/linux-x86_64/pcpos",
+        "status",
+        "/workspace/scratch/3cf51ba7c65b/director-a-ssi-comparison-prep/experiments/director_a_comparison/evidence/pcpos-session/register.jsonl"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "b61e3e40c4a8d12ef885df47e6d8cb2e89e4f94fe46a5955317ecb1627c4417b",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "all_recording_requests_accepted": true,
+  "process_reaped": true,
+  "acr_use": "NOT_IN_USE",
+  "scope": "Byte binding in the Linux-hosted program; labels do not authenticate actors, and this is not a method comparison, guest boot, or external validation."
+}

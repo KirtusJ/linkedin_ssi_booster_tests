@@ -1,0 +1,8 @@
+{"jsonrpc": "2.0", "id": 1, "method": "initialize", "params": {"protocolVersion": "2024-11-05", "capabilities": {}, "clientInfo": {"name": "director-a-offline-experiments", "version": "1.0"}}}
+{"jsonrpc": "2.0", "id": 2, "method": "tools/call", "params": {"name": "acr_begin", "arguments": {}}}
+{"jsonrpc": "2.0", "id": 3, "method": "tools/call", "params": {"name": "acr_artifact", "arguments": {"path": "experiments/director_a_comparison/artifact-manifest.json", "name": "ssi-artifact-manifest-c501d97215a1", "origin": "PRODUCED", "record": true}}}
+{"jsonrpc": "2.0", "id": 4, "method": "tools/call", "params": {"name": "acr_artifact", "arguments": {"path": "experiments/director_a_comparison/protocol.json", "name": "ssi-protocol-d3d64a42d5f4", "origin": "PRODUCED", "record": true}}}
+{"jsonrpc": "2.0", "id": 5, "method": "tools/call", "params": {"name": "acr_artifact", "arguments": {"path": "experiments/director_a_comparison/material-schedule.json", "name": "ssi-material-schedule-0b60ea35460e", "origin": "PRODUCED", "record": true}}}
+{"jsonrpc": "2.0", "id": 6, "method": "tools/call", "params": {"name": "acr_artifact", "arguments": {"path": "experiments/director_a_comparison/evidence/preflight/draft.stdout.txt", "name": "ssi-draft.stdout-fe98f2fc9609", "origin": "PRODUCED", "record": true}}}
+{"jsonrpc": "2.0", "id": 7, "method": "tools/call", "params": {"name": "acr_status", "arguments": {}}}
+{"jsonrpc": "2.0", "id": 8, "method": "tools/call", "params": {"name": "acr_verify", "arguments": {}}}

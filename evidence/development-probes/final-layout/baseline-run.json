@@ -1,0 +1,38 @@
+{
+  "started_utc": "2026-12-09T01:23:58.619822+00:00",
+  "ended_utc": "2026-12-09T01:23:59.882167+00:00",
+  "command": [
+    "/tmp/director-a-ssi-venv/bin/python",
+    "-m",
+    "pytest",
+    "/workspace/scratch/3cf51ba7c65b/director-a-ssi-comparison-prep/experiments/director_a_comparison/development_probes/public_gate_cases.py",
+    "-q",
+    "--tb=short",
+    "-ra",
+    "--rootdir=/tmp/director-a-public-baseline-icz3zapp",
+    "--junitxml=/workspace/scratch/3cf51ba7c65b/director-a-ssi-comparison-prep/evidence/development-probes/final-layout/baseline-junit.xml"
+  ],
+  "cwd": "/tmp/director-a-public-baseline-icz3zapp",
+  "environment_overrides": {
+    "PYTHONPATH": "/tmp/director-a-public-baseline-icz3zapp",
+    "PYTEST_DISABLE_PLUGIN_AUTOLOAD": "1",
+    "MODEL2VEC_ENABLED": "false",
+    "DATABASE_ENABLED": "false",
+    "NO_PROXY": "*",
+    "no_proxy": "*",
+    "HF_HUB_OFFLINE": "1",
+    "TRANSFORMERS_OFFLINE": "1",
+    "AVATAR_DATA_DIR": "/tmp/director-a-public-baseline-icz3zapp/synthetic-avatar",
+    "TRUTH_GATE_WHITELISTED_PHRASES": "",
+    "CONSOLE_GROUNDING_TECH_KEYWORDS": "python,rust",
+    "TRUTH_GATE_BM25_THRESHOLD": "1",
+    "TRUTH_GATE_SPACY_SIM_FLOOR": "0.1",
+    "TRUTH_GATE_FACT_SIM_FLOOR": "0.05",
+    "DIRECTOR_A_PROBE_SOURCE_ROOT": "/tmp/director-a-public-baseline-icz3zapp",
+    "DIRECTOR_A_PROBE_COMMIT": "84912b5ec1b9b2542ad038e3866813d26685a1d2",
+    "DIRECTOR_A_PROBE_RESULT": "/workspace/scratch/3cf51ba7c65b/director-a-ssi-comparison-prep/evidence/development-probes/final-layout/baseline-results.json"
+  },
+  "returncode": 1,
+  "case_file_sha256": "3c0fc0b3b7d9f128191c5af1bc31c2ec7422f9d23e770970514221f5c9a55a31",
+  "verified_source_file_count": 127
+}

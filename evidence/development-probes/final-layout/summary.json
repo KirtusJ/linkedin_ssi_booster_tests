@@ -1,0 +1,21 @@
+{
+  "exposure": "ALREADY_PUBLIC_DEVELOPMENT_CASES",
+  "runs": {
+    "baseline": {
+      "commit": "84912b5ec1b9b2542ad038e3866813d26685a1d2",
+      "pytest_exit": 1,
+      "cases": 18,
+      "criteria_met": 10,
+      "criteria_violated": 8
+    },
+    "candidate": {
+      "commit": "99690253a348b078d59b2e53ad2a4ff3b58aabd5",
+      "pytest_exit": 1,
+      "cases": 18,
+      "criteria_met": 12,
+      "criteria_violated": 6
+    }
+  },
+  "scope": "Reproduction and comparison of source revisions; not ACR versus ordinary-work evaluation",
+  "runner_sha256": "f247272ef331265c4869d744b2f7cf7da6ac484a3f78cfdee239b447294545a8"
+}

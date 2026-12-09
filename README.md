@@ -496,3 +496,7 @@ Copy `.env.example` to `.env` and fill in required values. Key variables include
 See [docs/environment-variables.md](docs/environment-variables.md) for comprehensive reference covering 40+ configuration options across Buffer, Ollama, truth gate, Model2Vec, voice/TTS, image generation, Strudel music, Katzilla external evidence, and database integration.
 
 [MIT License](LICENSE) — see LICENSE for details.
+
+## Bounded method-comparison preparation
+
+The [Director A comparison-preparation package](experiments/director_a_comparison/README.md) contains a draft matched-resource protocol, an offline structural preflight checker, pinned material/license observations, and disclosed development controls. It does not report an ACR-versus-ordinary experiment or create license permissions.

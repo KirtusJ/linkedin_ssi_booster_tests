@@ -1,0 +1,28 @@
+{
+  "argv": [
+    "/tmp/director-a-ssi-venv/bin/python",
+    "/workspace/scratch/3cf51ba7c65b/director-a-ssi-lab/experiments/director_a/pcpos_record.py",
+    "--binary",
+    "/home/agent/.codex/plugins/cache/created-by-me-remote/pcp-acr-os-enterprise/1.0.18/skills/acr-os/scripts/linux-x86_64/pcpos",
+    "--method",
+    "/home/agent/.codex/plugins/cache/created-by-me-remote/pcp-acr-enterprise/1.0.17/skills/acr-review/references/method",
+    "--root",
+    "/workspace/scratch/3cf51ba7c65b/director-a-ssi-comparison-prep",
+    "--register",
+    "experiments/director_a_comparison/evidence/pcpos-session/register.jsonl",
+    "--output",
+    "experiments/director_a_comparison/evidence/pcpos-session/recording",
+    "--artifact",
+    "experiments/director_a_comparison/artifact-manifest.json",
+    "--artifact",
+    "experiments/director_a_comparison/protocol.json",
+    "--artifact",
+    "experiments/director_a_comparison/material-schedule.json",
+    "--artifact",
+    "experiments/director_a_comparison/evidence/preflight/draft.stdout.txt"
+  ],
+  "exit_code": 0,
+  "recorder_source_commit": "99690253a348b078d59b2e53ad2a4ff3b58aabd5",
+  "recorder_path": "experiments/director_a/pcpos_record.py",
+  "scope": "Linux-hosted ordinary-work recording; no ACR adoption or guest boot"
+}

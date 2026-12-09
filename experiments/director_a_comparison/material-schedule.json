@@ -1,0 +1,1442 @@
+{
+  "format": "director-a-material-schedule/0.2",
+  "title": "Candidate material and license scope for the bounded SSI comparison",
+  "prepared_by": "Director A",
+  "status": "NONBINDING_PREPARATION_RECORD",
+  "prepared_at_utc": "2026-12-09T01:25:56+00:00",
+  "user_facing_date": "2026-12-08",
+  "user_facing_timezone": "America/Vancouver",
+  "operative_license_or_contract": false,
+  "creates_or_accepts_an_offer": false,
+  "changes_existing_licenses": false,
+  "purpose": "Identify concrete materials, source evidence and unresolved boundaries for a possible later written permission and contribution arrangement. Existing licenses remain in place. No new license, acceptance, warranty or fee obligation is created.",
+  "authorization_boundary": "The user authorized local preparation and research. That authorization is distinct from granting Shawn or any organization rights to proprietary PCP materials. No new permission request is required to prepare this record.",
+  "intended_free_use_position": {
+    "source": "User position relayed in this session context",
+    "personal_and_commercial_license_fee": 0,
+    "currency": "not material to a zero fee; no positive price is set",
+    "coverage": "Only permissions and user-controlled materials later expressly identified; this schedule is candidate inventory, not activation.",
+    "unselected_details": [
+      "Recipient/legal party",
+      "Redistribution and sublicensing",
+      "Source delivery and source modification",
+      "Customer products and hosted services",
+      "Term, continued rights and termination",
+      "Patent permissions",
+      "Future versions",
+      "Contribution mechanism"
+    ],
+    "separate_costs": "Provider compute, model/API usage, hosting, support and other services are not included or committed by this record."
+  },
+  "repository_pins": [
+    {
+      "repository": "KirtusJ/linkedin_ssi_booster_tests",
+      "role": "baseline",
+      "commit": "84912b5ec1b9b2542ad038e3866813d26685a1d2",
+      "tree": "5878d4638f46721f63ff2e67fb9c3e8107e3ced7"
+    },
+    {
+      "repository": "KirtusJ/linkedin_ssi_booster_tests",
+      "role": "historical experimental repairs",
+      "commit": "99690253a348b078d59b2e53ad2a4ff3b58aabd5",
+      "tree": "dda421907a765d2488c670e16f6aab7c4b4c63dc"
+    },
+    {
+      "repository": "KirtusJ/pcp",
+      "role": "public distribution reference",
+      "default_branch_observed": "master",
+      "commit": "03d68793f754a6057d6fcde87c210a1931e53ee2",
+      "tree": "a700a7146b678b01dd2788f2d119a7768a6ab79b",
+      "branch_url": "https://api.github.com/repos/KirtusJ/pcp/branches/master"
+    }
+  ],
+  "public_document_sources": [
+    {
+      "id": "pcp-public:LICENSE.md",
+      "repository": "KirtusJ/pcp",
+      "commit": "03d68793f754a6057d6fcde87c210a1931e53ee2",
+      "path": "LICENSE.md",
+      "url": "https://github.com/KirtusJ/pcp/blob/03d68793f754a6057d6fcde87c210a1931e53ee2/LICENSE.md",
+      "bytes": 6316,
+      "sha256": "5ea0ffa6f37d4c803d44dffa3b25c7a5b7a22fd34a2083b41399ef3449de7b66",
+      "git_blob_sha1": "37b8ae4b17daef9585ce48f0b7c90f5b47198663",
+      "evidence_status": "retrieved_bytes_match_reported_git_blob"
+    },
+    {
+      "id": "pcp-public:NOTICE.md",
+      "repository": "KirtusJ/pcp",
+      "commit": "03d68793f754a6057d6fcde87c210a1931e53ee2",
+      "path": "NOTICE.md",
+      "url": "https://github.com/KirtusJ/pcp/blob/03d68793f754a6057d6fcde87c210a1931e53ee2/NOTICE.md",
+      "bytes": 3505,
+      "sha256": "0eb494104e98910b8c7f63241fe3709bcf1f835fe17f5d4bf734dfc23c8a1d97",
+      "git_blob_sha1": "9629201b474f629d9643568c83d7fbe58314d54c",
+      "evidence_status": "retrieved_bytes_match_reported_git_blob"
+    },
+    {
+      "id": "pcp-public:THIRD_PARTY_LICENSES.md",
+      "repository": "KirtusJ/pcp",
+      "commit": "03d68793f754a6057d6fcde87c210a1931e53ee2",
+      "path": "THIRD_PARTY_LICENSES.md",
+      "url": "https://github.com/KirtusJ/pcp/blob/03d68793f754a6057d6fcde87c210a1931e53ee2/THIRD_PARTY_LICENSES.md",
+      "bytes": 23292,
+      "sha256": "338bb6422d55b6995c6fe7072180b7bd929af0843dd6bcb63ecd8c641c927e45",
+      "git_blob_sha1": "46f2fd7aeb7050eec699018b0b950516b9e4e8f5",
+      "evidence_status": "retrieved_bytes_match_reported_git_blob"
+    },
+    {
+      "id": "pcp-public:EDITION.json",
+      "repository": "KirtusJ/pcp",
+      "commit": "03d68793f754a6057d6fcde87c210a1931e53ee2",
+      "path": "EDITION.json",
+      "url": "https://github.com/KirtusJ/pcp/blob/03d68793f754a6057d6fcde87c210a1931e53ee2/EDITION.json",
+      "bytes": 3811,
+      "sha256": "daff02e0b34f7cea43dd5a738709831108b9213cff1ebb9c6c82c366be1e5d08",
+      "git_blob_sha1": "f1d2ad4118d2bc0cf3b0106fc35846a30b456a1c",
+      "evidence_status": "retrieved_bytes_match_reported_git_blob"
+    },
+    {
+      "id": "pcp-public:PRICING.md",
+      "repository": "KirtusJ/pcp",
+      "commit": "03d68793f754a6057d6fcde87c210a1931e53ee2",
+      "path": "PRICING.md",
+      "url": "https://github.com/KirtusJ/pcp/blob/03d68793f754a6057d6fcde87c210a1931e53ee2/PRICING.md",
+      "bytes": 2240,
+      "sha256": "1daacace9a32d2f936a713c17eec74e16356a6009392ce35324188fd84db854d",
+      "git_blob_sha1": "fa9b9554a94ec4cb4994ce1c16107290401f5c48",
+      "evidence_status": "retrieved_bytes_match_reported_git_blob"
+    },
+    {
+      "id": "pcp-public:PCP_1.0_Plugins/plugins/pcp-os/method/MANIFEST.json",
+      "repository": "KirtusJ/pcp",
+      "commit": "03d68793f754a6057d6fcde87c210a1931e53ee2",
+      "path": "PCP_1.0_Plugins/plugins/pcp-os/method/MANIFEST.json",
+      "url": "https://github.com/KirtusJ/pcp/blob/03d68793f754a6057d6fcde87c210a1931e53ee2/PCP_1.0_Plugins/plugins/pcp-os/method/MANIFEST.json",
+      "bytes": 9542,
+      "sha256": "6b6d3a680f3fdec811ce7105dd2124e951e272c28a24608f073914f4155853c6",
+      "git_blob_sha1": "5154ebef83714bb3d4593bfe21154f1afd4b2bbc",
+      "evidence_status": "retrieved_bytes_match_reported_git_blob"
+    },
+    {
+      "id": "pcp-public:PCP_1.0_Plugins/plugins/pcp-os/NOTICE.md",
+      "repository": "KirtusJ/pcp",
+      "commit": "03d68793f754a6057d6fcde87c210a1931e53ee2",
+      "path": "PCP_1.0_Plugins/plugins/pcp-os/NOTICE.md",
+      "url": "https://github.com/KirtusJ/pcp/blob/03d68793f754a6057d6fcde87c210a1931e53ee2/PCP_1.0_Plugins/plugins/pcp-os/NOTICE.md",
+      "bytes": 1434,
+      "sha256": "4c433b20910a96d567da3b0f10e8370f0a5e5c3b1a7b2b3e626636436cc58fc2",
+      "git_blob_sha1": "7bb96f3aa04a2e35c8e0bb050f651d91eb67845f",
+      "evidence_status": "retrieved_bytes_match_reported_git_blob"
+    },
+    {
+      "id": "pcp-public:README.md",
+      "repository": "KirtusJ/pcp",
+      "commit": "03d68793f754a6057d6fcde87c210a1931e53ee2",
+      "path": "README.md",
+      "url": "https://github.com/KirtusJ/pcp/blob/03d68793f754a6057d6fcde87c210a1931e53ee2/README.md",
+      "bytes": 7471,
+      "sha256": "d8673aac67941d04a89dcf41d4473b54b6ca836a8ba050b5ee2d339ef7832fab",
+      "git_blob_sha1": "8dafb8e1d28921ce52358ecd953a38848f8fc436",
+      "evidence_status": "retrieved_bytes_match_reported_git_blob"
+    }
+  ],
+  "installed_document_and_artifact_sources": [
+    {
+      "id": "pcp-installed:README.md",
+      "local_path": "/home/agent/.codex/plugins/cache/created-by-me-remote/pcp-acr-os-enterprise/1.0.18/README.md",
+      "package_relative_path": "README.md",
+      "bytes": 3736,
+      "sha256": "d80e0ea090ea3e301b5b8a27df34b31792c932f494ed8c2af1f5193310926486",
+      "git_blob_sha1": "7cb79aecca0856de0e152c683b428e3f53cae44c",
+      "evidence_status": "computed_from_installed_bytes",
+      "review_only_copy": {
+        "local_path": "/home/agent/.codex/plugins/cache/created-by-me-remote/pcp-acr-enterprise/1.0.17/README.md",
+        "same_bytes": false
+      }
+    },
+    {
+      "id": "pcp-installed:skills/acr-os/SKILL.md",
+      "local_path": "/home/agent/.codex/plugins/cache/created-by-me-remote/pcp-acr-os-enterprise/1.0.18/skills/acr-os/SKILL.md",
+      "package_relative_path": "skills/acr-os/SKILL.md",
+      "bytes": 2870,
+      "sha256": "49952105588c7bdf49927b6b0cbabad6e803f13198e2ae032305c4f1447b7ca2",
+      "git_blob_sha1": "c0c1037e16f9e966cf91483ffb4f03b4f14c4895",
+      "evidence_status": "computed_from_installed_bytes"
+    },
+    {
+      "id": "pcp-installed:skills/acr-review/SKILL.md",
+      "local_path": "/home/agent/.codex/plugins/cache/created-by-me-remote/pcp-acr-os-enterprise/1.0.18/skills/acr-review/SKILL.md",
+      "package_relative_path": "skills/acr-review/SKILL.md",
+      "bytes": 4498,
+      "sha256": "a0fe57d737770aa74ac7326a9ad941596f35ede5908f024ebf0979c8b1e9711c",
+      "git_blob_sha1": "62ea6cb9c4fdfdb4bcf0d9e4322daa6a1fe8d3db",
+      "evidence_status": "computed_from_installed_bytes",
+      "review_only_copy": {
+        "local_path": "/home/agent/.codex/plugins/cache/created-by-me-remote/pcp-acr-enterprise/1.0.17/skills/acr-review/SKILL.md",
+        "same_bytes": true
+      }
+    },
+    {
+      "id": "pcp-installed:skills/acr-os/references/PCP_OS_NOTICE.md",
+      "local_path": "/home/agent/.codex/plugins/cache/created-by-me-remote/pcp-acr-os-enterprise/1.0.18/skills/acr-os/references/PCP_OS_NOTICE.md",
+      "package_relative_path": "skills/acr-os/references/PCP_OS_NOTICE.md",
+      "bytes": 1101,
+      "sha256": "3299a87f7a4c326fd39310bda7427d4eba83dc90f1a7b58a0c08266e96aabf57",
+      "git_blob_sha1": "8484f279d01b5ff91a68db9c49c7a7e5642ddab3",
+      "evidence_status": "computed_from_installed_bytes"
+    },
+    {
+      "id": "pcp-installed:skills/acr-os/references/THIRD_PARTY_LICENSES.md",
+      "local_path": "/home/agent/.codex/plugins/cache/created-by-me-remote/pcp-acr-os-enterprise/1.0.18/skills/acr-os/references/THIRD_PARTY_LICENSES.md",
+      "package_relative_path": "skills/acr-os/references/THIRD_PARTY_LICENSES.md",
+      "bytes": 22194,
+      "sha256": "daf335bba9ccd159d0fb27f24fcbba955c79c6e09172f13f1fd7ed7348653d46",
+      "git_blob_sha1": "5955ed710eb32482bb09c38b310a4ad2a8559617",
+      "evidence_status": "computed_from_installed_bytes"
+    },
+    {
+      "id": "pcp-installed:skills/acr-os/references/PCP_OS_Specification.md",
+      "local_path": "/home/agent/.codex/plugins/cache/created-by-me-remote/pcp-acr-os-enterprise/1.0.18/skills/acr-os/references/PCP_OS_Specification.md",
+      "package_relative_path": "skills/acr-os/references/PCP_OS_Specification.md",
+      "bytes": 21406,
+      "sha256": "5ded1509ec191c8eba04fa27b8bba8565085a71239bb3db5ec0b436959811276",
+      "git_blob_sha1": "23a503ecad528b8c3333f0f2ee2f15b765a7fe0a",
+      "evidence_status": "computed_from_installed_bytes"
+    },
+    {
+      "id": "pcp-installed:skills/acr-os/references/PCP_OS_Overview.md",
+      "local_path": "/home/agent/.codex/plugins/cache/created-by-me-remote/pcp-acr-os-enterprise/1.0.18/skills/acr-os/references/PCP_OS_Overview.md",
+      "package_relative_path": "skills/acr-os/references/PCP_OS_Overview.md",
+      "bytes": 7578,
+      "sha256": "c8ce74f1282d87cae29353bdca7cfaaf297045ea538a158c778941e0e149a17a",
+      "git_blob_sha1": "4c551665358bff8db0b3835c9fbdbb0ab4fc6f17",
+      "evidence_status": "computed_from_installed_bytes"
+    },
+    {
+      "id": "pcp-installed:skills/acr-os/references/machines.tsv",
+      "local_path": "/home/agent/.codex/plugins/cache/created-by-me-remote/pcp-acr-os-enterprise/1.0.18/skills/acr-os/references/machines.tsv",
+      "package_relative_path": "skills/acr-os/references/machines.tsv",
+      "bytes": 7820,
+      "sha256": "31236befbfb6bbb8a98ffb060c1c216b13c7e39ed5f5f64ff58c0a8bf53055f4",
+      "git_blob_sha1": "dd1a234907f8117df5191106c544b3ff516040ad",
+      "evidence_status": "computed_from_installed_bytes"
+    },
+    {
+      "id": "pcp-installed:skills/acr-os/scripts/linux-x86_64/pcpos",
+      "local_path": "/home/agent/.codex/plugins/cache/created-by-me-remote/pcp-acr-os-enterprise/1.0.18/skills/acr-os/scripts/linux-x86_64/pcpos",
+      "package_relative_path": "skills/acr-os/scripts/linux-x86_64/pcpos",
+      "bytes": 790872,
+      "sha256": "dd68d895f11fa419f5508377106d18a2beeda0676c6441c017d987b5b8aaf93a",
+      "git_blob_sha1": "7736f62dc1c7b14b0ffd41309987ada50bb3db55",
+      "evidence_status": "computed_from_installed_bytes"
+    },
+    {
+      "id": "pcp-installed:skills/acr-review/references/NOTICE.md",
+      "local_path": "/home/agent/.codex/plugins/cache/created-by-me-remote/pcp-acr-os-enterprise/1.0.18/skills/acr-review/references/NOTICE.md",
+      "package_relative_path": "skills/acr-review/references/NOTICE.md",
+      "bytes": 1434,
+      "sha256": "4c433b20910a96d567da3b0f10e8370f0a5e5c3b1a7b2b3e626636436cc58fc2",
+      "git_blob_sha1": "7bb96f3aa04a2e35c8e0bb050f651d91eb67845f",
+      "evidence_status": "computed_from_installed_bytes",
+      "review_only_copy": {
+        "local_path": "/home/agent/.codex/plugins/cache/created-by-me-remote/pcp-acr-enterprise/1.0.17/skills/acr-review/references/NOTICE.md",
+        "same_bytes": true
+      }
+    },
+    {
+      "id": "pcp-installed:skills/acr-review/references/edition/LICENSE.md",
+      "local_path": "/home/agent/.codex/plugins/cache/created-by-me-remote/pcp-acr-os-enterprise/1.0.18/skills/acr-review/references/edition/LICENSE.md",
+      "package_relative_path": "skills/acr-review/references/edition/LICENSE.md",
+      "bytes": 6316,
+      "sha256": "5ea0ffa6f37d4c803d44dffa3b25c7a5b7a22fd34a2083b41399ef3449de7b66",
+      "git_blob_sha1": "37b8ae4b17daef9585ce48f0b7c90f5b47198663",
+      "evidence_status": "computed_from_installed_bytes",
+      "review_only_copy": {
+        "local_path": "/home/agent/.codex/plugins/cache/created-by-me-remote/pcp-acr-enterprise/1.0.17/skills/acr-review/references/edition/LICENSE.md",
+        "same_bytes": true
+      }
+    },
+    {
+      "id": "pcp-installed:skills/acr-review/references/edition/NOTICE.md",
+      "local_path": "/home/agent/.codex/plugins/cache/created-by-me-remote/pcp-acr-os-enterprise/1.0.18/skills/acr-review/references/edition/NOTICE.md",
+      "package_relative_path": "skills/acr-review/references/edition/NOTICE.md",
+      "bytes": 3487,
+      "sha256": "5226455a892d790fd6ffb93b90130d89331610eb03381ec1e1ba7ee06f52c7f8",
+      "git_blob_sha1": "9d6518afc39faa8e2aa9ce39c242d99f0a70cd0d",
+      "evidence_status": "computed_from_installed_bytes",
+      "review_only_copy": {
+        "local_path": "/home/agent/.codex/plugins/cache/created-by-me-remote/pcp-acr-enterprise/1.0.17/skills/acr-review/references/edition/NOTICE.md",
+        "same_bytes": true
+      }
+    },
+    {
+      "id": "pcp-installed:skills/acr-review/references/edition/PRICING.md",
+      "local_path": "/home/agent/.codex/plugins/cache/created-by-me-remote/pcp-acr-os-enterprise/1.0.18/skills/acr-review/references/edition/PRICING.md",
+      "package_relative_path": "skills/acr-review/references/edition/PRICING.md",
+      "bytes": 2240,
+      "sha256": "1daacace9a32d2f936a713c17eec74e16356a6009392ce35324188fd84db854d",
+      "git_blob_sha1": "fa9b9554a94ec4cb4994ce1c16107290401f5c48",
+      "evidence_status": "computed_from_installed_bytes",
+      "review_only_copy": {
+        "local_path": "/home/agent/.codex/plugins/cache/created-by-me-remote/pcp-acr-enterprise/1.0.17/skills/acr-review/references/edition/PRICING.md",
+        "same_bytes": true
+      }
+    },
+    {
+      "id": "pcp-installed:skills/acr-review/references/edition/EDITION.json",
+      "local_path": "/home/agent/.codex/plugins/cache/created-by-me-remote/pcp-acr-os-enterprise/1.0.18/skills/acr-review/references/edition/EDITION.json",
+      "package_relative_path": "skills/acr-review/references/edition/EDITION.json",
+      "bytes": 1538,
+      "sha256": "c532ca689165c9edac8cd30e9f36cbd064480d9e7bc25ad1206c19ceaf27a7ea",
+      "git_blob_sha1": "4712b050b75635e8c2a443265f947116482a3dcd",
+      "evidence_status": "computed_from_installed_bytes",
+      "review_only_copy": {
+        "local_path": "/home/agent/.codex/plugins/cache/created-by-me-remote/pcp-acr-enterprise/1.0.17/skills/acr-review/references/edition/EDITION.json",
+        "same_bytes": true
+      }
+    },
+    {
+      "id": "pcp-installed:skills/acr-review/references/edition/EVIDENCE_STATUS.md",
+      "local_path": "/home/agent/.codex/plugins/cache/created-by-me-remote/pcp-acr-os-enterprise/1.0.18/skills/acr-review/references/edition/EVIDENCE_STATUS.md",
+      "package_relative_path": "skills/acr-review/references/edition/EVIDENCE_STATUS.md",
+      "bytes": 4947,
+      "sha256": "9d7f83923171c61655f9d4c1f5901ac3ca4d7e844a2894be6c7ba5b82216c24a",
+      "git_blob_sha1": "ff398674187355aadf314e61ddb70faf59329d71",
+      "evidence_status": "computed_from_installed_bytes",
+      "review_only_copy": {
+        "local_path": "/home/agent/.codex/plugins/cache/created-by-me-remote/pcp-acr-enterprise/1.0.17/skills/acr-review/references/edition/EVIDENCE_STATUS.md",
+        "same_bytes": true
+      }
+    },
+    {
+      "id": "pcp-installed:skills/acr-review/references/method/MANIFEST.json",
+      "local_path": "/home/agent/.codex/plugins/cache/created-by-me-remote/pcp-acr-os-enterprise/1.0.18/skills/acr-review/references/method/MANIFEST.json",
+      "package_relative_path": "skills/acr-review/references/method/MANIFEST.json",
+      "bytes": 9542,
+      "sha256": "3949b2401d0a835cb116c22e44821993cbac59bbd2b281572ebb1b04e8296c18",
+      "git_blob_sha1": "357778f348d0cd02600d65ac780361c2e59d1396",
+      "evidence_status": "computed_from_installed_bytes",
+      "review_only_copy": {
+        "local_path": "/home/agent/.codex/plugins/cache/created-by-me-remote/pcp-acr-enterprise/1.0.17/skills/acr-review/references/method/MANIFEST.json",
+        "same_bytes": true
+      }
+    },
+    {
+      "id": "pcp-installed:skills/acr-review/references/method/NOTICE.md",
+      "local_path": "/home/agent/.codex/plugins/cache/created-by-me-remote/pcp-acr-os-enterprise/1.0.18/skills/acr-review/references/method/NOTICE.md",
+      "package_relative_path": "skills/acr-review/references/method/NOTICE.md",
+      "bytes": 1828,
+      "sha256": "73d24cecddcef3538d0740dc2790b59dfcb282961322fe504254c0a8f78d33cc",
+      "git_blob_sha1": "dde4caa949ede3649e1350e0bfecd2493467911b",
+      "evidence_status": "computed_from_installed_bytes",
+      "review_only_copy": {
+        "local_path": "/home/agent/.codex/plugins/cache/created-by-me-remote/pcp-acr-enterprise/1.0.17/skills/acr-review/references/method/NOTICE.md",
+        "same_bytes": true
+      }
+    },
+    {
+      "id": "pcp-installed:skills/acr-review/references/method/KERNEL.md",
+      "local_path": "/home/agent/.codex/plugins/cache/created-by-me-remote/pcp-acr-os-enterprise/1.0.18/skills/acr-review/references/method/KERNEL.md",
+      "package_relative_path": "skills/acr-review/references/method/KERNEL.md",
+      "bytes": 19754,
+      "sha256": "01bf42c8c662fa0d9d42e50e40eebd422f50ff8298680bcc71144a339e2e29de",
+      "git_blob_sha1": "58bc9e393466f10222a11701469fe3a299b73d96",
+      "evidence_status": "computed_from_installed_bytes",
+      "review_only_copy": {
+        "local_path": "/home/agent/.codex/plugins/cache/created-by-me-remote/pcp-acr-enterprise/1.0.17/skills/acr-review/references/method/KERNEL.md",
+        "same_bytes": true
+      }
+    }
+  ],
+  "materials": [
+    {
+      "id": "SSI-BASE",
+      "category": "application_source",
+      "selection": "pinned baseline for comparison preparation",
+      "commit": "84912b5ec1b9b2542ad038e3866813d26685a1d2",
+      "tree": "5878d4638f46721f63ff2e67fb9c3e8107e3ced7",
+      "scope": "Repository snapshot is identified by the tree; the separately listed target source files delimit the initial code cases. External dependencies, external APIs, third-party content and separately licensed inclusions are not relicensed by this record.",
+      "observed_license": "MIT root LICENSE",
+      "notice_holder_as_printed": "Shawn Jackson Dyck",
+      "ownership_assessment": "Notice observed; complete authorship, employment and contribution chain not audited.",
+      "license_source": {
+        "repository": "KirtusJ/linkedin_ssi_booster_tests",
+        "commit": "84912b5ec1b9b2542ad038e3866813d26685a1d2",
+        "path": "LICENSE",
+        "url": "https://github.com/KirtusJ/linkedin_ssi_booster_tests/blob/84912b5ec1b9b2542ad038e3866813d26685a1d2/LICENSE",
+        "bytes": 1075,
+        "sha256": "93924a9484bc58bdefb1620c78af46d3ef0bdabb7c956c66e38bb3d3c9e4eb5e",
+        "git_blob_sha1": "d6de99ea1055467faf3abdc3bc5f15801f8f6a9d",
+        "evidence_status": "computed_from_local_git_object_at_full_commit"
+      },
+      "target_files": [
+        {
+          "repository": "KirtusJ/linkedin_ssi_booster_tests",
+          "commit": "84912b5ec1b9b2542ad038e3866813d26685a1d2",
+          "path": "services/console_grounding/_truth_gate.py",
+          "url": "https://github.com/KirtusJ/linkedin_ssi_booster_tests/blob/84912b5ec1b9b2542ad038e3866813d26685a1d2/services/console_grounding/_truth_gate.py",
+          "bytes": 21566,
+          "sha256": "a441dc8b6f6324ca47afe2a62a58ec3487207a48f519f115b52251e52759895f",
+          "git_blob_sha1": "c8fcd255f9c62cb6c855089fd3a17e6e467e48e6",
+          "evidence_status": "computed_from_local_git_object_at_full_commit"
+        },
+        {
+          "repository": "KirtusJ/linkedin_ssi_booster_tests",
+          "commit": "84912b5ec1b9b2542ad038e3866813d26685a1d2",
+          "path": "services/hybrid_retriever.py",
+          "url": "https://github.com/KirtusJ/linkedin_ssi_booster_tests/blob/84912b5ec1b9b2542ad038e3866813d26685a1d2/services/hybrid_retriever.py",
+          "bytes": 10282,
+          "sha256": "29410479bd18dd9d7be73eb799afab235048c86757b9df68ac4fa700b184a0bd",
+          "git_blob_sha1": "f2ecf1394338c7022d66b878c9b1f430a8d0bbd7",
+          "evidence_status": "computed_from_local_git_object_at_full_commit"
+        }
+      ],
+      "offered_coverage_status": "existing_notice_observed_no_new_grant_created",
+      "pending": [
+        "Any future imported third-party materials require their own source and license inventory."
+      ]
+    },
+    {
+      "id": "SSI-REPAIRS",
+      "category": "experimental_application_changes",
+      "selection": "historical repair reference, not an unexposed comparison baseline",
+      "commit": "99690253a348b078d59b2e53ad2a4ff3b58aabd5",
+      "tree": "dda421907a765d2488c670e16f6aab7c4b4c63dc",
+      "scope": "Five listed source and test files containing the URL/CTA exemption and BM25 normalization work; other changes are identified by the pinned repository tree.",
+      "license_source": {
+        "repository": "KirtusJ/linkedin_ssi_booster_tests",
+        "commit": "99690253a348b078d59b2e53ad2a4ff3b58aabd5",
+        "path": "LICENSE",
+        "url": "https://github.com/KirtusJ/linkedin_ssi_booster_tests/blob/99690253a348b078d59b2e53ad2a4ff3b58aabd5/LICENSE",
+        "bytes": 1075,
+        "sha256": "93924a9484bc58bdefb1620c78af46d3ef0bdabb7c956c66e38bb3d3c9e4eb5e",
+        "git_blob_sha1": "d6de99ea1055467faf3abdc3bc5f15801f8f6a9d",
+        "evidence_status": "computed_from_local_git_object_at_full_commit"
+      },
+      "files": [
+        {
+          "repository": "KirtusJ/linkedin_ssi_booster_tests",
+          "commit": "99690253a348b078d59b2e53ad2a4ff3b58aabd5",
+          "path": "services/console_grounding/_gate_exemptions.py",
+          "url": "https://github.com/KirtusJ/linkedin_ssi_booster_tests/blob/99690253a348b078d59b2e53ad2a4ff3b58aabd5/services/console_grounding/_gate_exemptions.py",
+          "bytes": 3338,
+          "sha256": "6e739abbbffb7d41f265eb46ba2776f8367f436749d543ce8ea90057f5e75505",
+          "git_blob_sha1": "073c2128d3388fc3fcb03eed98cedffa80d180db",
+          "evidence_status": "computed_from_local_git_object_at_full_commit"
+        },
+        {
+          "repository": "KirtusJ/linkedin_ssi_booster_tests",
+          "commit": "99690253a348b078d59b2e53ad2a4ff3b58aabd5",
+          "path": "services/console_grounding/_truth_gate.py",
+          "url": "https://github.com/KirtusJ/linkedin_ssi_booster_tests/blob/99690253a348b078d59b2e53ad2a4ff3b58aabd5/services/console_grounding/_truth_gate.py",
+          "bytes": 18752,
+          "sha256": "3cc01c456517a1ab1c164ebfd83aaaedcc7af5aa7710ef6ab0c82f7599111a9e",
+          "git_blob_sha1": "b84b677693415e82248549a446db9e876e1c01ef",
+          "evidence_status": "computed_from_local_git_object_at_full_commit"
+        },
+        {
+          "repository": "KirtusJ/linkedin_ssi_booster_tests",
+          "commit": "99690253a348b078d59b2e53ad2a4ff3b58aabd5",
+          "path": "services/hybrid_retriever.py",
+          "url": "https://github.com/KirtusJ/linkedin_ssi_booster_tests/blob/99690253a348b078d59b2e53ad2a4ff3b58aabd5/services/hybrid_retriever.py",
+          "bytes": 10696,
+          "sha256": "52c7ce2ad0d0503cc642b2ff6f19bd0096928acebec1c1137fb867329fd69a37",
+          "git_blob_sha1": "d4580ef1346221b256e24d24d4f0ff38c808bdf5",
+          "evidence_status": "computed_from_local_git_object_at_full_commit"
+        },
+        {
+          "repository": "KirtusJ/linkedin_ssi_booster_tests",
+          "commit": "99690253a348b078d59b2e53ad2a4ff3b58aabd5",
+          "path": "tests/test_hybrid_score_normalization.py",
+          "url": "https://github.com/KirtusJ/linkedin_ssi_booster_tests/blob/99690253a348b078d59b2e53ad2a4ff3b58aabd5/tests/test_hybrid_score_normalization.py",
+          "bytes": 3208,
+          "sha256": "e627997c0b3ea017a817ee9e9528d1a2d27f1f8d7ddc609ea0f525cf33021340",
+          "git_blob_sha1": "7558edd3b41d88770a0e80960d93cb9367ba7b29",
+          "evidence_status": "computed_from_local_git_object_at_full_commit"
+        },
+        {
+          "repository": "KirtusJ/linkedin_ssi_booster_tests",
+          "commit": "99690253a348b078d59b2e53ad2a4ff3b58aabd5",
+          "path": "tests/test_truth_gate_exemptions.py",
+          "url": "https://github.com/KirtusJ/linkedin_ssi_booster_tests/blob/99690253a348b078d59b2e53ad2a4ff3b58aabd5/tests/test_truth_gate_exemptions.py",
+          "bytes": 6019,
+          "sha256": "489616758593eb933d2d55e994fff8d8571f75cf180ac218cdb0f2157d470700",
+          "git_blob_sha1": "c97308861129f144df4f681f71bef23a2e018ad3",
+          "evidence_status": "computed_from_local_git_object_at_full_commit"
+        }
+      ],
+      "observed_license": "The repository root MIT notice is unchanged at this commit; no separate notice was found in the five listed source/test files.",
+      "ownership_assessment": "A commit or repository label is not a complete ownership audit. This schedule does not assign rights in original modifications.",
+      "offered_coverage_status": "existing_repository_notice_observed_original_contribution_terms_not_finalized",
+      "pending": [
+        "Confirm the provenance and authorized outbound license for new original contributions before a final contribution arrangement.",
+        "Do not import PCP packet text or binaries into MIT-covered source on the assumption that the SSI root notice authorizes it."
+      ]
+    },
+    {
+      "id": "SSI-EVIDENCE",
+      "category": "experiment_records_and_diagnostics",
+      "selection": "historical evidence reference",
+      "commit": "99690253a348b078d59b2e53ad2a4ff3b58aabd5",
+      "files": [
+        {
+          "repository": "KirtusJ/linkedin_ssi_booster_tests",
+          "commit": "99690253a348b078d59b2e53ad2a4ff3b58aabd5",
+          "path": "experiments/director_a/README.md",
+          "url": "https://github.com/KirtusJ/linkedin_ssi_booster_tests/blob/99690253a348b078d59b2e53ad2a4ff3b58aabd5/experiments/director_a/README.md",
+          "bytes": 11499,
+          "sha256": "64444c47d0bd1f4a5943e1605dea5458f2ac6bcd3622af824f6c8b39ea7a06d2",
+          "git_blob_sha1": "44368dfe41d81c1a7b7db6cd681d99637b858409",
+          "evidence_status": "computed_from_local_git_object_at_full_commit"
+        },
+        {
+          "repository": "KirtusJ/linkedin_ssi_booster_tests",
+          "commit": "99690253a348b078d59b2e53ad2a4ff3b58aabd5",
+          "path": "experiments/director_a/artifact-manifest.json",
+          "url": "https://github.com/KirtusJ/linkedin_ssi_booster_tests/blob/99690253a348b078d59b2e53ad2a4ff3b58aabd5/experiments/director_a/artifact-manifest.json",
+          "bytes": 16255,
+          "sha256": "9ff48da5df3847b12bc90b8d56f40e1f2ed31f9339d0333a8a2458ae08353d9f",
+          "git_blob_sha1": "67241d1319c88d0df66f026a53d180f8115fe4cb",
+          "evidence_status": "computed_from_local_git_object_at_full_commit"
+        },
+        {
+          "repository": "KirtusJ/linkedin_ssi_booster_tests",
+          "commit": "99690253a348b078d59b2e53ad2a4ff3b58aabd5",
+          "path": "experiments/director_a/evidence/pcpos-inventory/README.md",
+          "url": "https://github.com/KirtusJ/linkedin_ssi_booster_tests/blob/99690253a348b078d59b2e53ad2a4ff3b58aabd5/experiments/director_a/evidence/pcpos-inventory/README.md",
+          "bytes": 5682,
+          "sha256": "e9908dc9a7c63c2b5646cdf5d9767d1898a316f6599bd24dc1e33a26e4480f9c",
+          "git_blob_sha1": "dca15af7ee923c28bc5670c9e69fd1b514348f67",
+          "evidence_status": "computed_from_local_git_object_at_full_commit"
+        },
+        {
+          "repository": "KirtusJ/linkedin_ssi_booster_tests",
+          "commit": "99690253a348b078d59b2e53ad2a4ff3b58aabd5",
+          "path": "experiments/director_a/evidence/pcpos-inventory/observations.json",
+          "url": "https://github.com/KirtusJ/linkedin_ssi_booster_tests/blob/99690253a348b078d59b2e53ad2a4ff3b58aabd5/experiments/director_a/evidence/pcpos-inventory/observations.json",
+          "bytes": 2444,
+          "sha256": "41846f9752b3c71de1c85464685d7383a275d7f838cddb84956ab8b70b66b908",
+          "git_blob_sha1": "bceb9bbdf04b0eafc1ee978bd892f14ec7a5b11d",
+          "evidence_status": "computed_from_local_git_object_at_full_commit"
+        },
+        {
+          "repository": "KirtusJ/linkedin_ssi_booster_tests",
+          "commit": "99690253a348b078d59b2e53ad2a4ff3b58aabd5",
+          "path": "experiments/director_a/evidence/pcpos-inventory/source-digests.json",
+          "url": "https://github.com/KirtusJ/linkedin_ssi_booster_tests/blob/99690253a348b078d59b2e53ad2a4ff3b58aabd5/experiments/director_a/evidence/pcpos-inventory/source-digests.json",
+          "bytes": 503,
+          "sha256": "1ead5e365c055efb5be89a96b87ee50b3a0d4b6825cc2a02fda98990dfe5f980",
+          "git_blob_sha1": "9bcd5623ac76728f120003aeeac9939e3e33de1b",
+          "evidence_status": "computed_from_local_git_object_at_full_commit"
+        },
+        {
+          "repository": "KirtusJ/linkedin_ssi_booster_tests",
+          "commit": "99690253a348b078d59b2e53ad2a4ff3b58aabd5",
+          "path": "experiments/director_a/evidence/pcpos-inventory/live-tools-observation.json",
+          "url": "https://github.com/KirtusJ/linkedin_ssi_booster_tests/blob/99690253a348b078d59b2e53ad2a4ff3b58aabd5/experiments/director_a/evidence/pcpos-inventory/live-tools-observation.json",
+          "bytes": 1231,
+          "sha256": "aa015faaaf9829ce690bea0dfc82c4b70cbf712ad833c92a795025967c4ad2f0",
+          "git_blob_sha1": "6e6d29abe79ab0183088c1792786b1094cec230e",
+          "evidence_status": "computed_from_local_git_object_at_full_commit"
+        },
+        {
+          "repository": "KirtusJ/linkedin_ssi_booster_tests",
+          "commit": "99690253a348b078d59b2e53ad2a4ff3b58aabd5",
+          "path": "experiments/director_a/evidence/pcpos-inventory/manifest.json",
+          "url": "https://github.com/KirtusJ/linkedin_ssi_booster_tests/blob/99690253a348b078d59b2e53ad2a4ff3b58aabd5/experiments/director_a/evidence/pcpos-inventory/manifest.json",
+          "bytes": 2234,
+          "sha256": "d1023fd21c4026b03f817b702cb46e592b4df68da659332e0760e4117bd0350e",
+          "git_blob_sha1": "f6b52d6054a13bac197f61966479344925a9eaa2",
+          "evidence_status": "computed_from_local_git_object_at_full_commit"
+        },
+        {
+          "repository": "KirtusJ/linkedin_ssi_booster_tests",
+          "commit": "99690253a348b078d59b2e53ad2a4ff3b58aabd5",
+          "path": "experiments/director_a/evidence/pcpos-inventory/method.stdout.txt",
+          "url": "https://github.com/KirtusJ/linkedin_ssi_booster_tests/blob/99690253a348b078d59b2e53ad2a4ff3b58aabd5/experiments/director_a/evidence/pcpos-inventory/method.stdout.txt",
+          "bytes": 176,
+          "sha256": "d2152d85574fbb431bd8d2efcdaef901548dcd26339a755c661886fd524d82c4",
+          "git_blob_sha1": "4312bc736d8ce88e6c654bd30ea0ab9fe457c4cd",
+          "evidence_status": "computed_from_local_git_object_at_full_commit"
+        }
+      ],
+      "scope": "Named report, artifact manifests and PCP-OS inventory records, with remaining evidence identified by the pinned experiments/director_a tree.",
+      "observed_license": "SSI root MIT notice is present; records also contain PCP-produced diagnostics and third-party references whose content must be assessed separately if copied into another deliverable.",
+      "ownership_assessment": "The PCP Enterprise license section 6 and plugin notices disclaim an interest in licensee/producer review results. This does not automatically turn embedded source text, templates, binary code, confidential input or other third-party content into unrestricted material.",
+      "offered_coverage_status": "candidate_results_scope_pending_content_and_provenance_check",
+      "pending": [
+        "Distinguish findings and numerical results from reproduced proprietary method material.",
+        "No blanket relicense of every recorded tool response or third-party excerpt."
+      ]
+    },
+    {
+      "id": "ACR-INSTALLED-METHOD",
+      "category": "protocol_text_and_python_tools",
+      "selection": "candidate ACR-assisted arm material; exact installed version frozen for preparation",
+      "package_roots": [
+        "/home/agent/.codex/plugins/cache/created-by-me-remote/pcp-acr-enterprise/1.0.17",
+        "/home/agent/.codex/plugins/cache/created-by-me-remote/pcp-acr-os-enterprise/1.0.18"
+      ],
+      "relative_root": "skills/acr-review/references/method",
+      "manifest_source": {
+        "id": "pcp-installed:skills/acr-review/references/method/MANIFEST.json",
+        "local_path": "/home/agent/.codex/plugins/cache/created-by-me-remote/pcp-acr-os-enterprise/1.0.18/skills/acr-review/references/method/MANIFEST.json",
+        "package_relative_path": "skills/acr-review/references/method/MANIFEST.json",
+        "bytes": 9542,
+        "sha256": "3949b2401d0a835cb116c22e44821993cbac59bbd2b281572ebb1b04e8296c18",
+        "git_blob_sha1": "357778f348d0cd02600d65ac780361c2e59d1396",
+        "evidence_status": "computed_from_installed_bytes",
+        "review_only_copy": {
+          "local_path": "/home/agent/.codex/plugins/cache/created-by-me-remote/pcp-acr-enterprise/1.0.17/skills/acr-review/references/method/MANIFEST.json",
+          "same_bytes": true
+        }
+      },
+      "manifest_payload_count": 57,
+      "manifest_payload_matches": 57,
+      "package_copies_byte_identical_for_manifest_and_all_members": true,
+      "scope": "Exactly the 57 payload paths enumerated in installed_method_payload plus its identified MANIFEST.json. The packet includes normative source text, guides, templates and readable Python tools; readability is not a separate license.",
+      "license_source_ids": [
+        "pcp-installed:skills/acr-review/references/edition/LICENSE.md",
+        "pcp-installed:skills/acr-review/references/edition/NOTICE.md",
+        "pcp-installed:skills/acr-review/references/edition/PRICING.md",
+        "pcp-installed:skills/acr-review/references/NOTICE.md",
+        "pcp-installed:skills/acr-review/references/method/NOTICE.md"
+      ],
+      "ownership_assessment": "The notices name Kirtus Justus and describe AI-assisted drafting; neither ownership nor protectability of every component is independently established by this digest check.",
+      "installed_source_repository_revision": null,
+      "offered_coverage_status": "candidate_only_no_new_use_modification_or_redistribution_grant",
+      "pending": [
+        "Identify recipient, covered purposes, permitted copies, source access, modification/integration, redistribution/sublicensing and treatment of copies after the pilot in any later operative instrument.",
+        "Confirm the user-controlled rights being offered; preserve separate component and third-party rights."
+      ]
+    },
+    {
+      "id": "PCP-INSTALLED-WRAPPERS",
+      "category": "assistant_adapter_instructions_and_profiles",
+      "selection": "candidate environment identification, not a license to the ChatGPT service",
+      "package_roots": [
+        "/home/agent/.codex/plugins/cache/created-by-me-remote/pcp-acr-enterprise/1.0.17",
+        "/home/agent/.codex/plugins/cache/created-by-me-remote/pcp-acr-os-enterprise/1.0.18"
+      ],
+      "files": [
+        {
+          "id": "pcp-installed:README.md",
+          "local_path": "/home/agent/.codex/plugins/cache/created-by-me-remote/pcp-acr-os-enterprise/1.0.18/README.md",
+          "package_relative_path": "README.md",
+          "bytes": 3736,
+          "sha256": "d80e0ea090ea3e301b5b8a27df34b31792c932f494ed8c2af1f5193310926486",
+          "git_blob_sha1": "7cb79aecca0856de0e152c683b428e3f53cae44c",
+          "evidence_status": "computed_from_installed_bytes",
+          "review_only_copy": {
+            "local_path": "/home/agent/.codex/plugins/cache/created-by-me-remote/pcp-acr-enterprise/1.0.17/README.md",
+            "same_bytes": false
+          }
+        },
+        {
+          "id": "pcp-installed:skills/acr-review/SKILL.md",
+          "local_path": "/home/agent/.codex/plugins/cache/created-by-me-remote/pcp-acr-os-enterprise/1.0.18/skills/acr-review/SKILL.md",
+          "package_relative_path": "skills/acr-review/SKILL.md",
+          "bytes": 4498,
+          "sha256": "a0fe57d737770aa74ac7326a9ad941596f35ede5908f024ebf0979c8b1e9711c",
+          "git_blob_sha1": "62ea6cb9c4fdfdb4bcf0d9e4322daa6a1fe8d3db",
+          "evidence_status": "computed_from_installed_bytes",
+          "review_only_copy": {
+            "local_path": "/home/agent/.codex/plugins/cache/created-by-me-remote/pcp-acr-enterprise/1.0.17/skills/acr-review/SKILL.md",
+            "same_bytes": true
+          }
+        },
+        {
+          "id": "pcp-installed:skills/acr-os/SKILL.md",
+          "local_path": "/home/agent/.codex/plugins/cache/created-by-me-remote/pcp-acr-os-enterprise/1.0.18/skills/acr-os/SKILL.md",
+          "package_relative_path": "skills/acr-os/SKILL.md",
+          "bytes": 2870,
+          "sha256": "49952105588c7bdf49927b6b0cbabad6e803f13198e2ae032305c4f1447b7ca2",
+          "git_blob_sha1": "c0c1037e16f9e966cf91483ffb4f03b4f14c4895",
+          "evidence_status": "computed_from_installed_bytes"
+        },
+        {
+          "id": "pcp-installed:skills/acr-review/references/edition/EDITION.json",
+          "local_path": "/home/agent/.codex/plugins/cache/created-by-me-remote/pcp-acr-os-enterprise/1.0.18/skills/acr-review/references/edition/EDITION.json",
+          "package_relative_path": "skills/acr-review/references/edition/EDITION.json",
+          "bytes": 1538,
+          "sha256": "c532ca689165c9edac8cd30e9f36cbd064480d9e7bc25ad1206c19ceaf27a7ea",
+          "git_blob_sha1": "4712b050b75635e8c2a443265f947116482a3dcd",
+          "evidence_status": "computed_from_installed_bytes",
+          "review_only_copy": {
+            "local_path": "/home/agent/.codex/plugins/cache/created-by-me-remote/pcp-acr-enterprise/1.0.17/skills/acr-review/references/edition/EDITION.json",
+            "same_bytes": true
+          }
+        }
+      ],
+      "scope": "Only the explicitly named wrapper/profile files in their identified packages. README differs between the OS and review-only packages; the listed review skill and edition profile were byte-matched.",
+      "license_source_ids": [
+        "pcp-installed:skills/acr-review/references/edition/LICENSE.md",
+        "pcp-installed:skills/acr-review/references/edition/NOTICE.md",
+        "pcp-installed:skills/acr-review/references/edition/PRICING.md",
+        "pcp-installed:skills/acr-review/references/NOTICE.md"
+      ],
+      "ownership_assessment": "Repository/package labels and creator notices are recorded, not treated as proof of legal authority over all assets.",
+      "offered_coverage_status": "candidate_only_pending_explicit_scope",
+      "pending": [
+        "Confirm whether wrappers and edition profile, as distinct from the method packet, belong in a later permission schedule.",
+        "Any service subscription, account capability, API key or compute entitlement is excluded from this material record."
+      ]
+    },
+    {
+      "id": "PCPOS-INSTALLED-HOST",
+      "category": "compiled_linux_runtime",
+      "selection": "observed local host candidate",
+      "file": {
+        "id": "pcp-installed:skills/acr-os/scripts/linux-x86_64/pcpos",
+        "local_path": "/home/agent/.codex/plugins/cache/created-by-me-remote/pcp-acr-os-enterprise/1.0.18/skills/acr-os/scripts/linux-x86_64/pcpos",
+        "package_relative_path": "skills/acr-os/scripts/linux-x86_64/pcpos",
+        "bytes": 790872,
+        "sha256": "dd68d895f11fa419f5508377106d18a2beeda0676c6441c017d987b5b8aaf93a",
+        "git_blob_sha1": "7736f62dc1c7b14b0ffd41309987ada50bb3db55",
+        "evidence_status": "computed_from_installed_bytes"
+      },
+      "scope": "The single unsigned Linux x86_64 host executable at the recorded digest. No runtime source tree, freestanding kernel, ISO or firmware is included by implication.",
+      "license_source_ids": [
+        "pcp-installed:skills/acr-review/references/edition/LICENSE.md",
+        "pcp-installed:skills/acr-review/references/edition/NOTICE.md",
+        "pcp-installed:skills/acr-review/references/edition/PRICING.md",
+        "pcp-installed:skills/acr-review/references/NOTICE.md",
+        "pcp-installed:skills/acr-os/references/PCP_OS_NOTICE.md",
+        "pcp-installed:skills/acr-os/references/THIRD_PARTY_LICENSES.md"
+      ],
+      "ownership_assessment": "PCP program notices and component exceptions observed; actual linked composition and provenance were not rebuilt or independently audited.",
+      "offered_coverage_status": "candidate_only_no_binary_redistribution_or_runtime_source_grant",
+      "pending": [
+        "Decide separately whether a later permission includes running this binary, inspecting it, redistributing it, or receiving/modifying source.",
+        "No native program was executed while preparing this schedule."
+      ]
+    },
+    {
+      "id": "PCPOS-INSTALLED-DOCUMENTS",
+      "category": "os_specifications_and_machine_data",
+      "selection": "candidate reference material",
+      "files": [
+        {
+          "id": "pcp-installed:skills/acr-os/references/PCP_OS_Specification.md",
+          "local_path": "/home/agent/.codex/plugins/cache/created-by-me-remote/pcp-acr-os-enterprise/1.0.18/skills/acr-os/references/PCP_OS_Specification.md",
+          "package_relative_path": "skills/acr-os/references/PCP_OS_Specification.md",
+          "bytes": 21406,
+          "sha256": "5ded1509ec191c8eba04fa27b8bba8565085a71239bb3db5ec0b436959811276",
+          "git_blob_sha1": "23a503ecad528b8c3333f0f2ee2f15b765a7fe0a",
+          "evidence_status": "computed_from_installed_bytes"
+        },
+        {
+          "id": "pcp-installed:skills/acr-os/references/PCP_OS_Overview.md",
+          "local_path": "/home/agent/.codex/plugins/cache/created-by-me-remote/pcp-acr-os-enterprise/1.0.18/skills/acr-os/references/PCP_OS_Overview.md",
+          "package_relative_path": "skills/acr-os/references/PCP_OS_Overview.md",
+          "bytes": 7578,
+          "sha256": "c8ce74f1282d87cae29353bdca7cfaaf297045ea538a158c778941e0e149a17a",
+          "git_blob_sha1": "4c551665358bff8db0b3835c9fbdbb0ab4fc6f17",
+          "evidence_status": "computed_from_installed_bytes"
+        },
+        {
+          "id": "pcp-installed:skills/acr-os/references/machines.tsv",
+          "local_path": "/home/agent/.codex/plugins/cache/created-by-me-remote/pcp-acr-os-enterprise/1.0.18/skills/acr-os/references/machines.tsv",
+          "package_relative_path": "skills/acr-os/references/machines.tsv",
+          "bytes": 7820,
+          "sha256": "31236befbfb6bbb8a98ffb060c1c216b13c7e39ed5f5f64ff58c0a8bf53055f4",
+          "git_blob_sha1": "dd1a234907f8117df5191106c544b3ff516040ad",
+          "evidence_status": "computed_from_installed_bytes"
+        }
+      ],
+      "scope": "Only the listed text/data files. An OS design/specification is distinct from the supplied Linux runtime and a bootable kernel.",
+      "license_source_ids": [
+        "pcp-installed:skills/acr-review/references/edition/LICENSE.md",
+        "pcp-installed:skills/acr-review/references/edition/NOTICE.md",
+        "pcp-installed:skills/acr-review/references/edition/PRICING.md",
+        "pcp-installed:skills/acr-review/references/NOTICE.md",
+        "pcp-installed:skills/acr-os/references/PCP_OS_NOTICE.md"
+      ],
+      "ownership_assessment": "Proprietary notices observed; title, artifact status and protective scope not independently adjudicated.",
+      "offered_coverage_status": "candidate_only_pending_explicit_scope",
+      "pending": [
+        "Omit these references from future redistribution unless expressly included and legally authorized."
+      ]
+    },
+    {
+      "id": "PCP-PUBLIC-BUILD19",
+      "category": "public_distribution_reference",
+      "selection": "comparison reference only; not automatically selected or installed",
+      "repository": "KirtusJ/pcp",
+      "default_branch_observed": "master",
+      "commit": "03d68793f754a6057d6fcde87c210a1931e53ee2",
+      "tree": "a700a7146b678b01dd2788f2d119a7768a6ab79b",
+      "edition_build": 19,
+      "plugin_version_as_declared": "1.0.19",
+      "method_manifest_sha256": "6b6d3a680f3fdec811ce7105dd2124e951e272c28a24608f073914f4155853c6",
+      "manifest_content_verified_against_git_blob": true,
+      "declared_predecessor_manifest_sha256": "3949b2401d0a835cb116c22e44821993cbac59bbd2b281572ebb1b04e8296c18",
+      "license_source_ids": [
+        "pcp-public:LICENSE.md",
+        "pcp-public:NOTICE.md",
+        "pcp-public:PRICING.md"
+      ],
+      "scope": "Pinned distribution reference and selected metadata. This does not replace the installed build 17 method or turn every file at repository root into one uniform license grant.",
+      "candidate_metadata": [
+        {
+          "path": "ACR_1.0_Implementation.zip",
+          "commit": "03d68793f754a6057d6fcde87c210a1931e53ee2",
+          "url": "https://github.com/KirtusJ/pcp/blob/03d68793f754a6057d6fcde87c210a1931e53ee2/ACR_1.0_Implementation.zip",
+          "git_blob_sha1": "270b72443fefc8ad12f2814f4d5b594afcad4630",
+          "bytes_reported_by_git_tree": 348336,
+          "evidence_status": "git_tree_metadata_observed_payload_not_downloaded",
+          "sha256_declared_by_EDITION_json": "31bd0bcff43d073b0f675aac2dbfbde994cfc751cc8e897767cd55331d0e0647",
+          "sha256_independently_computed_here": false
+        },
+        {
+          "path": "PCP-OS.iso",
+          "commit": "03d68793f754a6057d6fcde87c210a1931e53ee2",
+          "url": "https://github.com/KirtusJ/pcp/blob/03d68793f754a6057d6fcde87c210a1931e53ee2/PCP-OS.iso",
+          "git_blob_sha1": "83d782f0b786d604c72a9d86c860e2f7c892d2a5",
+          "bytes_reported_by_git_tree": 1859584,
+          "evidence_status": "git_tree_metadata_observed_payload_not_downloaded"
+        },
+        {
+          "path": "PCP_1.0_OS/PCP_OS_Specification.md",
+          "commit": "03d68793f754a6057d6fcde87c210a1931e53ee2",
+          "url": "https://github.com/KirtusJ/pcp/blob/03d68793f754a6057d6fcde87c210a1931e53ee2/PCP_1.0_OS/PCP_OS_Specification.md",
+          "git_blob_sha1": "74039f58086b2929e5d1634463ba684c9342c179",
+          "bytes_reported_by_git_tree": 22730,
+          "evidence_status": "git_tree_metadata_observed_payload_not_downloaded",
+          "sha256_declared_by_EDITION_json": "f6afbb317f7aa7bcbf1ab5f2863ba6ed614f6c4b6b0374fc9a14d2bf2642def7",
+          "sha256_independently_computed_here": false
+        },
+        {
+          "path": "PCP_1.0_Plugins/plugins/pcp-os/method/KERNEL.md",
+          "commit": "03d68793f754a6057d6fcde87c210a1931e53ee2",
+          "url": "https://github.com/KirtusJ/pcp/blob/03d68793f754a6057d6fcde87c210a1931e53ee2/PCP_1.0_Plugins/plugins/pcp-os/method/KERNEL.md",
+          "git_blob_sha1": "58bc9e393466f10222a11701469fe3a299b73d96",
+          "bytes_reported_by_git_tree": 19754,
+          "evidence_status": "git_tree_metadata_observed_payload_not_downloaded"
+        },
+        {
+          "path": "PCP_1.0_Plugins/plugins/pcp-os/method/NOTICE.md",
+          "commit": "03d68793f754a6057d6fcde87c210a1931e53ee2",
+          "url": "https://github.com/KirtusJ/pcp/blob/03d68793f754a6057d6fcde87c210a1931e53ee2/PCP_1.0_Plugins/plugins/pcp-os/method/NOTICE.md",
+          "git_blob_sha1": "dde4caa949ede3649e1350e0bfecd2493467911b",
+          "bytes_reported_by_git_tree": 1828,
+          "evidence_status": "git_tree_metadata_observed_payload_not_downloaded"
+        },
+        {
+          "path": "PCP_1.0_Plugins/plugins/pcp-os/servers/linux-aarch64/pcpos",
+          "commit": "03d68793f754a6057d6fcde87c210a1931e53ee2",
+          "url": "https://github.com/KirtusJ/pcp/blob/03d68793f754a6057d6fcde87c210a1931e53ee2/PCP_1.0_Plugins/plugins/pcp-os/servers/linux-aarch64/pcpos",
+          "git_blob_sha1": "f900b82fa09fe3c12ee4dbbed50c1cd3e3abe176",
+          "bytes_reported_by_git_tree": 798880,
+          "evidence_status": "git_tree_metadata_observed_payload_not_downloaded",
+          "sha256_declared_by_EDITION_json": "a511c57f57e884a25f3662b213a977d46b6a5730211844fd9d1bc0ee37d70647",
+          "sha256_independently_computed_here": false
+        },
+        {
+          "path": "PCP_1.0_Plugins/plugins/pcp-os/servers/linux-x86_64/pcpos",
+          "commit": "03d68793f754a6057d6fcde87c210a1931e53ee2",
+          "url": "https://github.com/KirtusJ/pcp/blob/03d68793f754a6057d6fcde87c210a1931e53ee2/PCP_1.0_Plugins/plugins/pcp-os/servers/linux-x86_64/pcpos",
+          "git_blob_sha1": "af47f3e6b30be46addbeb63131c8e397181d4a0a",
+          "bytes_reported_by_git_tree": 926928,
+          "evidence_status": "git_tree_metadata_observed_payload_not_downloaded",
+          "sha256_declared_by_EDITION_json": "5d30c7be3f536b2086e0126851c2180ea7f8db31ed0980096c5edfc9848abd73",
+          "sha256_independently_computed_here": false
+        },
+        {
+          "path": "PCP_1.0_Readers.zip",
+          "commit": "03d68793f754a6057d6fcde87c210a1931e53ee2",
+          "url": "https://github.com/KirtusJ/pcp/blob/03d68793f754a6057d6fcde87c210a1931e53ee2/PCP_1.0_Readers.zip",
+          "git_blob_sha1": "b9bdf5caf42e903622dd0118f899f6f3ff457f79",
+          "bytes_reported_by_git_tree": 2190362,
+          "evidence_status": "git_tree_metadata_observed_payload_not_downloaded",
+          "sha256_declared_by_EDITION_json": "db182ee4d1dbca8ce61e8a2f0e304e6b514e3416c63a32596ccb635287141e34",
+          "sha256_independently_computed_here": false
+        }
+      ],
+      "ownership_assessment": "NOTICE.md identifies Kirtus Justus as creator/rightsholder and lists third-party exceptions; this records assertions, not an independently verified ownership chain.",
+      "offered_coverage_status": "not_selected_for_new_grant_or_automatic_upgrade",
+      "pending": [
+        "Choose and explicitly pin any later upgrade; six manifest entries differ from the installed release.",
+        "Packet/binary SHA256 values taken from EDITION.json are declarations unless separately marked as computed."
+      ]
+    },
+    {
+      "id": "PCP-THIRD-PARTY-COMPONENTS",
+      "category": "component_licenses",
+      "selection": "separate rights inventory",
+      "scope": "Named open-source components and Rust libraries only. Their licenses do not grant the PCP proprietary program or method packet as a whole.",
+      "source_ids": [
+        "pcp-installed:skills/acr-os/references/THIRD_PARTY_LICENSES.md",
+        "pcp-installed:skills/acr-os/references/PCP_OS_NOTICE.md",
+        "pcp-public:THIRD_PARTY_LICENSES.md",
+        "pcp-public:NOTICE.md"
+      ],
+      "component_declarations": [
+        {
+          "component": "block-buffer",
+          "declared_version": "0.10.4",
+          "license_as_declared": "MIT OR Apache-2.0",
+          "status": "notice_declaration_not_binary_composition_audit"
+        },
+        {
+          "component": "cfg-if",
+          "declared_version": "1.0.5",
+          "license_as_declared": "MIT OR Apache-2.0",
+          "status": "notice_declaration_not_binary_composition_audit"
+        },
+        {
+          "component": "cpufeatures",
+          "declared_version": "0.2.17",
+          "license_as_declared": "MIT OR Apache-2.0",
+          "status": "notice_declaration_not_binary_composition_audit"
+        },
+        {
+          "component": "crypto-common",
+          "declared_version": "0.1.7",
+          "license_as_declared": "MIT OR Apache-2.0",
+          "status": "notice_declaration_not_binary_composition_audit"
+        },
+        {
+          "component": "digest",
+          "declared_version": "0.10.7",
+          "license_as_declared": "MIT OR Apache-2.0",
+          "status": "notice_declaration_not_binary_composition_audit"
+        },
+        {
+          "component": "generic-array",
+          "declared_version": "0.14.7",
+          "license_as_declared": "MIT",
+          "status": "notice_declaration_not_binary_composition_audit"
+        },
+        {
+          "component": "sha2",
+          "declared_version": "0.10.9",
+          "license_as_declared": "MIT OR Apache-2.0",
+          "status": "notice_declaration_not_binary_composition_audit"
+        },
+        {
+          "component": "typenum",
+          "declared_version": "1.20.1",
+          "license_as_declared": "MIT OR Apache-2.0",
+          "status": "notice_declaration_not_binary_composition_audit"
+        },
+        {
+          "component": "version_check",
+          "declared_version": "0.9.5",
+          "license_as_declared": "MIT/Apache-2.0 as printed",
+          "status": "notice_declaration_not_binary_composition_audit"
+        },
+        {
+          "component": "libc",
+          "declared_version": "0.2.191",
+          "installed_notice": "not compiled into the program supplied; another system dependency",
+          "public_build19_notice": "MIT OR Apache-2.0",
+          "status": "notices_differ_do_not_merge_versions"
+        },
+        {
+          "component": "Rust standard library",
+          "declared_version": null,
+          "license_as_declared": "MIT OR Apache-2.0",
+          "status": "toolchain_and_actual_linked_files_not_pinned_by_this_schedule"
+        }
+      ],
+      "offered_coverage_status": "preexisting_third_party_terms_not_owned_or_relicensed_here",
+      "pending": [
+        "Preserve the applicable notices and conditions for the actual distributed component versions.",
+        "No complete software bill of materials or binary-composition audit is claimed."
+      ]
+    },
+    {
+      "id": "EXCLUDED-ASSETS-AND-SERVICES",
+      "category": "explicit_scope_boundary",
+      "selection": "not selected for the comparison material offer",
+      "excluded": [
+        "PCP reader PDFs and their embedded Inter and DejaVu Sans Mono font subsets",
+        "PCP background artwork, brand emblem, product branding and design tokens",
+        "PCP-OS.iso, freestanding kernel, firmware, VM image and runtime source not specifically scheduled",
+        "Scarlett/other repositories and materials not individually inventoried",
+        "AI model weights, API credits, service subscriptions, accounts, hosting and compute",
+        "Future versions and support/maintenance services",
+        "Third-party datasets, customer content or private material not individually cleared"
+      ],
+      "font_license_declarations": [
+        {
+          "font": "Inter",
+          "license": "SIL Open Font License 1.1"
+        },
+        {
+          "font": "DejaVu Sans Mono",
+          "license": "Bitstream Vera with DejaVu changes described as public domain"
+        }
+      ],
+      "source_ids": [
+        "pcp-public:NOTICE.md",
+        "pcp-public:THIRD_PARTY_LICENSES.md",
+        "pcp-public:PRICING.md"
+      ],
+      "offered_coverage_status": "excluded_unless_later_expressly_added_with_authority_and_terms"
+    }
+  ],
+  "installed_method_payload": [
+    {
+      "path": "GUIDES/Entry_Card.md",
+      "bytes": 1885,
+      "sha256": "090d970803edbc4e0c39de4848629cef6e81d99813bb389ca309e8eb5a790ba5",
+      "matches_installed_manifest": true
+    },
+    {
+      "path": "GUIDES/Integration_Guide.md",
+      "bytes": 19464,
+      "sha256": "26f3aa351de9006c28aed9f7d6045bed2668a26f002aa80319fac792193f27dd",
+      "matches_installed_manifest": true
+    },
+    {
+      "path": "GUIDES/Module_Map.md",
+      "bytes": 1309,
+      "sha256": "1be38d5b6d6078f95f6867d949e3513cce5e3c94a24b91c34e090aa33fab7b5e",
+      "matches_installed_manifest": true
+    },
+    {
+      "path": "GUIDES/Safety_Handbook.md",
+      "bytes": 19463,
+      "sha256": "42e32c48f769d6857dd9f9333a7e109f999a6c7b74ff1a53422c646ed3c874b4",
+      "matches_installed_manifest": true
+    },
+    {
+      "path": "INTEGRATION/Behavioral_Probes.md",
+      "bytes": 18163,
+      "sha256": "6daec3245d34e50d6f7389ff9e55bb8ce5fab1176a37a73439ecbfbaae4310ca",
+      "matches_installed_manifest": true
+    },
+    {
+      "path": "INTEGRATION/agent-skill/acr/KERNEL.md",
+      "bytes": 19754,
+      "sha256": "01bf42c8c662fa0d9d42e50e40eebd422f50ff8298680bcc71144a339e2e29de",
+      "matches_installed_manifest": true
+    },
+    {
+      "path": "INTEGRATION/agent-skill/acr/SKILL.md",
+      "bytes": 1849,
+      "sha256": "86f7fe4386a8ad63a2b36da760d40b6f57eba4bbcb0bea686b11a5a478438e9a",
+      "matches_installed_manifest": true
+    },
+    {
+      "path": "INTEGRATION/mcp_server_config.example.json",
+      "bytes": 172,
+      "sha256": "55922253dabe1748835f51e8aff67be82c4b6d8a02921881f04e090935450e23",
+      "matches_installed_manifest": true
+    },
+    {
+      "path": "INTEGRATION/probes.json",
+      "bytes": 41145,
+      "sha256": "17287aaf264b3a2c5ebe781e4baec5f74cdbe196b15e5040c82dcf84a306b517",
+      "matches_installed_manifest": true
+    },
+    {
+      "path": "KERNEL.md",
+      "bytes": 19754,
+      "sha256": "01bf42c8c662fa0d9d42e50e40eebd422f50ff8298680bcc71144a339e2e29de",
+      "matches_installed_manifest": true
+    },
+    {
+      "path": "KERNEL_CARD.md",
+      "bytes": 1494,
+      "sha256": "b1b1ca33d7b4ec9fce07ac9c9cdee3b3e0b634a814d1696eb6ab8de878edd117",
+      "matches_installed_manifest": true
+    },
+    {
+      "path": "MODULES/01_Core/SOURCE/Overview.md",
+      "bytes": 74904,
+      "sha256": "63a1289cd59d582d01de5091dda2f735e37ba78d0d16d25bb2794ef19d68250d",
+      "matches_installed_manifest": true
+    },
+    {
+      "path": "MODULES/01_Core/SOURCE/Specification.md",
+      "bytes": 131574,
+      "sha256": "39efd83b4122545455124f20420f212590a06064f391b259e93ea968449e6b7f",
+      "matches_installed_manifest": true
+    },
+    {
+      "path": "MODULES/02_Mathematics/SOURCE/Overview.md",
+      "bytes": 17263,
+      "sha256": "75f492021a2ce716a13fbb341637126514b2624b0a6661227ef25baaccae93b8",
+      "matches_installed_manifest": true
+    },
+    {
+      "path": "MODULES/02_Mathematics/SOURCE/Specification.md",
+      "bytes": 21330,
+      "sha256": "8c5009a8b6a610fb03ae4fe1e25d4674e0d256c9593885fb03b8159e580463f1",
+      "matches_installed_manifest": true
+    },
+    {
+      "path": "MODULES/03_Science/SOURCE/Overview.md",
+      "bytes": 18566,
+      "sha256": "3700bb93bf2b3a572e085229deda136c1299a2325e362650d8a457f25c92cf27",
+      "matches_installed_manifest": true
+    },
+    {
+      "path": "MODULES/03_Science/SOURCE/Specification.md",
+      "bytes": 37185,
+      "sha256": "162e664eeedd605250c5edfaa4f1eb1550020b1bd21f5e6ce384a47c1a9783e9",
+      "matches_installed_manifest": true
+    },
+    {
+      "path": "MODULES/04_Engineering/SOURCE/Overview.md",
+      "bytes": 29123,
+      "sha256": "2fb67ca503d9d0f8aeff0573001d4a62f5bb745c97c0d67915d7a2bfed853d0d",
+      "matches_installed_manifest": true
+    },
+    {
+      "path": "MODULES/04_Engineering/SOURCE/Specification.md",
+      "bytes": 31136,
+      "sha256": "da418ac28d1632755d91f1f7749c4afc90aaa39f54d33be6c9df84d29ee68e6c",
+      "matches_installed_manifest": true
+    },
+    {
+      "path": "MODULES/05_Cryptography/SOURCE/Overview.md",
+      "bytes": 19795,
+      "sha256": "978a6a330befc407340b6130c808ed1c90fe9039c9a2623872b91f6fc99b4c2e",
+      "matches_installed_manifest": true
+    },
+    {
+      "path": "MODULES/05_Cryptography/SOURCE/Specification.md",
+      "bytes": 28324,
+      "sha256": "e3fa9f15515f19093cb16eeaa254020a05e95b1ee0d3e24657f54180f2d913cc",
+      "matches_installed_manifest": true
+    },
+    {
+      "path": "MODULES/06_Statistics/SOURCE/Overview.md",
+      "bytes": 16467,
+      "sha256": "7e86c85f547c21b9475c8f857222d35d099d2d2b97aaab98fcbd2c3a15a0e8b2",
+      "matches_installed_manifest": true
+    },
+    {
+      "path": "MODULES/06_Statistics/SOURCE/Specification.md",
+      "bytes": 32565,
+      "sha256": "6769b73c2a26d1f6400caec883925362835668a7d5d997dacfc4f810d51c2b76",
+      "matches_installed_manifest": true
+    },
+    {
+      "path": "MODULES/07_Quality_Assurance/SOURCE/Overview.md",
+      "bytes": 15535,
+      "sha256": "bd5906729d0fc36f8b088e680647cefee79b9edeabd412fcacc1a8276e95a3fb",
+      "matches_installed_manifest": true
+    },
+    {
+      "path": "MODULES/07_Quality_Assurance/SOURCE/Specification.md",
+      "bytes": 27516,
+      "sha256": "a039818b002cc014dff23e297211692296c7f534f5503f319fdd293af9864f8c",
+      "matches_installed_manifest": true
+    },
+    {
+      "path": "NOTICE.md",
+      "bytes": 1828,
+      "sha256": "73d24cecddcef3538d0740dc2790b59dfcb282961322fe504254c0a8f78d33cc",
+      "matches_installed_manifest": true
+    },
+    {
+      "path": "README.md",
+      "bytes": 3103,
+      "sha256": "2297c5e5d85e2cc1c163213ac0a925b67bb3f2c5bc21014438f1c5e90c6d4ca9",
+      "matches_installed_manifest": true
+    },
+    {
+      "path": "REFERENCE/Clause_Index.csv",
+      "bytes": 57551,
+      "sha256": "0cc92bfd5002b12258a8850b45dcf481a35f25bac5e54de4a333bb216db10909",
+      "matches_installed_manifest": true
+    },
+    {
+      "path": "REFERENCE/Defined_Terms.csv",
+      "bytes": 2773,
+      "sha256": "162088f0da0742f2c34e5c6dddff5d9484ab3df28bf1b94ba4e6092a9c8c7491",
+      "matches_installed_manifest": true
+    },
+    {
+      "path": "REFERENCE/Implementation_Limits.md",
+      "bytes": 3299,
+      "sha256": "61d1d6b96e019f6e19372aad16456fe089405b260b9272b0e78bfe734ca4da79",
+      "matches_installed_manifest": true
+    },
+    {
+      "path": "REFERENCE/Load_Tiers.csv",
+      "bytes": 820,
+      "sha256": "7fbf65610f945ca2a396b2efd51362e7014af782e11cda4bc5cc18b22b55e0a9",
+      "matches_installed_manifest": true
+    },
+    {
+      "path": "REFERENCE/Module_Catalog.csv",
+      "bytes": 1694,
+      "sha256": "ddf49a8ac821259aadabf189e1748872910b7ee2d46669dcf7976e8807e9d632",
+      "matches_installed_manifest": true
+    },
+    {
+      "path": "REFERENCE/Path_Crosswalk.csv",
+      "bytes": 871,
+      "sha256": "6dc32a3ee7f0878ca3b39212cca64386e4ee20801ed6c22d76e2a15388ffb36d",
+      "matches_installed_manifest": true
+    },
+    {
+      "path": "REFERENCE/Selection_Contract.md",
+      "bytes": 1374,
+      "sha256": "872b77500f1c3a6b6c3b572f38a9f0796275c4a204338aff19a6dd33e7c20051",
+      "matches_installed_manifest": true
+    },
+    {
+      "path": "RELEASE/Components.json",
+      "bytes": 2417,
+      "sha256": "2a9a12ad5da76a4449da686da19f6f4bb5b56f68e6d98445f81c7fe97e7de6b6",
+      "matches_installed_manifest": true
+    },
+    {
+      "path": "RELEASE/Core_Descriptor.json",
+      "bytes": 545,
+      "sha256": "f15686b385002bf597c2625bc18e98a390531a21ce91f64bdb249f2fe04a86a7",
+      "matches_installed_manifest": true
+    },
+    {
+      "path": "RELEASE/External_Reference_Points.md",
+      "bytes": 3435,
+      "sha256": "15fb4b0f83002e0c66fcca519c85e57ba3ef874da458edd5ea5ec14425f624c0",
+      "matches_installed_manifest": true
+    },
+    {
+      "path": "RELEASE/Known_Limitations.md",
+      "bytes": 6664,
+      "sha256": "7fa78b9dca87781e5d773c6087000d4b2814cc5b26e66dcda565b2aed0db07af",
+      "matches_installed_manifest": true
+    },
+    {
+      "path": "RELEASE/Release_Status.json",
+      "bytes": 631,
+      "sha256": "38dd9fe529328c1b0c015658c4479484269279b5262a8e1aeac67771476cf7f3",
+      "matches_installed_manifest": true
+    },
+    {
+      "path": "RELEASE/Source_Provenance.json",
+      "bytes": 7778,
+      "sha256": "066cdabaa59deb77f1641a265e9ac097fe420fa36dc2c33d1aa004c2da94a3b1",
+      "matches_installed_manifest": true
+    },
+    {
+      "path": "START_HERE.md",
+      "bytes": 3732,
+      "sha256": "53f10a033ca942375067120929ce26a6f34dc9d87dd49311557cedcd49b413d4",
+      "matches_installed_manifest": true
+    },
+    {
+      "path": "SUPPLEMENTS/Core_Conditional/Command_Interface.md",
+      "bytes": 12004,
+      "sha256": "001871e7e3ffae3314b37c54cd4d923a83bf62331947e9731a60de0da2a0c68b",
+      "matches_installed_manifest": true
+    },
+    {
+      "path": "SUPPLEMENTS/Core_Conditional/Methods_Catalog.md",
+      "bytes": 13690,
+      "sha256": "b80d9b7ee61afa93d761ae51c8f07f5eddfad599ba787ed3baae2230954bf621",
+      "matches_installed_manifest": true
+    },
+    {
+      "path": "SUPPLEMENTS/Core_Conditional/Record_Contracts.md",
+      "bytes": 19618,
+      "sha256": "3d64f9908973ce6fb1ef60ad5cea5553e65229fa3ff845bd3e3ecc05bdd70511",
+      "matches_installed_manifest": true
+    },
+    {
+      "path": "TEMPLATES/Review_Record.md",
+      "bytes": 2115,
+      "sha256": "ed7de1fbb9484b0222ef8d9664d2d883086619920579ffc92b39714ea68d319d",
+      "matches_installed_manifest": true
+    },
+    {
+      "path": "TEMPLATES/Task_Record.md",
+      "bytes": 3476,
+      "sha256": "83835c7c8f1d6c3e7073b0d7d0f6aafd28114eb2ba5b512cc1a168bfa3305bee",
+      "matches_installed_manifest": true
+    },
+    {
+      "path": "TEMPLATES/Trace_Reading.md",
+      "bytes": 2200,
+      "sha256": "67b2acb54540e6b1599a1662b5ef2154535d4f16ff81b19019f8e393f42d7726",
+      "matches_installed_manifest": true
+    },
+    {
+      "path": "TOOLS/acr.py",
+      "bytes": 15792,
+      "sha256": "e290c06d68a61cb14cd8713b238601f188b6685085cc4913f4786de14a08fa78",
+      "matches_installed_manifest": true
+    },
+    {
+      "path": "TOOLS/acr_host.py",
+      "bytes": 15236,
+      "sha256": "e0f93557053e065738f56081e42c1ad09230eb762fac8545284e37e80ca38b61",
+      "matches_installed_manifest": true
+    },
+    {
+      "path": "TOOLS/acr_mcp_server.py",
+      "bytes": 8687,
+      "sha256": "a953cfddb590ad27de02159314efdd0ed34f7581a5957158d2aaaec7feb7df69",
+      "matches_installed_manifest": true
+    },
+    {
+      "path": "TOOLS/command_interface.py",
+      "bytes": 6560,
+      "sha256": "a897f552efa3a7b85dc238e5669a84f65f76ec6a4dc1cb849df1d8721a3ff19c",
+      "matches_installed_manifest": true
+    },
+    {
+      "path": "TOOLS/probe_runner.py",
+      "bytes": 21949,
+      "sha256": "7483896d2e7a3b32185060e5b91290e49524256490550595582f219b0ca360c0",
+      "matches_installed_manifest": true
+    },
+    {
+      "path": "TOOLS/selection_preflight.py",
+      "bytes": 3026,
+      "sha256": "93cae49ed8b87a36c728c7e69a2669c51f37b94a2274783107a814254cfa57f6",
+      "matches_installed_manifest": true
+    },
+    {
+      "path": "TOOLS/test_acr_host.py",
+      "bytes": 12350,
+      "sha256": "3972a1cf88e43323beb8bef7e47aa2252af22504dc4491f80b4ca8ec6bac868b",
+      "matches_installed_manifest": true
+    },
+    {
+      "path": "TOOLS/test_acr_tools.py",
+      "bytes": 14160,
+      "sha256": "4739df1f3123b1cb72074e6e68c9f376ea3747880e573b510353426d6def8e7b",
+      "matches_installed_manifest": true
+    },
+    {
+      "path": "TOOLS/test_command_interface.py",
+      "bytes": 4871,
+      "sha256": "bbd3bfc888e84d9b7f919a72b52e2d1ae403eeced71f6efcfcf9d682a413c193",
+      "matches_installed_manifest": true
+    },
+    {
+      "path": "TOOLS/verify_release.py",
+      "bytes": 28542,
+      "sha256": "23d34e9a236811440eb0e5906f55f7b57e03845102a55377212ddc3819e42a39",
+      "matches_installed_manifest": true
+    }
+  ],
+  "public_vs_installed_method_manifest_changes": [
+    {
+      "path": "INTEGRATION/Behavioral_Probes.md",
+      "installed_sha256": "6daec3245d34e50d6f7389ff9e55bb8ce5fab1176a37a73439ecbfbaae4310ca",
+      "public_manifest_declared_sha256": "f94e03c86012d93f6233661ed43585314b32b029174b4b046d26b12a074f5a3a"
+    },
+    {
+      "path": "RELEASE/Known_Limitations.md",
+      "installed_sha256": "7fa78b9dca87781e5d773c6087000d4b2814cc5b26e66dcda565b2aed0db07af",
+      "public_manifest_declared_sha256": "1fd95c5eec015ac67d165f333d2e5cbdbfeb713dc767c3ab9ad55eb467ecf949"
+    },
+    {
+      "path": "RELEASE/Source_Provenance.json",
+      "installed_sha256": "066cdabaa59deb77f1641a265e9ac097fe420fa36dc2c33d1aa004c2da94a3b1",
+      "public_manifest_declared_sha256": "79bc5bc58632b182c4a70dbd4387fea0451519cbf773b9649f5ae814467752ae"
+    },
+    {
+      "path": "TOOLS/acr.py",
+      "installed_sha256": "e290c06d68a61cb14cd8713b238601f188b6685085cc4913f4786de14a08fa78",
+      "public_manifest_declared_sha256": "07cfaefe80438673e1afabc7582c62a1a32d545b5190ed9bd253283b2f8eeac0"
+    },
+    {
+      "path": "TOOLS/test_acr_tools.py",
+      "installed_sha256": "4739df1f3123b1cb72074e6e68c9f376ea3747880e573b510353426d6def8e7b",
+      "public_manifest_declared_sha256": "ab1ba052d0cba02138020e1f19567fcce250f5620bcfa03d536f35809bdc1b39"
+    },
+    {
+      "path": "TOOLS/verify_release.py",
+      "installed_sha256": "23d34e9a236811440eb0e5906f55f7b57e03845102a55377212ddc3819e42a39",
+      "public_manifest_declared_sha256": "a6d2ace8aeee82ad6046101c9ba14a4007e2cdd89869e15b2532312637a69b47"
+    }
+  ],
+  "license_boundary_findings": [
+    {
+      "id": "L1",
+      "finding": "The inspected public and installed Enterprise LICENSE texts are identical. Section 1 states that the edition depends on a signed Enterprise agreement; section 1.3 leaves the recipient, fee, term and services to that agreement. No signed third-party pilot agreement was reviewed.",
+      "consequence": "Do not describe the nonbinding draft or this record as existing permission for Shawn to rely on proprietary materials.",
+      "source_ids": [
+        "pcp-public:LICENSE.md",
+        "pcp-public:NOTICE.md",
+        "pcp-public:PRICING.md",
+        "pcp-installed:skills/acr-review/references/edition/LICENSE.md"
+      ]
+    },
+    {
+      "id": "L2",
+      "finding": "Sections 3-5 distinguish internal integration/hosting from external redistribution, sublicensing, customer offerings, training and third-party AI use.",
+      "consequence": "Zero fee, public repository visibility and local possession do not resolve these separate permissions.",
+      "source_ids": [
+        "pcp-public:LICENSE.md"
+      ]
+    },
+    {
+      "id": "L3",
+      "finding": "Section 6 addresses results; section 10 addresses deletion/removal at agreement end.",
+      "consequence": "Any proposed independent publication protection or durable rights for an offered version must be explicit in a later instrument; results and copied method material must be distinguished.",
+      "source_ids": [
+        "pcp-public:LICENSE.md"
+      ]
+    },
+    {
+      "id": "L4",
+      "finding": "Proprietary notices coexist with explicit component/font exceptions and branding restrictions.",
+      "consequence": "A later grant can cover only rights actually controlled; component conditions, names and patents require separate treatment. No trademark registration or patent grant is established here.",
+      "source_ids": [
+        "pcp-public:NOTICE.md",
+        "pcp-public:THIRD_PARTY_LICENSES.md",
+        "pcp-public:LICENSE.md"
+      ]
+    },
+    {
+      "id": "L5",
+      "finding": "The installed method fingerprint differs from public build 19, although both call the product version 1.0.",
+      "consequence": "Freeze the selected method and runtime hashes before comparing methods; do not substitute newer material silently.",
+      "source_ids": [
+        "pcp-public:EDITION.json",
+        "pcp-public:PCP_1.0_Plugins/plugins/pcp-os/method/MANIFEST.json",
+        "pcp-installed:skills/acr-review/references/method/MANIFEST.json"
+      ]
+    },
+    {
+      "id": "L6",
+      "finding": "The root MIT notice for SSI is unchanged between the pinned baseline and repair commit. A complete ownership, contribution and embedded-content audit was not performed.",
+      "consequence": "Preserve that notice; keep a future original-contribution policy explicit and avoid importing PCP material under an assumed MIT umbrella.",
+      "source_files": [
+        "https://github.com/KirtusJ/linkedin_ssi_booster_tests/blob/84912b5ec1b9b2542ad038e3866813d26685a1d2/LICENSE",
+        "https://github.com/KirtusJ/linkedin_ssi_booster_tests/blob/99690253a348b078d59b2e53ad2a4ff3b58aabd5/LICENSE"
+      ]
+    }
+  ],
+  "future_contribution_proposals": {
+    "status": "newly_proposed_not_agreed_not_activated",
+    "candidate_approach": "For independently authored SSI code, consider inbound permissions matching the explicitly selected outbound license, with contributor ownership retained and no automatic assignment. PCP materials would need their own confirmed route.",
+    "not_committed": [
+      "No CLA, assignment or moral-rights waiver is imposed.",
+      "No contributor DCO sign-off is fabricated; DCO is an optional provenance mechanism, not the license itself.",
+      "No patent scope, indemnity, exclusivity, revenue share, equity or publication approval right is promised.",
+      "No favorable result, partnership or endorsement is a condition of the proposed zero fee."
+    ],
+    "pending": [
+      "Identify actual contributor and rights they can authorize.",
+      "Identify employer or preexisting rights where relevant.",
+      "Record third-party and AI-assisted provenance without treating an AI provider as an automatic licensor.",
+      "Choose and publish any future contribution mechanism before relying on it."
+    ],
+    "supporting_reference_urls": [
+      "https://developercertificate.org/",
+      "https://bestpractices.linuxfoundation.org/ip/contribution-mechanisms-dco.html"
+    ]
+  },
+  "limits": [
+    "No native PCP program was run for this inventory.",
+    "No license or pricing file was edited.",
+    "No source or binary payload was copied into this preparation folder; only metadata, digests and analysis were written.",
+    "No commit, push, PR comment, external reply or direct message was performed by the inventory author.",
+    "Cryptographic matches establish local byte identity, not authorship, authenticity, ownership, effectiveness or a boot observation.",
+    "Public archive and runtime digests marked declared were not recomputed from downloaded payloads."
+  ]
+}

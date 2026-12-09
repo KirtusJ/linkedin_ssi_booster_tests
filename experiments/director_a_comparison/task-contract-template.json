@@ -1,0 +1,17 @@
+{
+  "status": "template_not_a_frozen_task",
+  "id": null,
+  "family": null,
+  "source": {
+    "repository": null,
+    "commit": null
+  },
+  "problem_statement": null,
+  "required_behavior": [],
+  "preserved_behavior": [],
+  "visible_artifacts": [],
+  "allowed_changes": [],
+  "no_change_is_valid": null,
+  "acceptance_criteria": [],
+  "adjudication_notes": null
+}

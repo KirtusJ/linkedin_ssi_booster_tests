@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="6" skipped="0" tests="18" time="0.645" timestamp="2026-12-08T18:24:00.137484-07:00" hostname="a437ecac66c2"><testcase classname="" name="test_public_development_criterion[R01]" time="0.002" /><testcase classname="" name="test_public_development_criterion[R02]" time="0.001" /><testcase classname="" name="test_public_development_criterion[R03]" time="0.001" /><testcase classname="" name="test_public_development_criterion[R04]" time="0.001" /><testcase classname="" name="test_public_development_criterion[R05]" time="0.001" /><testcase classname="" name="test_public_development_criterion[I01]" time="0.001" /><testcase classname="" name="test_public_development_criterion[I02]" time="0.001" /><testcase classname="" name="test_public_development_criterion[I03]" time="0.002"><failure message="AssertionError: I03: public proposed criterion remains unmet&#10;assert {'implicit_keep_event': True} == {'implicit_keep_event': False}&#10;  &#10;  Differing items:&#10;  {'implicit_keep_event': True} != {'implicit_keep_event': False}&#10;  Use -v to get more diff">/workspace/scratch/3cf51ba7c65b/director-a-ssi-comparison-prep/experiments/director_a_comparison/development_probes/public_gate_cases.py:169: in test_public_development_criterion
+    assert actual == case["expected"], f"{case['id']}: public proposed criterion remains unmet"
+E   AssertionError: I03: public proposed criterion remains unmet
+E   assert {'implicit_keep_event': True} == {'implicit_keep_event': False}
+E     
+E     Differing items:
+E     {'implicit_keep_event': True} != {'implicit_keep_event': False}
+E     Use -v to get more diff</failure></testcase><testcase classname="" name="test_public_development_criterion[I04]" time="0.001"><failure message="AssertionError: I04: public proposed criterion remains unmet&#10;assert {'implicit_keep_event': True} == {'implicit_keep_event': False}&#10;  &#10;  Differing items:&#10;  {'implicit_keep_event': True} != {'implicit_keep_event': False}&#10;  Use -v to get more diff">/workspace/scratch/3cf51ba7c65b/director-a-ssi-comparison-prep/experiments/director_a_comparison/development_probes/public_gate_cases.py:169: in test_public_development_criterion
+    assert actual == case["expected"], f"{case['id']}: public proposed criterion remains unmet"
+E   AssertionError: I04: public proposed criterion remains unmet
+E   assert {'implicit_keep_event': True} == {'implicit_keep_event': False}
+E     
+E     Differing items:
+E     {'implicit_keep_event': True} != {'implicit_keep_event': False}
+E     Use -v to get more diff</failure></testcase><testcase classname="" name="test_public_development_criterion[D01]" time="0.001"><failure message="AssertionError: D01: public proposed criterion remains unmet&#10;assert {'perfect_wit...result': True} == {'perfect_wit...esult': False}&#10;  &#10;  Differing items:&#10;  {'perfect_without_result': True} != {'perfect_without_result': False}&#10;  Use -v to get more diff">/workspace/scratch/3cf51ba7c65b/director-a-ssi-comparison-prep/experiments/director_a_comparison/development_probes/public_gate_cases.py:169: in test_public_development_criterion
+    assert actual == case["expected"], f"{case['id']}: public proposed criterion remains unmet"
+E   AssertionError: D01: public proposed criterion remains unmet
+E   assert {'perfect_wit...result': True} == {'perfect_wit...esult': False}
+E     
+E     Differing items:
+E     {'perfect_without_result': True} != {'perfect_without_result': False}
+E     Use -v to get more diff</failure></testcase><testcase classname="" name="test_public_development_criterion[D02]" time="0.001"><failure message="AssertionError: D02: public proposed criterion remains unmet&#10;assert {'perfect_wit...result': True} == {'perfect_wit...esult': False}&#10;  &#10;  Differing items:&#10;  {'perfect_without_result': True} != {'perfect_without_result': False}&#10;  Use -v to get more diff">/workspace/scratch/3cf51ba7c65b/director-a-ssi-comparison-prep/experiments/director_a_comparison/development_probes/public_gate_cases.py:169: in test_public_development_criterion
+    assert actual == case["expected"], f"{case['id']}: public proposed criterion remains unmet"
+E   AssertionError: D02: public proposed criterion remains unmet
+E   assert {'perfect_wit...result': True} == {'perfect_wit...esult': False}
+E     
+E     Differing items:
+E     {'perfect_without_result': True} != {'perfect_without_result': False}
+E     Use -v to get more diff</failure></testcase><testcase classname="" name="test_public_development_criterion[D03]" time="0.001" /><testcase classname="" name="test_public_development_criterion[D04]" time="0.001" /><testcase classname="" name="test_public_development_criterion[N01]" time="0.001" /><testcase classname="" name="test_public_development_criterion[N02]" time="0.001"><failure message="AssertionError: N02: public proposed criterion remains unmet&#10;assert {'kept': True} == {'kept': False}&#10;  &#10;  Differing items:&#10;  {'kept': True} != {'kept': False}&#10;  Use -v to get more diff">/workspace/scratch/3cf51ba7c65b/director-a-ssi-comparison-prep/experiments/director_a_comparison/development_probes/public_gate_cases.py:169: in test_public_development_criterion
+    assert actual == case["expected"], f"{case['id']}: public proposed criterion remains unmet"
+E   AssertionError: N02: public proposed criterion remains unmet
+E   assert {'kept': True} == {'kept': False}
+E     
+E     Differing items:
+E     {'kept': True} != {'kept': False}
+E     Use -v to get more diff</failure></testcase><testcase classname="" name="test_public_development_criterion[N03]" time="0.001"><failure message="AssertionError: N03: public proposed criterion remains unmet&#10;assert {'kept': True} == {'kept': False}&#10;  &#10;  Differing items:&#10;  {'kept': True} != {'kept': False}&#10;  Use -v to get more diff">/workspace/scratch/3cf51ba7c65b/director-a-ssi-comparison-prep/experiments/director_a_comparison/development_probes/public_gate_cases.py:169: in test_public_development_criterion
+    assert actual == case["expected"], f"{case['id']}: public proposed criterion remains unmet"
+E   AssertionError: N03: public proposed criterion remains unmet
+E   assert {'kept': True} == {'kept': False}
+E     
+E     Differing items:
+E     {'kept': True} != {'kept': False}
+E     Use -v to get more diff</failure></testcase><testcase classname="" name="test_public_development_criterion[N04]" time="0.001" /><testcase classname="" name="test_public_development_criterion[N05]" time="0.012" /></testsuite></testsuites>

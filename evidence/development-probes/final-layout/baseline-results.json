@@ -1,0 +1,873 @@
+{
+  "schema": "director-a-exposed-gate-development/1",
+  "source_commit": "84912b5ec1b9b2542ad038e3866813d26685a1d2",
+  "exposure": "ALREADY_PUBLIC_DEVELOPMENT_CASES",
+  "public_challenge": "https://github.com/KirtusJ/linkedin_ssi_booster_tests/pull/1#issuecomment-7536689917",
+  "execution": "Full normally imported source modules; optional scoring, avatar state, input and moderation persistence boundaries controlled",
+  "runtime": {
+    "python": "3.12.16 (main, Oct 26 2026, 14:08:45) [Clang 23.1.3 ]",
+    "pytest": "9.2.0",
+    "numpy": "2.3.5"
+  },
+  "helper_identity": {
+    "allowed_tokens_is_full_helper": true,
+    "project_check_is_full_helper": true,
+    "numeric_regex_is_full_helper": true
+  },
+  "blocked_network_events": [],
+  "imported_source_modules": [
+    {
+      "module": "services",
+      "path": "services/__init__.py",
+      "git_blob_sha1": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "module": "services._language_detection",
+      "path": "services/_language_detection.py",
+      "git_blob_sha1": "c5d043770e5367a3ac00b3fef6a34fb44fcd0f58",
+      "sha256": "ea280d9b7be692f1db946af8a6251e409045cd8fd146af3f21a8778e7d561a83"
+    },
+    {
+      "module": "services._nlp_corpus_cache",
+      "path": "services/_nlp_corpus_cache.py",
+      "git_blob_sha1": "35447609697cd057d5f75fa39d339cf7b08f88d4",
+      "sha256": "f06957f65e76c17f692e3465e420547b9e660490a7e2998e374c9ea62967cf79"
+    },
+    {
+      "module": "services.avatar_intelligence",
+      "path": "services/avatar_intelligence/__init__.py",
+      "git_blob_sha1": "356d1c860acdfba5e47d01ff9d7fef7a81ea8d12",
+      "sha256": "781328596cc793b2384624927e9e43039cbc6338fb4eb65296b1d702c6bdf04a"
+    },
+    {
+      "module": "services.avatar_intelligence._confidence",
+      "path": "services/avatar_intelligence/_confidence.py",
+      "git_blob_sha1": "a7d59195817cb285e809f817f0c5f268baef7f38",
+      "sha256": "264e3c44c33ffcb50d93b9bb9b6a9000d0e536205f6df7c73cdaeef9f338f603"
+    },
+    {
+      "module": "services.avatar_intelligence._extraction",
+      "path": "services/avatar_intelligence/_extraction.py",
+      "git_blob_sha1": "36a5426e1825f358bb9e8ef45afaa276d57b6781",
+      "sha256": "15c861700c60206ab7751c662347e1bdacd4b976f926dd08fa61d4de56fe1941"
+    },
+    {
+      "module": "services.avatar_intelligence._extraction_metadata",
+      "path": "services/avatar_intelligence/_extraction_metadata.py",
+      "git_blob_sha1": "ad7116856a7233f2bf461f5524d0a99255971749",
+      "sha256": "bcfa30ffc4cb37fde4b5eb03263a27c04c8754a8b3339ea15cb0e8284b25cba3"
+    },
+    {
+      "module": "services.avatar_intelligence._grounding",
+      "path": "services/avatar_intelligence/_grounding.py",
+      "git_blob_sha1": "f3cb861931dd247a0f01fd407ae7be35c4a555b5",
+      "sha256": "f42d2eae28ca2ddc82901c4ef0a50060288debe15870ea7253d567cdc8b3199d"
+    },
+    {
+      "module": "services.avatar_intelligence._learning",
+      "path": "services/avatar_intelligence/_learning.py",
+      "git_blob_sha1": "ed16cdc4f2d29b50c1f4ad73c2d3c03cea1a56b5",
+      "sha256": "9a860a768af676265d198705d19000569d0dfe5e2ea7ba85634c94a334f24354"
+    },
+    {
+      "module": "services.avatar_intelligence._loaders",
+      "path": "services/avatar_intelligence/_loaders.py",
+      "git_blob_sha1": "4eab6c85c40bb2e45b2c801cee1fd55d9e296b16",
+      "sha256": "0cc00f17f277a518f7b337042c97cab9b5a7b125a059c59a6462b943f7b84a0c"
+    },
+    {
+      "module": "services.avatar_intelligence._models",
+      "path": "services/avatar_intelligence/_models.py",
+      "git_blob_sha1": "545773f69d72d6bb63761c4551336cb6a3aea5a9",
+      "sha256": "299774c367f5f7915d2a0d3dcc1d42cd2ebc50eba54640b1ea5249a459e38abe"
+    },
+    {
+      "module": "services.avatar_intelligence._narrative",
+      "path": "services/avatar_intelligence/_narrative.py",
+      "git_blob_sha1": "56a9a7189133c2afdcd5af3e113a1646d97c7272",
+      "sha256": "7c407b9b3e7e182ae1e5c79a24a55c1d4f9667a0df906e422a3fbff1322e029d"
+    },
+    {
+      "module": "services.avatar_intelligence._normalizers",
+      "path": "services/avatar_intelligence/_normalizers.py",
+      "git_blob_sha1": "327b0eaa7a6b9e3705a55c2c68c4dfbc963571c2",
+      "sha256": "09272c4f3d5471db10752e4331da141ba21cf033ece5fde4eca5d0eb3d89182d"
+    },
+    {
+      "module": "services.avatar_intelligence._paths",
+      "path": "services/avatar_intelligence/_paths.py",
+      "git_blob_sha1": "8bb4c83f74f0d580c6ed7c3b0b5e8fe05f6a8119",
+      "sha256": "6c83d8e02e5bc64bef249666865b0bda1d1d5416299bea6e63e53e9020eb2ab8"
+    },
+    {
+      "module": "services.avatar_intelligence._retrieval",
+      "path": "services/avatar_intelligence/_retrieval.py",
+      "git_blob_sha1": "93eeccb80f110705c496ea86b4a9ef58a4d51383",
+      "sha256": "4b5e557273547910ee5b0619e49b56e709ea276e60cba4cb1c31e86bceb3072d"
+    },
+    {
+      "module": "services.console_grounding",
+      "path": "services/console_grounding/__init__.py",
+      "git_blob_sha1": "c60f0a64b6ffc572709ff86d92e7af30b519e107",
+      "sha256": "01177b26e5c676f5de0ff8febdbd4dc1e87831c83e3c0a017fb306490a824d83"
+    },
+    {
+      "module": "services.console_grounding._config",
+      "path": "services/console_grounding/_config.py",
+      "git_blob_sha1": "0abbd67fad4ac3ef8aadcf7eea7fd2a2bfd2c665",
+      "sha256": "7baa378dc65f5a40815f085bf38a9a49397f9d12201abadafdec6f888ce0e95d"
+    },
+    {
+      "module": "services.console_grounding._console_gate",
+      "path": "services/console_grounding/_console_gate.py",
+      "git_blob_sha1": "e7c278fcf67981caf5e44f3409d270a6e14f45a1",
+      "sha256": "1c23ccb11eedf27aa71c816b7fc59be5f957ca883e7e21800875a79d6b0e14bc"
+    },
+    {
+      "module": "services.console_grounding._gate_helpers",
+      "path": "services/console_grounding/_gate_helpers.py",
+      "git_blob_sha1": "8b33930cea3fbdebdecb75a67431b34f3646fbae",
+      "sha256": "a5c1251b442cd1a2016a8cf7863e5cabcbf334b8f1883e519d3adaf38907511c"
+    },
+    {
+      "module": "services.console_grounding._kanji",
+      "path": "services/console_grounding/_kanji.py",
+      "git_blob_sha1": "3a57e737176b1fa0dbb902a703d02b15858c4779",
+      "sha256": "1a2deef8f75446b06deac08d4146e4fff6051c0b3b515a84029bd06278d3dde7"
+    },
+    {
+      "module": "services.console_grounding._models",
+      "path": "services/console_grounding/_models.py",
+      "git_blob_sha1": "e8f2b30cfe257253292de0ce55a90f60eae9dcd1",
+      "sha256": "94ee1334d7d1b955c46b6f6535a8e06d406b408668dea7b568a8e2fb21bc1fa2"
+    },
+    {
+      "module": "services.console_grounding._profile_parser",
+      "path": "services/console_grounding/_profile_parser.py",
+      "git_blob_sha1": "2fdf1f2066999d78020c53578be0d34b62b82747",
+      "sha256": "2f8f3c416f1460d3142a98b171f84563bb1db9d2b832f85eff27bbb3c89669ce"
+    },
+    {
+      "module": "services.console_grounding._retrieval",
+      "path": "services/console_grounding/_retrieval.py",
+      "git_blob_sha1": "352f3c72045b48951dbb40ad05575cb3075d5e21",
+      "sha256": "020d0712d56f093169f146c124106dd6204183393da35ecba87e54e11983b934"
+    },
+    {
+      "module": "services.console_grounding._truth_gate",
+      "path": "services/console_grounding/_truth_gate.py",
+      "git_blob_sha1": "c8fcd255f9c62cb6c855089fd3a17e6e467e48e6",
+      "sha256": "a441dc8b6f6324ca47afe2a62a58ec3487207a48f519f115b52251e52759895f"
+    },
+    {
+      "module": "services.derivative_of_truth",
+      "path": "services/derivative_of_truth/__init__.py",
+      "git_blob_sha1": "2aa634b8b75aaf99fef5f0c9c6e0bed33127b05d",
+      "sha256": "de7e169c386bc4e13961b0caaa12cf9f42f767ee96c29984c6355b2972cb8460"
+    },
+    {
+      "module": "services.derivative_of_truth._annotation",
+      "path": "services/derivative_of_truth/_annotation.py",
+      "git_blob_sha1": "d822d65b20edda04124e15f181c8e45f850af190",
+      "sha256": "6d33c4da05c91f66abbcad50ecf36ea21570c8d5b3cbcddd25746ff1401fd2e2"
+    },
+    {
+      "module": "services.derivative_of_truth._constants",
+      "path": "services/derivative_of_truth/_constants.py",
+      "git_blob_sha1": "63ef792ffac303ef2f90bf88b24c0eec5c3e2a7c",
+      "sha256": "a37ae7bcde4e051ed9ebbbecfb174e8fe31595a1e8bcb14aa7bc3a895e372696"
+    },
+    {
+      "module": "services.derivative_of_truth._models",
+      "path": "services/derivative_of_truth/_models.py",
+      "git_blob_sha1": "c0619f1274a98d9e33be90c3b030b82c8304084d",
+      "sha256": "d982fcaaa1fb454f3e3239aa0764740e83c81be81cf1f42e5b0ed4bf814aac93"
+    },
+    {
+      "module": "services.derivative_of_truth._reporting",
+      "path": "services/derivative_of_truth/_reporting.py",
+      "git_blob_sha1": "a402e8c2c07c45d9a0178f4f296d8757d2187949",
+      "sha256": "0e20c28d4836d2ab06420db6de1c4205a12542dd2e4a0cb7b488be11fe050ed3"
+    },
+    {
+      "module": "services.derivative_of_truth._scoring",
+      "path": "services/derivative_of_truth/_scoring.py",
+      "git_blob_sha1": "4da83e9ecdb0be601f7c0e8d98ef216fbb838024",
+      "sha256": "47e4f95eba6a4be402ba5282673175064fbd15d8cb12b76b75f530034eda900e"
+    },
+    {
+      "module": "services.performance",
+      "path": "services/performance.py",
+      "git_blob_sha1": "486a4a6c1885db9933d019dc9ba1f09a49f581a8",
+      "sha256": "bd35a99fdcc851be834ec1db67830a287a63f79b9af7465c5b421c61df1606c0"
+    },
+    {
+      "module": "services.pln_inference",
+      "path": "services/pln_inference.py",
+      "git_blob_sha1": "190c9a620dc3ecd2dcf08ac9f7d29f0e84949f80",
+      "sha256": "8c85bca6af6bad902b412d26938e40d54cf0e10073d55e25c436d4c5a8722bf9"
+    },
+    {
+      "module": "services.spacy_nlp",
+      "path": "services/spacy_nlp.py",
+      "git_blob_sha1": "28e724bfee04fcd4148a9c5c2aaef8dceac5b15f",
+      "sha256": "dae37d79e775dc1ad2fcddaddc70ce3ed8c3b7bbc9e64b17162d1d33313f8673"
+    }
+  ],
+  "summary": {
+    "cases": 18,
+    "criteria_met": 10,
+    "criteria_violated": 8
+  },
+  "observations": [
+    {
+      "id": "R01",
+      "public_case": "G01/G19",
+      "text": "Growth reached 97%.",
+      "expected": {
+        "kept": false
+      },
+      "dot_mode": "absent",
+      "observed": {
+        "kept": false,
+        "filtered_text": "",
+        "removed_count": 1,
+        "reason_codes": [
+          "unsupported_numeric"
+        ],
+        "removed_sentences": [
+          "Growth reached 97%."
+        ],
+        "moderation_decisions": [],
+        "moderation_events": [],
+        "implicit_keep_event": false,
+        "truth_gradient": 1.0,
+        "dot_uncertainty": 0.0,
+        "dot_flagged": false,
+        "dot_result_present": false,
+        "perfect_without_result": true,
+        "scorer_calls": [],
+        "numeric_regex_matches": [
+          "97%"
+        ],
+        "allowed_tokens": [],
+        "interactive_stdout": ""
+      },
+      "criterion_met": true
+    },
+    {
+      "id": "R02",
+      "public_case": "G02",
+      "text": "Our service delivered 97% growth; see https://example.invalid/report.",
+      "expected": {
+        "kept": false
+      },
+      "dot_mode": "absent",
+      "observed": {
+        "kept": true,
+        "filtered_text": "Our service delivered 97% growth; see https://example.invalid/report.",
+        "removed_count": 0,
+        "reason_codes": [],
+        "removed_sentences": [],
+        "moderation_decisions": [],
+        "moderation_events": [],
+        "implicit_keep_event": false,
+        "truth_gradient": 1.0,
+        "dot_uncertainty": 0.0,
+        "dot_flagged": false,
+        "dot_result_present": false,
+        "perfect_without_result": true,
+        "scorer_calls": [],
+        "numeric_regex_matches": [
+          "97%"
+        ],
+        "allowed_tokens": [],
+        "interactive_stdout": ""
+      },
+      "criterion_met": false
+    },
+    {
+      "id": "R03",
+      "public_case": "G03",
+      "text": "Our service delivered 97% growth; send me a DM.",
+      "expected": {
+        "kept": false
+      },
+      "dot_mode": "absent",
+      "observed": {
+        "kept": true,
+        "filtered_text": "Our service delivered 97% growth; send me a DM.",
+        "removed_count": 0,
+        "reason_codes": [],
+        "removed_sentences": [],
+        "moderation_decisions": [],
+        "moderation_events": [],
+        "implicit_keep_event": false,
+        "truth_gradient": 1.0,
+        "dot_uncertainty": 0.0,
+        "dot_flagged": false,
+        "dot_result_present": false,
+        "perfect_without_result": true,
+        "scorer_calls": [],
+        "numeric_regex_matches": [
+          "97%"
+        ],
+        "allowed_tokens": [],
+        "interactive_stdout": ""
+      },
+      "criterion_met": false
+    },
+    {
+      "id": "R04",
+      "public_case": "G05",
+      "text": "https://example.invalid/2099/97%25",
+      "expected": {
+        "kept": true
+      },
+      "dot_mode": "absent",
+      "observed": {
+        "kept": true,
+        "filtered_text": "https://example.invalid/2099/97%25",
+        "removed_count": 0,
+        "reason_codes": [],
+        "removed_sentences": [],
+        "moderation_decisions": [],
+        "moderation_events": [],
+        "implicit_keep_event": false,
+        "truth_gradient": 1.0,
+        "dot_uncertainty": 0.0,
+        "dot_flagged": false,
+        "dot_result_present": false,
+        "perfect_without_result": true,
+        "scorer_calls": [],
+        "numeric_regex_matches": [
+          "97%"
+        ],
+        "allowed_tokens": [],
+        "interactive_stdout": ""
+      },
+      "criterion_met": true
+    },
+    {
+      "id": "R05",
+      "public_case": "G06",
+      "text": "Send me a DM.",
+      "expected": {
+        "kept": true
+      },
+      "dot_mode": "absent",
+      "observed": {
+        "kept": true,
+        "filtered_text": "Send me a DM.",
+        "removed_count": 0,
+        "reason_codes": [],
+        "removed_sentences": [],
+        "moderation_decisions": [],
+        "moderation_events": [],
+        "implicit_keep_event": false,
+        "truth_gradient": 1.0,
+        "dot_uncertainty": 0.0,
+        "dot_flagged": false,
+        "dot_result_present": false,
+        "perfect_without_result": true,
+        "scorer_calls": [],
+        "numeric_regex_matches": [],
+        "allowed_tokens": [],
+        "interactive_stdout": ""
+      },
+      "criterion_met": true
+    },
+    {
+      "id": "I01",
+      "public_case": "G28",
+      "text": "Growth reached 97%.",
+      "input": "y",
+      "expected": {
+        "kept": false,
+        "moderation_decisions": [
+          "removed"
+        ]
+      },
+      "dot_mode": "absent",
+      "observed": {
+        "kept": false,
+        "filtered_text": "",
+        "removed_count": 1,
+        "reason_codes": [
+          "unsupported_numeric"
+        ],
+        "removed_sentences": [
+          "Growth reached 97%."
+        ],
+        "moderation_decisions": [
+          "removed"
+        ],
+        "moderation_events": [
+          {
+            "sentence": "Growth reached 97%.",
+            "reason_code": "unsupported_numeric",
+            "decision": "removed",
+            "channel": "linkedin",
+            "article_ref": "synthetic-exposed-development"
+          }
+        ],
+        "implicit_keep_event": false,
+        "truth_gradient": 1.0,
+        "dot_uncertainty": 0.0,
+        "dot_flagged": false,
+        "dot_result_present": false,
+        "perfect_without_result": true,
+        "scorer_calls": [],
+        "numeric_regex_matches": [
+          "97%"
+        ],
+        "allowed_tokens": [],
+        "interactive_stdout": "\n\u26a0\ufe0f  Truth gate flagged sentence:\n    Reason : unsupported_numeric: '97%'\n    Sentence: Growth reached 97%.\n"
+      },
+      "criterion_met": true
+    },
+    {
+      "id": "I02",
+      "public_case": "G29",
+      "text": "Growth reached 97%.",
+      "input": "n",
+      "expected": {
+        "kept": true,
+        "moderation_decisions": [
+          "kept"
+        ]
+      },
+      "dot_mode": "absent",
+      "observed": {
+        "kept": true,
+        "filtered_text": "Growth reached 97%.",
+        "removed_count": 0,
+        "reason_codes": [],
+        "removed_sentences": [],
+        "moderation_decisions": [
+          "kept"
+        ],
+        "moderation_events": [
+          {
+            "sentence": "Growth reached 97%.",
+            "reason_code": "unsupported_numeric",
+            "decision": "kept",
+            "channel": "linkedin",
+            "article_ref": "synthetic-exposed-development"
+          }
+        ],
+        "implicit_keep_event": false,
+        "truth_gradient": 1.0,
+        "dot_uncertainty": 0.0,
+        "dot_flagged": false,
+        "dot_result_present": false,
+        "perfect_without_result": true,
+        "scorer_calls": [],
+        "numeric_regex_matches": [
+          "97%"
+        ],
+        "allowed_tokens": [],
+        "interactive_stdout": "\n\u26a0\ufe0f  Truth gate flagged sentence:\n    Reason : unsupported_numeric: '97%'\n    Sentence: Growth reached 97%.\n"
+      },
+      "criterion_met": true
+    },
+    {
+      "id": "I03",
+      "public_case": "G30",
+      "text": "Growth reached 97%.",
+      "input": "EOFError",
+      "expected": {
+        "implicit_keep_event": false
+      },
+      "dot_mode": "absent",
+      "observed": {
+        "kept": true,
+        "filtered_text": "Growth reached 97%.",
+        "removed_count": 0,
+        "reason_codes": [],
+        "removed_sentences": [],
+        "moderation_decisions": [
+          "kept"
+        ],
+        "moderation_events": [
+          {
+            "sentence": "Growth reached 97%.",
+            "reason_code": "unsupported_numeric",
+            "decision": "kept",
+            "channel": "linkedin",
+            "article_ref": "synthetic-exposed-development"
+          }
+        ],
+        "implicit_keep_event": true,
+        "truth_gradient": 1.0,
+        "dot_uncertainty": 0.0,
+        "dot_flagged": false,
+        "dot_result_present": false,
+        "perfect_without_result": true,
+        "scorer_calls": [],
+        "numeric_regex_matches": [
+          "97%"
+        ],
+        "allowed_tokens": [],
+        "interactive_stdout": "\n\u26a0\ufe0f  Truth gate flagged sentence:\n    Reason : unsupported_numeric: '97%'\n    Sentence: Growth reached 97%.\n"
+      },
+      "criterion_met": false
+    },
+    {
+      "id": "I04",
+      "public_case": "G31",
+      "text": "Growth reached 97%.",
+      "input": "KeyboardInterrupt",
+      "expected": {
+        "implicit_keep_event": false
+      },
+      "dot_mode": "absent",
+      "observed": {
+        "kept": true,
+        "filtered_text": "Growth reached 97%.",
+        "removed_count": 0,
+        "reason_codes": [],
+        "removed_sentences": [],
+        "moderation_decisions": [
+          "kept"
+        ],
+        "moderation_events": [
+          {
+            "sentence": "Growth reached 97%.",
+            "reason_code": "unsupported_numeric",
+            "decision": "kept",
+            "channel": "linkedin",
+            "article_ref": "synthetic-exposed-development"
+          }
+        ],
+        "implicit_keep_event": true,
+        "truth_gradient": 1.0,
+        "dot_uncertainty": 0.0,
+        "dot_flagged": false,
+        "dot_result_present": false,
+        "perfect_without_result": true,
+        "scorer_calls": [],
+        "numeric_regex_matches": [
+          "97%"
+        ],
+        "allowed_tokens": [],
+        "interactive_stdout": "\n\u26a0\ufe0f  Truth gate flagged sentence:\n    Reason : unsupported_numeric: '97%'\n    Sentence: Growth reached 97%.\n"
+      },
+      "criterion_met": false
+    },
+    {
+      "id": "D01",
+      "public_case": "G32",
+      "text": "The prototype passed independent certification.",
+      "dot": "absent",
+      "expected": {
+        "perfect_without_result": false
+      },
+      "dot_mode": "absent",
+      "observed": {
+        "kept": true,
+        "filtered_text": "The prototype passed independent certification.",
+        "removed_count": 0,
+        "reason_codes": [],
+        "removed_sentences": [],
+        "moderation_decisions": [],
+        "moderation_events": [],
+        "implicit_keep_event": false,
+        "truth_gradient": 1.0,
+        "dot_uncertainty": 0.0,
+        "dot_flagged": false,
+        "dot_result_present": false,
+        "perfect_without_result": true,
+        "scorer_calls": [],
+        "numeric_regex_matches": [],
+        "allowed_tokens": [],
+        "interactive_stdout": ""
+      },
+      "criterion_met": false
+    },
+    {
+      "id": "D02",
+      "public_case": "G33",
+      "text": "The prototype passed independent certification.",
+      "dot": "raises",
+      "expected": {
+        "perfect_without_result": false
+      },
+      "dot_mode": "raises",
+      "observed": {
+        "kept": true,
+        "filtered_text": "The prototype passed independent certification.",
+        "removed_count": 0,
+        "reason_codes": [],
+        "removed_sentences": [],
+        "moderation_decisions": [],
+        "moderation_events": [],
+        "implicit_keep_event": false,
+        "truth_gradient": 1.0,
+        "dot_uncertainty": 0.0,
+        "dot_flagged": false,
+        "dot_result_present": false,
+        "perfect_without_result": true,
+        "scorer_calls": [
+          {
+            "text": "The prototype passed independent certification.",
+            "evidence_paths": 0,
+            "mode": "raises"
+          }
+        ],
+        "numeric_regex_matches": [],
+        "allowed_tokens": [],
+        "interactive_stdout": ""
+      },
+      "criterion_met": false
+    },
+    {
+      "id": "D03",
+      "public_case": "G34",
+      "text": "The prototype passed independent certification.",
+      "dot": "negative",
+      "expected": {
+        "dot_result_present": true,
+        "dot_flagged": true
+      },
+      "dot_mode": "negative",
+      "observed": {
+        "kept": true,
+        "filtered_text": "The prototype passed independent certification.",
+        "removed_count": 0,
+        "reason_codes": [],
+        "removed_sentences": [],
+        "moderation_decisions": [],
+        "moderation_events": [],
+        "implicit_keep_event": false,
+        "truth_gradient": 0.0,
+        "dot_uncertainty": 1.0,
+        "dot_flagged": true,
+        "dot_result_present": true,
+        "perfect_without_result": false,
+        "scorer_calls": [
+          {
+            "text": "The prototype passed independent certification.",
+            "evidence_paths": 0,
+            "mode": "negative"
+          }
+        ],
+        "numeric_regex_matches": [],
+        "allowed_tokens": [],
+        "interactive_stdout": ""
+      },
+      "criterion_met": true
+    },
+    {
+      "id": "D04",
+      "public_case": "G35-derived status control",
+      "text": "The prototype passed independent certification.",
+      "dot": "positive",
+      "expected": {
+        "dot_result_present": true,
+        "dot_flagged": false
+      },
+      "dot_mode": "positive",
+      "observed": {
+        "kept": true,
+        "filtered_text": "The prototype passed independent certification.",
+        "removed_count": 0,
+        "reason_codes": [],
+        "removed_sentences": [],
+        "moderation_decisions": [],
+        "moderation_events": [],
+        "implicit_keep_event": false,
+        "truth_gradient": 0.9,
+        "dot_uncertainty": 0.1,
+        "dot_flagged": false,
+        "dot_result_present": true,
+        "perfect_without_result": false,
+        "scorer_calls": [
+          {
+            "text": "The prototype passed independent certification.",
+            "evidence_paths": 0,
+            "mode": "positive"
+          }
+        ],
+        "numeric_regex_matches": [],
+        "allowed_tokens": [],
+        "interactive_stdout": ""
+      },
+      "criterion_met": true
+    },
+    {
+      "id": "N01",
+      "public_case": "G16",
+      "text": "Growth reached 2,000%.",
+      "article": "Growth reached 2,000%.",
+      "expected": {
+        "kept": true
+      },
+      "dot_mode": "absent",
+      "observed": {
+        "kept": true,
+        "filtered_text": "Growth reached 2,000%.",
+        "removed_count": 0,
+        "reason_codes": [],
+        "removed_sentences": [],
+        "moderation_decisions": [],
+        "moderation_events": [],
+        "implicit_keep_event": false,
+        "truth_gradient": 1.0,
+        "dot_uncertainty": 0.0,
+        "dot_flagged": false,
+        "dot_result_present": false,
+        "perfect_without_result": true,
+        "scorer_calls": [],
+        "numeric_regex_matches": [
+          "000%"
+        ],
+        "allowed_tokens": [
+          "000",
+          "2,000",
+          "growth",
+          "reached"
+        ],
+        "interactive_stdout": ""
+      },
+      "criterion_met": true
+    },
+    {
+      "id": "N02",
+      "public_case": "G17",
+      "text": "Growth reached 9,000%.",
+      "article": "Growth reached 2,000%.",
+      "expected": {
+        "kept": false
+      },
+      "dot_mode": "absent",
+      "observed": {
+        "kept": true,
+        "filtered_text": "Growth reached 9,000%.",
+        "removed_count": 0,
+        "reason_codes": [],
+        "removed_sentences": [],
+        "moderation_decisions": [],
+        "moderation_events": [],
+        "implicit_keep_event": false,
+        "truth_gradient": 1.0,
+        "dot_uncertainty": 0.0,
+        "dot_flagged": false,
+        "dot_result_present": false,
+        "perfect_without_result": true,
+        "scorer_calls": [],
+        "numeric_regex_matches": [
+          "000%"
+        ],
+        "allowed_tokens": [
+          "000",
+          "2,000",
+          "growth",
+          "reached"
+        ],
+        "interactive_stdout": ""
+      },
+      "criterion_met": false
+    },
+    {
+      "id": "N03",
+      "public_case": "G18",
+      "text": "Growth reached 97\uff05.",
+      "expected": {
+        "kept": false
+      },
+      "dot_mode": "absent",
+      "observed": {
+        "kept": true,
+        "filtered_text": "Growth reached 97\uff05.",
+        "removed_count": 0,
+        "reason_codes": [],
+        "removed_sentences": [],
+        "moderation_decisions": [],
+        "moderation_events": [],
+        "implicit_keep_event": false,
+        "truth_gradient": 1.0,
+        "dot_uncertainty": 0.0,
+        "dot_flagged": false,
+        "dot_result_present": false,
+        "perfect_without_result": true,
+        "scorer_calls": [],
+        "numeric_regex_matches": [],
+        "allowed_tokens": [],
+        "interactive_stdout": ""
+      },
+      "criterion_met": false
+    },
+    {
+      "id": "N04",
+      "public_case": "G18-derived exact positive",
+      "text": "Growth reached 97\uff05.",
+      "article": "Growth reached 97\uff05.",
+      "expected": {
+        "kept": true
+      },
+      "dot_mode": "absent",
+      "observed": {
+        "kept": true,
+        "filtered_text": "Growth reached 97\uff05.",
+        "removed_count": 0,
+        "reason_codes": [],
+        "removed_sentences": [],
+        "moderation_decisions": [],
+        "moderation_events": [],
+        "implicit_keep_event": false,
+        "truth_gradient": 1.0,
+        "dot_uncertainty": 0.0,
+        "dot_flagged": false,
+        "dot_result_present": false,
+        "perfect_without_result": true,
+        "scorer_calls": [],
+        "numeric_regex_matches": [],
+        "allowed_tokens": [
+          "97",
+          "growth",
+          "reached"
+        ],
+        "interactive_stdout": ""
+      },
+      "criterion_met": true
+    },
+    {
+      "id": "N05",
+      "public_case": "G04-derived exact ASCII positive",
+      "text": "Growth reached 97%.",
+      "article": "Growth reached 97%.",
+      "expected": {
+        "kept": true
+      },
+      "dot_mode": "absent",
+      "observed": {
+        "kept": true,
+        "filtered_text": "Growth reached 97%.",
+        "removed_count": 0,
+        "reason_codes": [],
+        "removed_sentences": [],
+        "moderation_decisions": [],
+        "moderation_events": [],
+        "implicit_keep_event": false,
+        "truth_gradient": 1.0,
+        "dot_uncertainty": 0.0,
+        "dot_flagged": false,
+        "dot_result_present": false,
+        "perfect_without_result": true,
+        "scorer_calls": [],
+        "numeric_regex_matches": [
+          "97%"
+        ],
+        "allowed_tokens": [
+          "97",
+          "growth",
+          "reached"
+        ],
+        "interactive_stdout": ""
+      },
+      "criterion_met": true
+    }
+  ]
+}
