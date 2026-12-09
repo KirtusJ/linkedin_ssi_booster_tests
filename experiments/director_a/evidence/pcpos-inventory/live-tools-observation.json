@@ -1,0 +1,24 @@
+{
+  "started_utc": "2026-12-09T00:37:34.220121+00:00",
+  "ended_utc": "2026-12-09T00:37:34.223327+00:00",
+  "argv": [
+    "/home/agent/.codex/plugins/cache/created-by-me-remote/pcp-acr-os-enterprise/1.0.18/skills/acr-os/scripts/linux-x86_64/pcpos",
+    "mcp"
+  ],
+  "binary_sha256": "dd68d895f11fa419f5508377106d18a2beeda0676c6441c017d987b5b8aaf93a",
+  "explicit_environment": {
+    "PCPOS_ROOT": "/workspace/scratch/3cf51ba7c65b/director-a-pcpos-ssi-inventory/mcp-readonly-probe",
+    "PCPOS_REGISTER": "ssi-probe-register.jsonl",
+    "PCPOS_ACTOR": "director_a_inventory_probe",
+    "PCPOS_PRINCIPAL": "user",
+    "PCPOS_METHOD": "/home/agent/.codex/plugins/cache/created-by-me-remote/pcp-acr-enterprise/1.0.17/skills/acr-review/references/method",
+    "PCPOS_EDITION": "ENTERPRISE",
+    "PCPOS_LINEAGE": "Delegated read-only SSI capability inventory; configured labels only, no authenticated principal action; no adoption or register creation requested"
+  },
+  "returncode": 0,
+  "process_reaped": true,
+  "requests": 2,
+  "probe_files_after_exit": [],
+  "stdout_sha256": "8a863eaf3443788685889614f8ac001f2b94a27102287784b0b6e98743a677e6",
+  "stderr_sha256": "7e39eed9ba9c7758429dda1423ec9ef812e7c238521a090c6f621d9df2b94767"
+}

@@ -1,0 +1,80 @@
+........................F.F.................F.F.FF.F.................... [ 30%]
+........................................................................ [ 60%]
+........................................................................ [ 90%]
+......................                                                   [100%]
+=================================== FAILURES ===================================
+__ TestPerSentenceDoTScoring.test_well_supported_sentence_not_flagged_by_dot ___
+tests/test_truth_gate_dot.py:325: in test_well_supported_sentence_not_flagged_by_dot
+    assert meta.removed_count == 0
+E   AssertionError: assert 1 == 0
+E    +  where 1 = TruthGateMeta(removed_count=1, total_sentences=1, reason_codes=['weak_evidence_bm25'], removed_sentences=['We built a ...ot computed]. Uncertainty penalty 0.150 (sparse). Final truth gradient: 0.806.', truth_derivative=None, pln_mode=True)).removed_count
+------------------------------ Captured log call -------------------------------
+WARNING  services.spacy_nlp:spacy_nlp.py:143 spacy_nlp: model 'en_core_web_md' not found — run 'python -m spacy download en_core_web_md'
+WARNING  services.spacy_nlp:spacy_nlp.py:143 spacy_nlp: model 'en_core_web_md' not found — run 'python -m spacy download en_core_web_md'
+WARNING  services.spacy_nlp:spacy_nlp.py:143 spacy_nlp: model 'en_core_web_md' not found — run 'python -m spacy download en_core_web_md'
+WARNING  services.spacy_nlp:spacy_nlp.py:143 spacy_nlp: model 'en_core_web_md' not found — run 'python -m spacy download en_core_web_md'
+WARNING  services.spacy_nlp:spacy_nlp.py:143 spacy_nlp: model 'en_core_web_md' not found — run 'python -m spacy download en_core_web_md'
+WARNING  services.spacy_nlp:spacy_nlp.py:143 spacy_nlp: model 'en_core_web_md' not found — run 'python -m spacy download en_core_web_md'
+WARNING  services.spacy_nlp:spacy_nlp.py:143 spacy_nlp: model 'en_core_web_md' not found — run 'python -m spacy download en_core_web_md'
+WARNING  services.spacy_nlp:spacy_nlp.py:143 spacy_nlp: model 'en_core_web_md' not found — run 'python -m spacy download en_core_web_md'
+__ TestPerSentenceDoTScoring.test_project_like_org_phrase_not_flagged_g7_ria ___
+tests/test_truth_gate_dot.py:362: in test_project_like_org_phrase_not_flagged_g7_ria
+    assert meta.removed_count == 0
+E   AssertionError: assert 1 == 0
+E    +  where 1 = TruthGateMeta(removed_count=1, total_sentences=1, reason_codes=['unsupported_numeric'], removed_sentences=['A 397k+ do...not computed]. Uncertainty penalty 0.150 (sparse). Final truth gradient: 0.806.', truth_derivative=0.0, pln_mode=True)).removed_count
+------------------------------ Captured log call -------------------------------
+WARNING  services.spacy_nlp:spacy_nlp.py:143 spacy_nlp: model 'en_core_web_md' not found — run 'python -m spacy download en_core_web_md'
+WARNING  services.spacy_nlp:spacy_nlp.py:143 spacy_nlp: model 'en_core_web_md' not found — run 'python -m spacy download en_core_web_md'
+WARNING  services.spacy_nlp:spacy_nlp.py:143 spacy_nlp: model 'en_core_web_md' not found — run 'python -m spacy download en_core_web_md'
+WARNING  services.spacy_nlp:spacy_nlp.py:143 spacy_nlp: model 'en_core_web_md' not found — run 'python -m spacy download en_core_web_md'
+WARNING  services.spacy_nlp:spacy_nlp.py:143 spacy_nlp: model 'en_core_web_md' not found — run 'python -m spacy download en_core_web_md'
+WARNING  services.spacy_nlp:spacy_nlp.py:143 spacy_nlp: model 'en_core_web_md' not found — run 'python -m spacy download en_core_web_md'
+WARNING  services.spacy_nlp:spacy_nlp.py:143 spacy_nlp: model 'en_core_web_md' not found — run 'python -m spacy download en_core_web_md'
+WARNING  services.spacy_nlp:spacy_nlp.py:143 spacy_nlp: model 'en_core_web_md' not found — run 'python -m spacy download en_core_web_md'
+WARNING  services.spacy_nlp:spacy_nlp.py:143 spacy_nlp: model 'en_core_web_md' not found — run 'python -m spacy download en_core_web_md'
+WARNING  services.spacy_nlp:spacy_nlp.py:143 spacy_nlp: model 'en_core_web_md' not found — run 'python -m spacy download en_core_web_md'
+____ TestTruthGateMetaBackwardCompatibility.test_clean_text_passes_through _____
+tests/test_truth_gate_dot.py:743: in test_clean_text_passes_through
+    assert meta.removed_count == 0
+E   AssertionError: assert 1 == 0
+E    +  where 1 = TruthGateMeta(removed_count=1, total_sentences=1, reason_codes=['weak_evidence_bm25'], removed_sentences=['Spring AI h...not computed]. Uncertainty penalty 0.150 (sparse). Final truth gradient: 0.806.', truth_derivative=0.0, pln_mode=True)).removed_count
+------------------------------ Captured log call -------------------------------
+WARNING  services.spacy_nlp:spacy_nlp.py:143 spacy_nlp: model 'en_core_web_md' not found — run 'python -m spacy download en_core_web_md'
+WARNING  services.spacy_nlp:spacy_nlp.py:143 spacy_nlp: model 'en_core_web_md' not found — run 'python -m spacy download en_core_web_md'
+WARNING  services.spacy_nlp:spacy_nlp.py:143 spacy_nlp: model 'en_core_web_md' not found — run 'python -m spacy download en_core_web_md'
+WARNING  services.spacy_nlp:spacy_nlp.py:143 spacy_nlp: model 'en_core_web_md' not found — run 'python -m spacy download en_core_web_md'
+WARNING  services.spacy_nlp:spacy_nlp.py:143 spacy_nlp: model 'en_core_web_md' not found — run 'python -m spacy download en_core_web_md'
+WARNING  services.spacy_nlp:spacy_nlp.py:143 spacy_nlp: model 'en_core_web_md' not found — run 'python -m spacy download en_core_web_md'
+WARNING  services.spacy_nlp:spacy_nlp.py:143 spacy_nlp: model 'en_core_web_md' not found — run 'python -m spacy download en_core_web_md'
+WARNING  services.spacy_nlp:spacy_nlp.py:143 spacy_nlp: model 'en_core_web_md' not found — run 'python -m spacy download en_core_web_md'
+_ TestPartEFactPoolSpacySim.test_fact_sim_scores_populated_when_facts_present __
+tests/test_truth_gate_dot.py:793: in test_fact_sim_scores_populated_when_facts_present
+    assert len(meta.fact_sim_scores) >= 1
+E   AssertionError: assert 0 >= 1
+E    +  where 0 = len({})
+E    +    where {} = TruthGateMeta(removed_count=1, total_sentences=1, reason_codes=['weak_evidence_bm25'], removed_sentences=['We built a ...not computed]. Uncertainty penalty 0.150 (sparse). Final truth gradient: 0.806.', truth_derivative=0.0, pln_mode=True)).fact_sim_scores
+__________ TestPartEFactPoolSpacySim.test_low_fact_sim_flags_sentence __________
+tests/test_truth_gate_dot.py:833: in test_low_fact_sim_flags_sentence
+    assert "low_fact_similarity" in meta.reason_codes
+E   AssertionError: assert 'low_fact_similarity' in ['weak_evidence_bm25']
+E    +  where ['weak_evidence_bm25'] = TruthGateMeta(removed_count=1, total_sentences=1, reason_codes=['weak_evidence_bm25'], removed_sentences=['The weather...not computed]. Uncertainty penalty 0.150 (sparse). Final truth gradient: 0.806.', truth_derivative=0.0, pln_mode=True)).reason_codes
+_ TestPartEFactPoolSpacySim.test_model2vec_semantic_similarity_can_rescue_low_spacy_fact_similarity _
+tests/test_truth_gate_dot.py:861: in test_model2vec_semantic_similarity_can_rescue_low_spacy_fact_similarity
+    assert filtered == text
+E   AssertionError: assert '' == 'The weather is nice today.'
+E     
+E     - The weather is nice today.
+______ TestPartEFactPoolSpacySim.test_high_fact_sim_sentence_not_removed _______
+tests/test_truth_gate_dot.py:901: in test_high_fact_sim_sentence_not_removed
+    assert meta.removed_count == 0
+E   AssertionError: assert 1 == 0
+E    +  where 1 = TruthGateMeta(removed_count=1, total_sentences=1, reason_codes=['weak_evidence_bm25'], removed_sentences=['We built a ...not computed]. Uncertainty penalty 0.150 (sparse). Final truth gradient: 0.806.', truth_derivative=0.0, pln_mode=True)).removed_count
+=========================== short test summary info ============================
+FAILED tests/test_truth_gate_dot.py::TestPerSentenceDoTScoring::test_well_supported_sentence_not_flagged_by_dot
+FAILED tests/test_truth_gate_dot.py::TestPerSentenceDoTScoring::test_project_like_org_phrase_not_flagged_g7_ria
+FAILED tests/test_truth_gate_dot.py::TestTruthGateMetaBackwardCompatibility::test_clean_text_passes_through
+FAILED tests/test_truth_gate_dot.py::TestPartEFactPoolSpacySim::test_fact_sim_scores_populated_when_facts_present
+FAILED tests/test_truth_gate_dot.py::TestPartEFactPoolSpacySim::test_low_fact_sim_flags_sentence
+FAILED tests/test_truth_gate_dot.py::TestPartEFactPoolSpacySim::test_model2vec_semantic_similarity_can_rescue_low_spacy_fact_similarity
+FAILED tests/test_truth_gate_dot.py::TestPartEFactPoolSpacySim::test_high_fact_sim_sentence_not_removed
+7 failed, 231 passed in 4.19s

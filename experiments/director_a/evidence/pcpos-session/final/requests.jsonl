@@ -1,0 +1,5 @@
+{"jsonrpc": "2.0", "id": 1, "method": "initialize", "params": {"protocolVersion": "2024-11-05", "capabilities": {}, "clientInfo": {"name": "director-a-offline-experiments", "version": "1.0"}}}
+{"jsonrpc": "2.0", "id": 2, "method": "tools/call", "params": {"name": "acr_begin", "arguments": {}}}
+{"jsonrpc": "2.0", "id": 3, "method": "tools/call", "params": {"name": "acr_artifact", "arguments": {"path": "artifact-manifest.json", "name": "ssi-artifact-manifest-dbe675def4b9", "origin": "PRODUCED", "record": true}}}
+{"jsonrpc": "2.0", "id": 4, "method": "tools/call", "params": {"name": "acr_status", "arguments": {}}}
+{"jsonrpc": "2.0", "id": 5, "method": "tools/call", "params": {"name": "acr_verify", "arguments": {}}}

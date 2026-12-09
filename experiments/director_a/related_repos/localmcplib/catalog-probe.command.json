@@ -1,0 +1,9 @@
+{
+  "argv": [
+    "/workspace/scratch/3cf51ba7c65b/director-a-shawn-lab/venv/bin/python",
+    "/workspace/scratch/3cf51ba7c65b/director-a-shawn-lab/localmcplib/experiments/director-a/catalog_probe.py",
+    "/workspace/scratch/3cf51ba7c65b/director-a-shawn-lab/localmcplib"
+  ],
+  "cwd": "/workspace/scratch/3cf51ba7c65b/director-a-shawn-lab/localmcplib",
+  "timeout_seconds": 30
+}

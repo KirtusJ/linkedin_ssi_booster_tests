@@ -1,0 +1,96 @@
+{
+  "catalog_controls": {
+    "budget": 3,
+    "budget_claim_after_cancel_remaining": 1,
+    "cancellation_flag_visible": true,
+    "cancellation_interpretation": "Record flag; consumers must enforce cancellation before side effects.",
+    "concurrent_requests": 20,
+    "connections": 2,
+    "denied_claims": 17,
+    "persisted_used_after_reopen": 3,
+    "successful_claims": 3,
+    "wrong_owner_and_missing_share_error": "operation was not found for the authenticated local caller"
+  },
+  "clock": "time.time patched to 100, 111, and 1e12 for deterministic lease arithmetic; real database reads/writes.",
+  "generated_at": "2026-12-09T00:37:40.409464+00:00",
+  "leases": {
+    "finite": {
+      "accepted": true,
+      "competing_claim_at_100": false,
+      "competing_claim_at_111": true,
+      "competing_claim_at_1e12": true,
+      "duration": 10.0,
+      "entry": "claim",
+      "persisted_expiry_after_input": 110.0
+    },
+    "infinity": {
+      "accepted": true,
+      "competing_claim_at_100": false,
+      "competing_claim_at_111": false,
+      "competing_claim_at_1e12": false,
+      "duration": "Infinity",
+      "entry": "claim",
+      "persisted_expiry_after_input": "Infinity"
+    },
+    "nan": {
+      "accepted": true,
+      "competing_claim_at_100": false,
+      "competing_claim_at_111": false,
+      "competing_claim_at_1e12": false,
+      "duration": "NaN",
+      "entry": "claim",
+      "persisted_expiry_after_input": null
+    },
+    "negative": {
+      "accepted": false,
+      "competing_claim_at_100": true,
+      "competing_claim_at_111": true,
+      "competing_claim_at_1e12": true,
+      "duration": -1.0,
+      "entry": "claim",
+      "error": "lease_seconds must be positive",
+      "persisted_expiry_after_input": 110.0
+    },
+    "negative-infinity": {
+      "accepted": false,
+      "competing_claim_at_100": true,
+      "competing_claim_at_111": true,
+      "competing_claim_at_1e12": true,
+      "duration": "-Infinity",
+      "entry": "claim",
+      "error": "lease_seconds must be positive",
+      "persisted_expiry_after_input": 110.0
+    },
+    "renew-nan": {
+      "accepted": true,
+      "competing_claim_at_100": false,
+      "competing_claim_at_111": false,
+      "competing_claim_at_1e12": false,
+      "duration": "NaN",
+      "entry": "renew",
+      "persisted_expiry_after_input": null
+    },
+    "zero": {
+      "accepted": false,
+      "competing_claim_at_100": true,
+      "competing_claim_at_111": true,
+      "competing_claim_at_1e12": true,
+      "duration": 0.0,
+      "entry": "claim",
+      "error": "lease_seconds must be positive",
+      "persisted_expiry_after_input": 110.0
+    }
+  },
+  "repository": "https://github.com/samjd-zz/localmcplib",
+  "repository_origin": "Fork of salesforce-misc/localmcplib; no authorship inference from fork owner.",
+  "runtime": {
+    "aiosqlite": "0.22.1",
+    "python": "3.12.16",
+    "sqlite": "3.53.1"
+  },
+  "schema": "director-a.catalog-probe.v1",
+  "scope": "Linux-host direct catalog API calls against disposable local SQLite databases; no MCP server, model, network, external action, or native PCP-OS kernel execution.",
+  "source_commit": "64ce7d023c01f823136b7c90ee19faf38239f634",
+  "source_path": "src/localmcp/workflows/catalog.py",
+  "source_sha256": "75b0cffa50a11c3c1bc45255ca2e28ae00280be21cb479ebd0356069c9a6d3b7"
+}

@@ -1,0 +1,22 @@
+{
+  "started_utc": "2026-12-09T00:40:22.673819+00:00",
+  "ended_utc": "2026-12-09T00:40:22.710665+00:00",
+  "argv": [
+    "/home/agent/.codex/plugins/cache/created-by-me-remote/pcp-acr-os-enterprise/1.0.18/skills/acr-os/scripts/linux-x86_64/pcpos",
+    "mcp"
+  ],
+  "binary_sha256": "dd68d895f11fa419f5508377106d18a2beeda0676c6441c017d987b5b8aaf93a",
+  "explicit_environment": {
+    "PCPOS_ROOT": "/workspace/scratch/3cf51ba7c65b/director-a-ssi-lab/experiments/director_a",
+    "PCPOS_REGISTER": "evidence/pcpos-session/register.jsonl",
+    "PCPOS_ACTOR": "director_a_ssi_experiments",
+    "PCPOS_PRINCIPAL": "user",
+    "PCPOS_METHOD": "/home/agent/.codex/plugins/cache/created-by-me-remote/pcp-acr-enterprise/1.0.17/skills/acr-review/references/method",
+    "PCPOS_EDITION": "ENTERPRISE",
+    "PCPOS_LINEAGE": "OpenAI ChatGPT GPT-6 Astra Pro; session moniker Director A. Model-operated ordinary-work experiment recording under the user's SSI repository exploration request. Configured labels do not authenticate a human. No ACR adoption or role grant requested."
+  },
+  "exit_code": 0,
+  "process_reaped": true,
+  "requests": 6,
+  "responses": 6
+}

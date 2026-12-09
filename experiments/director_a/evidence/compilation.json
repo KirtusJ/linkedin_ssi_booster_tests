@@ -1,0 +1,17 @@
+{
+  "observed_at_utc": "2026-12-09T00:47:29.416223+00:00",
+  "result": "passed",
+  "files": [
+    "services/console_grounding/_truth_gate.py",
+    "services/console_grounding/_gate_exemptions.py",
+    "services/hybrid_retriever.py",
+    "tests/test_truth_gate_exemptions.py",
+    "tests/test_hybrid_score_normalization.py",
+    "experiments/director_a/hybrid_probe.py",
+    "experiments/director_a/__init__.py",
+    "experiments/director_a/ssi_gate_probe.py",
+    "experiments/director_a/pcpos_record.py",
+    "experiments/director_a/run_scoped_tests.py",
+    "experiments/director_a/related_repos/localmcplib/catalog_probe.py"
+  ]
+}

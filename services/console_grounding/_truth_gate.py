@@ -17,6 +17,12 @@ from services.console_grounding._config import (
     get_truth_gate_spacy_sim_floor,
     get_whitelisted_phrases,
 )
+from services.console_grounding._gate_exemptions import (
+    _is_likely_false_positive_org,
+    _is_project_like_org_mention,
+    _is_valid_social_cta_sentence,
+    _without_url_spans,
+)
 from services.console_grounding._gate_helpers import (
     _BM25_AVAILABLE,
     _DOLLAR_RE,
@@ -80,69 +86,6 @@ def _compute_vectorized_cosine_similarity(
 
     # Matrix multiplication (S, D) @ (D, F) -> (S, F)
     return np.dot(normalized_source, normalized_target.T)
-
-
-def _is_project_like_org_mention(sentence: str, org_phrase: str) -> bool:
-    """Return True when an ORG-like phrase is used as a project or event reference."""
-    sent_lower = sentence.lower()
-    org_lower = org_phrase.lower().strip()
-    if not org_lower:
-        return False
-    if "project" in sent_lower and re.search(rf"\b{re.escape(org_lower)}\s+project\b", sent_lower):
-        return True
-    _EVENT_KEYWORDS = {"challenge", "summit", "conference", "forum", "hackathon", "competition", "congress", "symposium"}
-    if any(kw in sent_lower for kw in _EVENT_KEYWORDS):
-        return True
-    return False
-
-
-def _is_likely_false_positive_org(org_phrase: str) -> bool:
-    """Return True when an ORG phrase is likely a formatting artifact or tag."""
-    if not org_phrase:
-        return False
-    norm = org_phrase.strip().lower()
-    if "\n" in org_phrase or "/" in org_phrase:
-        return True
-    if re.fullmatch(r"dm(s)?", norm):
-        return True
-    if norm in {"direct message", "direct messages"}:
-        return True
-    if re.fullmatch(r"dm\s+exchange", norm):
-        return True
-    if re.fullmatch(r"direct message\s+exchange", norm):
-        return True
-    if re.search(r"\b(?:comment|reply|reach out|message|send|drop|leave)\s+(?:or\s+)?(?:a\s+)?dm\b", norm):
-        return True
-    if re.search(r"\b(?:comment|reply|reach out|message|send|drop|leave)\s+(?:or\s+)?(?:a\s+)?direct message\b", norm):
-        return True
-    if re.search(r"\b(?:earn|get|cause|prompt|start|spark|invite)\s+(?:a\s+)?dm\s+exchange\b", norm):
-        return True
-    if re.search(r"\b(?:earn|get|cause|prompt|start|spark|invite)\s+(?:a\s+)?direct message\s+exchange\b", norm):
-        return True
-    return False
-
-
-def _is_valid_social_cta_sentence(sentence: str) -> bool:
-    """Return True for standard social CTA wording like 'DM' or 'Send a DM'."""
-    text = sentence.lower()
-    if "dm" not in text and "direct message" not in text:
-        return False
-    patterns = [
-        r"\bcomment\s+or\s+(?:a\s+)?dm\b",
-        r"\bcomment\s+or\s+(?:a\s+)?direct message\b",
-        r"\bdm\s+['\"][^'\"]+['\"]",
-        r"\bdm\s+exchange\b",
-        r"\bdirect message\s+exchange\b",
-        r"\b(?:causes?|creates?|starts?|sparks?|drives?|gets?|earns?)\s+(?:a\s+)?dm\s+exchange\b",
-        r"\b(?:causes?|creates?|starts?|sparks?|drives?|gets?|earns?)\s+(?:a\s+)?direct message\s+exchange\b",
-        r"\b(?:send|drop|leave|reply|message|reach out|reach out to|hit me up)\s+(?:me\s+)?(?:a\s+)?dm\b",
-        r"\b(?:send|drop|leave|reply|message|reach out|reach out to|hit me up)\s+(?:me\s+)?(?:a\s+)?dm\s+['\"][^'\"]+['\"]",
-        r"\b(?:send|drop|leave|reply|message|reach out|reach out to)\s+(?:a\s+)?direct message\b",
-        r"\bdirect message\s+['\"][^'\"]+['\"]",
-        r"\b(?:reply|message|reach out)\s+with\s+dm\b",
-        r"\b(?:reply|response|conversation|lead)\s+(?:through|via|with)\s+(?:a\s+)?dm\b",
-    ]
-    return any(re.search(pattern, text) for pattern in patterns)
 
 
 @timed_stage(logger, "truth_gate")
@@ -230,9 +173,6 @@ def truth_gate_result(
         if _normalize_phrase(stripped) in whitelisted_phrases:
             kept.append(sentence)
             continue
-        if _is_valid_social_cta_sentence(stripped):
-            kept.append(sentence)
-            continue
         if all(word.startswith("#") for word in stripped.split()):
             kept.append(sentence)
             continue
@@ -240,45 +180,46 @@ def truth_gate_result(
         if all(url_pattern.match(word) for word in stripped.split()):
             kept.append(sentence)
             continue
-        if re.search(r"https?://\S+", stripped):
-            kept.append(sentence)
-            continue
         if stripped.endswith("?"):
             kept.append(sentence)
             continue
 
+        # A reference or CTA does not excuse factual claims in surrounding prose.
+        assessment = _without_url_spans(sentence)
+        is_social_cta = _is_valid_social_cta_sentence(assessment)
         reason: str | None = None
 
+        # CTA wording is exempt from soft relevance checks, not strict claims.
         # BM25 evidence strength check
-        if _BM25_AVAILABLE and (article_text or all_facts):
+        if not is_social_cta and _BM25_AVAILABLE and (article_text or all_facts):
             bm25_score = _score_sentence_bm25(
-                sentence, article_text, all_facts, index=_bm25_index
+                assessment, article_text, all_facts, index=_bm25_index
             )
             if bm25_score < bm25_threshold:
                 reason = f"weak_evidence_bm25: score={bm25_score:.2f} < threshold={bm25_threshold}"
 
         # Part C: spaCy semantic similarity floor (numeric/org sentences only, vs article)
-        if not reason and spacy_nlp and article_text:
+        if not reason and not is_social_cta and spacy_nlp and article_text:
             _has_specific_claim = (
-                _NUMERIC_CLAIM_RE.search(stripped)
-                or _YEAR_RE.search(stripped)
-                or _DOLLAR_RE.search(stripped)
-                or _ORG_NAME_RE.search(stripped)
+                _NUMERIC_CLAIM_RE.search(assessment)
+                or _YEAR_RE.search(assessment)
+                or _DOLLAR_RE.search(assessment)
+                or _ORG_NAME_RE.search(assessment)
             )
             if _has_specific_claim:
-                _sim = spacy_nlp.compute_similarity(sentence, article_text)
+                _sim = spacy_nlp.compute_similarity(assessment, article_text)
                 spacy_sim_scores[sentence] = _sim
                 if 0.0 < _sim < spacy_sim_floor:
                     model2vec_sim = 0.0
                     if m2v_service is not None and hasattr(m2v_service, "semantic_similarity"):
-                        model2vec_sim = m2v_service.semantic_similarity(sentence, article_text)
+                        model2vec_sim = m2v_service.semantic_similarity(assessment, article_text)
                     if model2vec_sim < spacy_sim_floor:
                         reason = f"low_semantic_similarity: sim={_sim:.3f} < floor={spacy_sim_floor:.2f}"
 
         # Part E: Vectorized similarity vs persona/domain fact pool using NumPy
-        if not reason and spacy_nlp and all_facts and _fact_texts:
+        if not reason and not is_social_cta and spacy_nlp and all_facts and _fact_texts:
             try:
-                _sims = spacy_nlp.compute_similarity_batch(sentence, _fact_texts)
+                _sims = spacy_nlp.compute_similarity_batch(assessment, _fact_texts)
                 # Fast NumPy vector max computation
                 sims_array = np.asarray(_sims, dtype=np.float32)
                 _best_fact_sim = float(np.max(sims_array)) if sims_array.size > 0 else 0.0
@@ -288,11 +229,11 @@ def truth_gate_result(
                     model2vec_best = 0.0
                     encode_fn = getattr(m2v_service, "encode", None) if m2v_service is not None else None
                     if encode_fn is not None and m2v_fact_embeddings is not None and callable(encode_fn):
-                        sent_emb = np.asarray(encode_fn([sentence]))
+                        sent_emb = np.asarray(encode_fn([assessment]))
                         sim_matrix = _compute_vectorized_cosine_similarity(sent_emb, m2v_fact_embeddings)
                         model2vec_best = float(np.max(sim_matrix)) if sim_matrix.size > 0 else 0.0
                     elif m2v_service is not None and hasattr(m2v_service, "batch_semantic_similarity"):
-                        m2v_sims = m2v_service.batch_semantic_similarity(sentence, _fact_texts)
+                        m2v_sims = m2v_service.batch_semantic_similarity(assessment, _fact_texts)
                         model2vec_best = float(np.max(m2v_sims)) if m2v_sims else 0.0
 
                     if model2vec_best < fact_sim_floor:
@@ -302,7 +243,7 @@ def truth_gate_result(
 
         # Strict token-matching checks
         if not reason:
-            for m in _NUMERIC_CLAIM_RE.finditer(sentence):
+            for m in _NUMERIC_CLAIM_RE.finditer(assessment):
                 full_token = m.group(0).lower().strip()
                 num_token = re.match(r"[\d,.]+", m.group(0))
                 if num_token and full_token not in allowed and num_token.group(0).lower().rstrip(".") not in allowed:
@@ -310,14 +251,14 @@ def truth_gate_result(
                     break
 
         if not reason:
-            for m in _YEAR_RE.finditer(sentence):
+            for m in _YEAR_RE.finditer(assessment):
                 if m.group(0) not in allowed:
                     reason = f"unsupported_year: '{m.group(0)}'"
                     break
 
         if not reason:
-            for m in _DOLLAR_RE.finditer(sentence):
-                nearby = sentence[m.start():m.start() + 20]
+            for m in _DOLLAR_RE.finditer(assessment):
+                nearby = assessment[m.start():m.start() + 20]
                 num = re.search(r"\d[\d,.]*", nearby)
                 if num and num.group(0).lower().rstrip(".") not in allowed:
                     reason = f"unsupported_dollar: '{nearby.strip()}'"
@@ -325,12 +266,10 @@ def truth_gate_result(
 
         if not reason:
             # Part D: spaCy NER org-name check
-            _spacy_orgs = _extract_spacy_orgs(sentence, spacy_nlp) if spacy_nlp else []
+            _spacy_orgs = _extract_spacy_orgs(assessment, spacy_nlp) if spacy_nlp else []
             if _spacy_orgs:
                 for _org in _spacy_orgs:
-                    if _is_valid_social_cta_sentence(sentence):
-                        continue
-                    if _is_project_like_org_mention(sentence, _org):
+                    if _is_project_like_org_mention(assessment, _org):
                         continue
                     if _is_likely_false_positive_org(_org):
                         continue
@@ -346,10 +285,8 @@ def truth_gate_result(
                             reason = f"unsupported_org: '{_org}'"
                             break
             else:
-                for m in _ORG_NAME_RE.finditer(sentence):
-                    if _is_valid_social_cta_sentence(sentence):
-                        continue
-                    if _is_project_like_org_mention(sentence, m.group(1)):
+                for m in _ORG_NAME_RE.finditer(assessment):
+                    if _is_project_like_org_mention(assessment, m.group(1)):
                         continue
                     if _is_likely_false_positive_org(m.group(1)):
                         continue
@@ -366,14 +303,14 @@ def truth_gate_result(
                             break
 
         if not reason:
-            reason = _check_project_claim(sentence, project_map, tech_keywords)
+            reason = _check_project_claim(assessment, project_map, tech_keywords)
 
         # Part B: per-sentence DoT scoring
-        if not reason and all_facts and _dot_score_fn is not None:
+        if not reason and not is_social_cta and all_facts and _dot_score_fn is not None:
             try:
-                _sent_paths = _build_evidence_paths_for_sentence(sentence, all_facts)
+                _sent_paths = _build_evidence_paths_for_sentence(assessment, all_facts)
                 if _sent_paths:
-                    _sent_dot = _dot_score_fn(sentence, _sent_paths)
+                    _sent_dot = _dot_score_fn(assessment, _sent_paths)
                     dot_per_sentence_scores.append(_sent_dot.truth_gradient)
                     if _sent_dot.flagged:
                         reason = f"weak_dot_gradient: gradient={_sent_dot.truth_gradient:.3f}"

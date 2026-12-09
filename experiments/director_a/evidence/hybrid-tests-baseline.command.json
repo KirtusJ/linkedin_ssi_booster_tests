@@ -1,0 +1,11 @@
+{
+  "argv": [
+    "/tmp/director-a-ssi-venv/bin/python",
+    "-m",
+    "pytest",
+    "tests/test_hybrid_score_normalization.py",
+    "-q"
+  ],
+  "cwd": "/workspace/scratch/3cf51ba7c65b/director-a-ssi-lab",
+  "exit": 1
+}

@@ -1,0 +1,21 @@
+{
+  "services/hybrid_retriever.py": "52c7ce2ad0d0503cc642b2ff6f19bd0096928acebec1c1137fb867329fd69a37",
+  "tests/test_hybrid_score_normalization.py": "e627997c0b3ea017a817ee9e9528d1a2d27f1f8d7ddc609ea0f525cf33021340",
+  "experiments/director_a/hybrid_probe.py": "8f1b907a31c0a8d2b2b595241fa347d0d6ea33ff4bd853e81fa22eff1397accf",
+  "experiments/director_a/evidence/hybrid-baseline-attempt1.json": "74e842d4f65a90c0d5353bd4b8d10f7141e630738a3453060345b67aa7566629",
+  "experiments/director_a/evidence/hybrid-baseline.command.json": "bdd587d79529d3dcb1e68cd24e1a60ae6cf4de2edf30135a6017e32770002a3e",
+  "experiments/director_a/evidence/hybrid-baseline.json": "360521fa8de7e5def6592a15ac482c0d09e8623150742171faf5fb6292fb2c12",
+  "experiments/director_a/evidence/hybrid-baseline.stderr.txt": "cd8ff0f3e28d8133ab6a34222a8626771cb824ac173471fcdeba03f5014d0944",
+  "experiments/director_a/evidence/hybrid-baseline.stdout.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "experiments/director_a/evidence/hybrid-repaired.command.json": "356d125ed75e981b9ce7318884e3ab8f5147a299fe43d46dfe70d6af67be05cb",
+  "experiments/director_a/evidence/hybrid-repaired.json": "d14b02ed8457404fd68ce9a745a1c9c3d41c16cecfd2a7f3c756ace98f379044",
+  "experiments/director_a/evidence/hybrid-repaired.stderr.txt": "cd8ff0f3e28d8133ab6a34222a8626771cb824ac173471fcdeba03f5014d0944",
+  "experiments/director_a/evidence/hybrid-repaired.stdout.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "experiments/director_a/evidence/hybrid-summary.md": "0e4e7721511306f998ac8830d4edac14497177b45c2e51b5b50f5bbf1d0bf477",
+  "experiments/director_a/evidence/hybrid-tests-baseline.command.json": "ee42d3b65ce2c6b6cbd8b03c76cd77741655d8a7bb0c74e5554ec8d72cea7b4f",
+  "experiments/director_a/evidence/hybrid-tests-baseline.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "experiments/director_a/evidence/hybrid-tests-baseline.stdout.txt": "efae6f5c5af597c7fd3fa1000f960085331f0bb416a12c4a2e30dfbaeeb5c5e0",
+  "experiments/director_a/evidence/hybrid-tests-repaired.command.json": "6bc7ed88aa5edeb5b5f5caa4d8bd20169229968a991f021480473d8bef39404f",
+  "experiments/director_a/evidence/hybrid-tests-repaired.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "experiments/director_a/evidence/hybrid-tests-repaired.stdout.txt": "0bb6ed0b5085632a490f7d4e0751e0341662bbe5a6c279552e1b4fa23824fb02"
+}

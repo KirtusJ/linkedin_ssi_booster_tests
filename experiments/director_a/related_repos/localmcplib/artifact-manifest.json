@@ -1,0 +1,36 @@
+{
+  "schema": "director-a.artifact-manifest.v1",
+  "source_commit": "64ce7d023c01f823136b7c90ee19faf38239f634",
+  "files": [
+    {
+      "path": "README.md",
+      "size": 5706,
+      "sha256": "4256f46d89bde9a6a21d177dc7edfe99618f86b48aa6cc16cf8b0d227ae990ba"
+    },
+    {
+      "path": "catalog-probe.command.json",
+      "size": 381,
+      "sha256": "a2530d1d25bea7ae4bd59c1ede1e46a83016d7e5866bfa578187d4767c2a7cf1"
+    },
+    {
+      "path": "catalog-probe.exit.txt",
+      "size": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "catalog-probe.stderr.txt",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "catalog-probe.stdout.json",
+      "size": 3329,
+      "sha256": "cbaf4f7f55dc05ad2da6155ae9ff29d937b6489a860e78a6fa977d9abbdb5b57"
+    },
+    {
+      "path": "catalog_probe.py",
+      "size": 7615,
+      "sha256": "1a188db431ea72f7825f023e0bc6a1dcda00d35a18534899d396aa9ce0fb7623"
+    }
+  ]
+}

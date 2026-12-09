@@ -1,0 +1,54 @@
+{
+  "observed_at_utc": "2026-12-09T00:35:50.930790+00:00",
+  "binary_path": "/home/agent/.codex/plugins/cache/created-by-me-remote/pcp-acr-os-enterprise/1.0.18/skills/acr-os/scripts/linux-x86_64/pcpos",
+  "binary_sha256": "dd68d895f11fa419f5508377106d18a2beeda0676c6441c017d987b5b8aaf93a",
+  "expected_binary_sha256": "dd68d895f11fa419f5508377106d18a2beeda0676c6441c017d987b5b8aaf93a",
+  "observations": [
+    {
+      "name": "method",
+      "argv": [
+        "/home/agent/.codex/plugins/cache/created-by-me-remote/pcp-acr-os-enterprise/1.0.18/skills/acr-os/scripts/linux-x86_64/pcpos",
+        "method",
+        "/home/agent/.codex/plugins/cache/created-by-me-remote/pcp-acr-enterprise/1.0.17/skills/acr-review/references/method"
+      ],
+      "returncode": 0,
+      "stdout_sha256": "d2152d85574fbb431bd8d2efcdaef901548dcd26339a755c661886fd524d82c4",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "modules",
+      "argv": [
+        "/home/agent/.codex/plugins/cache/created-by-me-remote/pcp-acr-os-enterprise/1.0.18/skills/acr-os/scripts/linux-x86_64/pcpos",
+        "modules",
+        "/home/agent/.codex/plugins/cache/created-by-me-remote/pcp-acr-enterprise/1.0.17/skills/acr-review/references/method"
+      ],
+      "returncode": 0,
+      "stdout_sha256": "530908cff3f597cce47de36ec3b5bdaa29a0ffbe179799dd0a5a68a810f1deb9",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "machine-task",
+      "argv": [
+        "/home/agent/.codex/plugins/cache/created-by-me-remote/pcp-acr-os-enterprise/1.0.18/skills/acr-os/scripts/linux-x86_64/pcpos",
+        "machine",
+        "TASK"
+      ],
+      "returncode": 0,
+      "stdout_sha256": "5e11b031c45040d1fbfaca55147d74e10a71ae5573a954c9801911501017dc86",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "machine-use",
+      "argv": [
+        "/home/agent/.codex/plugins/cache/created-by-me-remote/pcp-acr-os-enterprise/1.0.18/skills/acr-os/scripts/linux-x86_64/pcpos",
+        "machine",
+        "USE"
+      ],
+      "returncode": 0,
+      "stdout_sha256": "39d60cb324eff516bbbb6e477df774f2ef27cf752c35bc1d5dbeaf654ec90ecd",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "register_touched": false,
+  "review_commissioned": false
+}

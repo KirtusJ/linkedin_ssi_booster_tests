@@ -1,0 +1,6 @@
+{
+  "recorded_refusal_rejected": true,
+  "recorded_positive_receipt_accepted": true,
+  "scope": "Replay of actual captured native responses; no synthesized server response",
+  "client_sha256": "8d678e1d4acbd12759ab15f6f725c6b7f2c8e35bbcd3c805737548bb7379276d"
+}

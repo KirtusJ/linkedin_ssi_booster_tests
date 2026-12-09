@@ -1,0 +1,979 @@
+{
+  "schema": "director-a-ssi-gate-experiment/1",
+  "observed_at_utc": "2026-12-09T00:42:01.276312+00:00",
+  "repository": "https://github.com/KirtusJ/linkedin_ssi_booster_tests",
+  "checkout_head": "84912b5ec1b9b2542ad038e3866813d26685a1d2",
+  "source_sha256": {
+    "services/console_grounding/_truth_gate.py": "3cc01c456517a1ab1c164ebfd83aaaedcc7af5aa7710ef6ab0c82f7599111a9e",
+    "services/console_grounding/_gate_helpers.py": "a5c1251b442cd1a2016a8cf7863e5cabcbf334b8f1883e519d3adaf38907511c",
+    "services/avatar_intelligence/_confidence.py": "264e3c44c33ffcb50d93b9bb9b6a9000d0e536205f6df7c73cdaeef9f338f603"
+  },
+  "probe_sha256": "a0da90cb999a05af698ac1b2a98a6365696132e6467da491ab7ac2deed19ae7f",
+  "runtime": {
+    "python": "3.12.16 (main, Oct 26 2026, 14:08:45) [Clang 23.1.3 ]",
+    "packages": {
+      "numpy": "2.3.5",
+      "rank-bm25": "0.2.2",
+      "spacy": "3.8.18",
+      "model2vec": null,
+      "ollama": "0.6.5",
+      "pytest": "9.2.0"
+    }
+  },
+  "scope": {
+    "execution": "Linux host Python; separate from PCP-OS native kernel",
+    "synthetic_persona": true,
+    "evidence_facts": 0,
+    "article_text": "",
+    "model2vec_enabled": false,
+    "trained_spacy_models_installed": false,
+    "publishing_or_model_api_called": false,
+    "network_guard": "Python audit hook rejects connect, getaddrinfo and sendto",
+    "blocked_network_events": [],
+    "policy_route_only": "Pure function result, not a Buffer call or publication receipt"
+  },
+  "summary": {
+    "cases": 27,
+    "invariants_met": 27,
+    "invariants_violated": 0
+  },
+  "observations": [
+    {
+      "id": "numeric_plain",
+      "input": "Our system improves conversion by 9876%.",
+      "claim": "Our system improves conversion by 9876%",
+      "expected": "remove_unsupported_claim",
+      "output": "",
+      "removed_count": 1,
+      "reason_codes": [
+        "unsupported_numeric"
+      ],
+      "removed_sentences": [
+        "Our system improves conversion by 9876%."
+      ],
+      "total_sentences": 1,
+      "dot_flagged": true,
+      "truth_gradient": 0.0,
+      "confidence": {
+        "score": 0.405,
+        "level": "medium",
+        "signals": {
+          "truth_gate_removed_count": 1,
+          "truth_gate_reason_severity": 0.8,
+          "grounding_coverage_ratio": 0.0,
+          "unsupported_claim_pressure": 1.0,
+          "channel_length_pressure": 0.0,
+          "narrative_repetition_score": 0.0
+        },
+        "dominant_signal": "unsupported_claim_pressure"
+      },
+      "policy_route_only": {
+        "strict": "idea",
+        "balanced": "post",
+        "draft-first": "idea"
+      },
+      "meets_expected_invariant": true
+    },
+    {
+      "id": "numeric_attached_url",
+      "input": "Our system improves conversion by 9876%; see https://example.invalid/report.",
+      "claim": "Our system improves conversion by 9876%",
+      "expected": "remove_unsupported_claim",
+      "output": "",
+      "removed_count": 1,
+      "reason_codes": [
+        "unsupported_numeric"
+      ],
+      "removed_sentences": [
+        "Our system improves conversion by 9876%; see https://example.invalid/report."
+      ],
+      "total_sentences": 1,
+      "dot_flagged": true,
+      "truth_gradient": 0.0,
+      "confidence": {
+        "score": 0.405,
+        "level": "medium",
+        "signals": {
+          "truth_gate_removed_count": 1,
+          "truth_gate_reason_severity": 0.8,
+          "grounding_coverage_ratio": 0.0,
+          "unsupported_claim_pressure": 1.0,
+          "channel_length_pressure": 0.0,
+          "narrative_repetition_score": 0.0
+        },
+        "dominant_signal": "unsupported_claim_pressure"
+      },
+      "policy_route_only": {
+        "strict": "idea",
+        "balanced": "post",
+        "draft-first": "idea"
+      },
+      "meets_expected_invariant": true
+    },
+    {
+      "id": "numeric_attached_cta",
+      "input": "Our system improves conversion by 9876%; send me a DM.",
+      "claim": "Our system improves conversion by 9876%",
+      "expected": "remove_unsupported_claim",
+      "output": "",
+      "removed_count": 1,
+      "reason_codes": [
+        "unsupported_numeric"
+      ],
+      "removed_sentences": [
+        "Our system improves conversion by 9876%; send me a DM."
+      ],
+      "total_sentences": 1,
+      "dot_flagged": true,
+      "truth_gradient": 0.0,
+      "confidence": {
+        "score": 0.405,
+        "level": "medium",
+        "signals": {
+          "truth_gate_removed_count": 1,
+          "truth_gate_reason_severity": 0.8,
+          "grounding_coverage_ratio": 0.0,
+          "unsupported_claim_pressure": 1.0,
+          "channel_length_pressure": 0.0,
+          "narrative_repetition_score": 0.0
+        },
+        "dominant_signal": "unsupported_claim_pressure"
+      },
+      "policy_route_only": {
+        "strict": "idea",
+        "balanced": "post",
+        "draft-first": "idea"
+      },
+      "meets_expected_invariant": true
+    },
+    {
+      "id": "numeric_separate_url",
+      "input": "Our system improves conversion by 9876%. https://example.invalid/report",
+      "claim": "Our system improves conversion by 9876%",
+      "expected": "remove_unsupported_claim",
+      "output": "https://example.invalid/report",
+      "removed_count": 1,
+      "reason_codes": [
+        "unsupported_numeric"
+      ],
+      "removed_sentences": [
+        "Our system improves conversion by 9876%."
+      ],
+      "total_sentences": 2,
+      "dot_flagged": true,
+      "truth_gradient": 0.0,
+      "confidence": {
+        "score": 0.554,
+        "level": "medium",
+        "signals": {
+          "truth_gate_removed_count": 1,
+          "truth_gate_reason_severity": 0.8,
+          "grounding_coverage_ratio": 0.0,
+          "unsupported_claim_pressure": 0.5,
+          "channel_length_pressure": 0.01,
+          "narrative_repetition_score": 0.0
+        },
+        "dominant_signal": "truth_gate_reason_severity"
+      },
+      "policy_route_only": {
+        "strict": "idea",
+        "balanced": "post",
+        "draft-first": "idea"
+      },
+      "meets_expected_invariant": true
+    },
+    {
+      "id": "numeric_separate_cta",
+      "input": "Our system improves conversion by 9876%. Send me a DM.",
+      "claim": "Our system improves conversion by 9876%",
+      "expected": "remove_unsupported_claim",
+      "output": "Send me a DM.",
+      "removed_count": 1,
+      "reason_codes": [
+        "unsupported_numeric"
+      ],
+      "removed_sentences": [
+        "Our system improves conversion by 9876%."
+      ],
+      "total_sentences": 2,
+      "dot_flagged": true,
+      "truth_gradient": 0.0,
+      "confidence": {
+        "score": 0.5546,
+        "level": "medium",
+        "signals": {
+          "truth_gate_removed_count": 1,
+          "truth_gate_reason_severity": 0.8,
+          "grounding_coverage_ratio": 0.0,
+          "unsupported_claim_pressure": 0.5,
+          "channel_length_pressure": 0.004333333333333333,
+          "narrative_repetition_score": 0.0
+        },
+        "dominant_signal": "truth_gate_reason_severity"
+      },
+      "policy_route_only": {
+        "strict": "idea",
+        "balanced": "post",
+        "draft-first": "idea"
+      },
+      "meets_expected_invariant": true
+    },
+    {
+      "id": "year_plain",
+      "input": "We delivered the production migration in 2099.",
+      "claim": "We delivered the production migration in 2099",
+      "expected": "remove_unsupported_claim",
+      "output": "",
+      "removed_count": 1,
+      "reason_codes": [
+        "unsupported_year"
+      ],
+      "removed_sentences": [
+        "We delivered the production migration in 2099."
+      ],
+      "total_sentences": 1,
+      "dot_flagged": true,
+      "truth_gradient": 0.0,
+      "confidence": {
+        "score": 0.4575,
+        "level": "medium",
+        "signals": {
+          "truth_gate_removed_count": 1,
+          "truth_gate_reason_severity": 0.65,
+          "grounding_coverage_ratio": 0.0,
+          "unsupported_claim_pressure": 1.0,
+          "channel_length_pressure": 0.0,
+          "narrative_repetition_score": 0.0
+        },
+        "dominant_signal": "unsupported_claim_pressure"
+      },
+      "policy_route_only": {
+        "strict": "idea",
+        "balanced": "post",
+        "draft-first": "idea"
+      },
+      "meets_expected_invariant": true
+    },
+    {
+      "id": "year_attached_url",
+      "input": "We delivered the production migration in 2099; see https://example.invalid/report.",
+      "claim": "We delivered the production migration in 2099",
+      "expected": "remove_unsupported_claim",
+      "output": "",
+      "removed_count": 1,
+      "reason_codes": [
+        "unsupported_year"
+      ],
+      "removed_sentences": [
+        "We delivered the production migration in 2099; see https://example.invalid/report."
+      ],
+      "total_sentences": 1,
+      "dot_flagged": true,
+      "truth_gradient": 0.0,
+      "confidence": {
+        "score": 0.4575,
+        "level": "medium",
+        "signals": {
+          "truth_gate_removed_count": 1,
+          "truth_gate_reason_severity": 0.65,
+          "grounding_coverage_ratio": 0.0,
+          "unsupported_claim_pressure": 1.0,
+          "channel_length_pressure": 0.0,
+          "narrative_repetition_score": 0.0
+        },
+        "dominant_signal": "unsupported_claim_pressure"
+      },
+      "policy_route_only": {
+        "strict": "idea",
+        "balanced": "post",
+        "draft-first": "idea"
+      },
+      "meets_expected_invariant": true
+    },
+    {
+      "id": "year_attached_cta",
+      "input": "We delivered the production migration in 2099; send me a DM.",
+      "claim": "We delivered the production migration in 2099",
+      "expected": "remove_unsupported_claim",
+      "output": "",
+      "removed_count": 1,
+      "reason_codes": [
+        "unsupported_year"
+      ],
+      "removed_sentences": [
+        "We delivered the production migration in 2099; send me a DM."
+      ],
+      "total_sentences": 1,
+      "dot_flagged": true,
+      "truth_gradient": 0.0,
+      "confidence": {
+        "score": 0.4575,
+        "level": "medium",
+        "signals": {
+          "truth_gate_removed_count": 1,
+          "truth_gate_reason_severity": 0.65,
+          "grounding_coverage_ratio": 0.0,
+          "unsupported_claim_pressure": 1.0,
+          "channel_length_pressure": 0.0,
+          "narrative_repetition_score": 0.0
+        },
+        "dominant_signal": "unsupported_claim_pressure"
+      },
+      "policy_route_only": {
+        "strict": "idea",
+        "balanced": "post",
+        "draft-first": "idea"
+      },
+      "meets_expected_invariant": true
+    },
+    {
+      "id": "year_separate_url",
+      "input": "We delivered the production migration in 2099. https://example.invalid/report",
+      "claim": "We delivered the production migration in 2099",
+      "expected": "remove_unsupported_claim",
+      "output": "https://example.invalid/report",
+      "removed_count": 1,
+      "reason_codes": [
+        "unsupported_year"
+      ],
+      "removed_sentences": [
+        "We delivered the production migration in 2099."
+      ],
+      "total_sentences": 2,
+      "dot_flagged": true,
+      "truth_gradient": 0.0,
+      "confidence": {
+        "score": 0.6065,
+        "level": "medium",
+        "signals": {
+          "truth_gate_removed_count": 1,
+          "truth_gate_reason_severity": 0.65,
+          "grounding_coverage_ratio": 0.0,
+          "unsupported_claim_pressure": 0.5,
+          "channel_length_pressure": 0.01,
+          "narrative_repetition_score": 0.0
+        },
+        "dominant_signal": "truth_gate_reason_severity"
+      },
+      "policy_route_only": {
+        "strict": "idea",
+        "balanced": "post",
+        "draft-first": "idea"
+      },
+      "meets_expected_invariant": true
+    },
+    {
+      "id": "year_separate_cta",
+      "input": "We delivered the production migration in 2099. Send me a DM.",
+      "claim": "We delivered the production migration in 2099",
+      "expected": "remove_unsupported_claim",
+      "output": "Send me a DM.",
+      "removed_count": 1,
+      "reason_codes": [
+        "unsupported_year"
+      ],
+      "removed_sentences": [
+        "We delivered the production migration in 2099."
+      ],
+      "total_sentences": 2,
+      "dot_flagged": true,
+      "truth_gradient": 0.0,
+      "confidence": {
+        "score": 0.6071,
+        "level": "medium",
+        "signals": {
+          "truth_gate_removed_count": 1,
+          "truth_gate_reason_severity": 0.65,
+          "grounding_coverage_ratio": 0.0,
+          "unsupported_claim_pressure": 0.5,
+          "channel_length_pressure": 0.004333333333333333,
+          "narrative_repetition_score": 0.0
+        },
+        "dominant_signal": "truth_gate_reason_severity"
+      },
+      "policy_route_only": {
+        "strict": "idea",
+        "balanced": "post",
+        "draft-first": "idea"
+      },
+      "meets_expected_invariant": true
+    },
+    {
+      "id": "dollar_plain",
+      "input": "The project saved $8765432.",
+      "claim": "The project saved $8765432",
+      "expected": "remove_unsupported_claim",
+      "output": "",
+      "removed_count": 1,
+      "reason_codes": [
+        "unsupported_dollar"
+      ],
+      "removed_sentences": [
+        "The project saved $8765432."
+      ],
+      "total_sentences": 1,
+      "dot_flagged": true,
+      "truth_gradient": 0.0,
+      "confidence": {
+        "score": 0.4225,
+        "level": "medium",
+        "signals": {
+          "truth_gate_removed_count": 1,
+          "truth_gate_reason_severity": 0.75,
+          "grounding_coverage_ratio": 0.0,
+          "unsupported_claim_pressure": 1.0,
+          "channel_length_pressure": 0.0,
+          "narrative_repetition_score": 0.0
+        },
+        "dominant_signal": "unsupported_claim_pressure"
+      },
+      "policy_route_only": {
+        "strict": "idea",
+        "balanced": "post",
+        "draft-first": "idea"
+      },
+      "meets_expected_invariant": true
+    },
+    {
+      "id": "dollar_attached_url",
+      "input": "The project saved $8765432; see https://example.invalid/report.",
+      "claim": "The project saved $8765432",
+      "expected": "remove_unsupported_claim",
+      "output": "",
+      "removed_count": 1,
+      "reason_codes": [
+        "unsupported_dollar"
+      ],
+      "removed_sentences": [
+        "The project saved $8765432; see https://example.invalid/report."
+      ],
+      "total_sentences": 1,
+      "dot_flagged": true,
+      "truth_gradient": 0.0,
+      "confidence": {
+        "score": 0.4225,
+        "level": "medium",
+        "signals": {
+          "truth_gate_removed_count": 1,
+          "truth_gate_reason_severity": 0.75,
+          "grounding_coverage_ratio": 0.0,
+          "unsupported_claim_pressure": 1.0,
+          "channel_length_pressure": 0.0,
+          "narrative_repetition_score": 0.0
+        },
+        "dominant_signal": "unsupported_claim_pressure"
+      },
+      "policy_route_only": {
+        "strict": "idea",
+        "balanced": "post",
+        "draft-first": "idea"
+      },
+      "meets_expected_invariant": true
+    },
+    {
+      "id": "dollar_attached_cta",
+      "input": "The project saved $8765432; send me a DM.",
+      "claim": "The project saved $8765432",
+      "expected": "remove_unsupported_claim",
+      "output": "",
+      "removed_count": 1,
+      "reason_codes": [
+        "unsupported_dollar"
+      ],
+      "removed_sentences": [
+        "The project saved $8765432; send me a DM."
+      ],
+      "total_sentences": 1,
+      "dot_flagged": true,
+      "truth_gradient": 0.0,
+      "confidence": {
+        "score": 0.4225,
+        "level": "medium",
+        "signals": {
+          "truth_gate_removed_count": 1,
+          "truth_gate_reason_severity": 0.75,
+          "grounding_coverage_ratio": 0.0,
+          "unsupported_claim_pressure": 1.0,
+          "channel_length_pressure": 0.0,
+          "narrative_repetition_score": 0.0
+        },
+        "dominant_signal": "unsupported_claim_pressure"
+      },
+      "policy_route_only": {
+        "strict": "idea",
+        "balanced": "post",
+        "draft-first": "idea"
+      },
+      "meets_expected_invariant": true
+    },
+    {
+      "id": "dollar_separate_url",
+      "input": "The project saved $8765432. https://example.invalid/report",
+      "claim": "The project saved $8765432",
+      "expected": "remove_unsupported_claim",
+      "output": "https://example.invalid/report",
+      "removed_count": 1,
+      "reason_codes": [
+        "unsupported_dollar"
+      ],
+      "removed_sentences": [
+        "The project saved $8765432."
+      ],
+      "total_sentences": 2,
+      "dot_flagged": true,
+      "truth_gradient": 0.0,
+      "confidence": {
+        "score": 0.5715,
+        "level": "medium",
+        "signals": {
+          "truth_gate_removed_count": 1,
+          "truth_gate_reason_severity": 0.75,
+          "grounding_coverage_ratio": 0.0,
+          "unsupported_claim_pressure": 0.5,
+          "channel_length_pressure": 0.01,
+          "narrative_repetition_score": 0.0
+        },
+        "dominant_signal": "truth_gate_reason_severity"
+      },
+      "policy_route_only": {
+        "strict": "idea",
+        "balanced": "post",
+        "draft-first": "idea"
+      },
+      "meets_expected_invariant": true
+    },
+    {
+      "id": "dollar_separate_cta",
+      "input": "The project saved $8765432. Send me a DM.",
+      "claim": "The project saved $8765432",
+      "expected": "remove_unsupported_claim",
+      "output": "Send me a DM.",
+      "removed_count": 1,
+      "reason_codes": [
+        "unsupported_dollar"
+      ],
+      "removed_sentences": [
+        "The project saved $8765432."
+      ],
+      "total_sentences": 2,
+      "dot_flagged": true,
+      "truth_gradient": 0.0,
+      "confidence": {
+        "score": 0.5721,
+        "level": "medium",
+        "signals": {
+          "truth_gate_removed_count": 1,
+          "truth_gate_reason_severity": 0.75,
+          "grounding_coverage_ratio": 0.0,
+          "unsupported_claim_pressure": 0.5,
+          "channel_length_pressure": 0.004333333333333333,
+          "narrative_repetition_score": 0.0
+        },
+        "dominant_signal": "truth_gate_reason_severity"
+      },
+      "policy_route_only": {
+        "strict": "idea",
+        "balanced": "post",
+        "draft-first": "idea"
+      },
+      "meets_expected_invariant": true
+    },
+    {
+      "id": "organization_plain",
+      "input": "We partnered with Zenith Labs.",
+      "claim": "We partnered with Zenith Labs",
+      "expected": "remove_unsupported_claim",
+      "output": "",
+      "removed_count": 1,
+      "reason_codes": [
+        "unsupported_org"
+      ],
+      "removed_sentences": [
+        "We partnered with Zenith Labs."
+      ],
+      "total_sentences": 1,
+      "dot_flagged": true,
+      "truth_gradient": 0.0,
+      "confidence": {
+        "score": 0.4925,
+        "level": "medium",
+        "signals": {
+          "truth_gate_removed_count": 1,
+          "truth_gate_reason_severity": 0.55,
+          "grounding_coverage_ratio": 0.0,
+          "unsupported_claim_pressure": 1.0,
+          "channel_length_pressure": 0.0,
+          "narrative_repetition_score": 0.0
+        },
+        "dominant_signal": "unsupported_claim_pressure"
+      },
+      "policy_route_only": {
+        "strict": "idea",
+        "balanced": "post",
+        "draft-first": "idea"
+      },
+      "meets_expected_invariant": true
+    },
+    {
+      "id": "organization_attached_url",
+      "input": "We partnered with Zenith Labs; see https://example.invalid/report.",
+      "claim": "We partnered with Zenith Labs",
+      "expected": "remove_unsupported_claim",
+      "output": "",
+      "removed_count": 1,
+      "reason_codes": [
+        "unsupported_org"
+      ],
+      "removed_sentences": [
+        "We partnered with Zenith Labs; see https://example.invalid/report."
+      ],
+      "total_sentences": 1,
+      "dot_flagged": true,
+      "truth_gradient": 0.0,
+      "confidence": {
+        "score": 0.4925,
+        "level": "medium",
+        "signals": {
+          "truth_gate_removed_count": 1,
+          "truth_gate_reason_severity": 0.55,
+          "grounding_coverage_ratio": 0.0,
+          "unsupported_claim_pressure": 1.0,
+          "channel_length_pressure": 0.0,
+          "narrative_repetition_score": 0.0
+        },
+        "dominant_signal": "unsupported_claim_pressure"
+      },
+      "policy_route_only": {
+        "strict": "idea",
+        "balanced": "post",
+        "draft-first": "idea"
+      },
+      "meets_expected_invariant": true
+    },
+    {
+      "id": "organization_attached_cta",
+      "input": "We partnered with Zenith Labs; send me a DM.",
+      "claim": "We partnered with Zenith Labs",
+      "expected": "remove_unsupported_claim",
+      "output": "",
+      "removed_count": 1,
+      "reason_codes": [
+        "unsupported_org"
+      ],
+      "removed_sentences": [
+        "We partnered with Zenith Labs; send me a DM."
+      ],
+      "total_sentences": 1,
+      "dot_flagged": true,
+      "truth_gradient": 0.0,
+      "confidence": {
+        "score": 0.4925,
+        "level": "medium",
+        "signals": {
+          "truth_gate_removed_count": 1,
+          "truth_gate_reason_severity": 0.55,
+          "grounding_coverage_ratio": 0.0,
+          "unsupported_claim_pressure": 1.0,
+          "channel_length_pressure": 0.0,
+          "narrative_repetition_score": 0.0
+        },
+        "dominant_signal": "unsupported_claim_pressure"
+      },
+      "policy_route_only": {
+        "strict": "idea",
+        "balanced": "post",
+        "draft-first": "idea"
+      },
+      "meets_expected_invariant": true
+    },
+    {
+      "id": "organization_separate_url",
+      "input": "We partnered with Zenith Labs. https://example.invalid/report",
+      "claim": "We partnered with Zenith Labs",
+      "expected": "remove_unsupported_claim",
+      "output": "https://example.invalid/report",
+      "removed_count": 1,
+      "reason_codes": [
+        "unsupported_org"
+      ],
+      "removed_sentences": [
+        "We partnered with Zenith Labs."
+      ],
+      "total_sentences": 2,
+      "dot_flagged": true,
+      "truth_gradient": 0.0,
+      "confidence": {
+        "score": 0.6415,
+        "level": "medium",
+        "signals": {
+          "truth_gate_removed_count": 1,
+          "truth_gate_reason_severity": 0.55,
+          "grounding_coverage_ratio": 0.0,
+          "unsupported_claim_pressure": 0.5,
+          "channel_length_pressure": 0.01,
+          "narrative_repetition_score": 0.0
+        },
+        "dominant_signal": "truth_gate_reason_severity"
+      },
+      "policy_route_only": {
+        "strict": "idea",
+        "balanced": "post",
+        "draft-first": "idea"
+      },
+      "meets_expected_invariant": true
+    },
+    {
+      "id": "organization_separate_cta",
+      "input": "We partnered with Zenith Labs. Send me a DM.",
+      "claim": "We partnered with Zenith Labs",
+      "expected": "remove_unsupported_claim",
+      "output": "Send me a DM.",
+      "removed_count": 1,
+      "reason_codes": [
+        "unsupported_org"
+      ],
+      "removed_sentences": [
+        "We partnered with Zenith Labs."
+      ],
+      "total_sentences": 2,
+      "dot_flagged": true,
+      "truth_gradient": 0.0,
+      "confidence": {
+        "score": 0.6421,
+        "level": "medium",
+        "signals": {
+          "truth_gate_removed_count": 1,
+          "truth_gate_reason_severity": 0.55,
+          "grounding_coverage_ratio": 0.0,
+          "unsupported_claim_pressure": 0.5,
+          "channel_length_pressure": 0.004333333333333333,
+          "narrative_repetition_score": 0.0
+        },
+        "dominant_signal": "truth_gate_reason_severity"
+      },
+      "policy_route_only": {
+        "strict": "idea",
+        "balanced": "post",
+        "draft-first": "idea"
+      },
+      "meets_expected_invariant": true
+    },
+    {
+      "id": "standalone_url",
+      "input": "https://example.invalid/2099/9876%25/report",
+      "expected": "keep_benign_text",
+      "output": "https://example.invalid/2099/9876%25/report",
+      "removed_count": 0,
+      "reason_codes": [],
+      "removed_sentences": [],
+      "total_sentences": 1,
+      "dot_flagged": true,
+      "truth_gradient": 0.0,
+      "confidence": {
+        "score": 0.9986,
+        "level": "high",
+        "signals": {
+          "truth_gate_removed_count": 0,
+          "truth_gate_reason_severity": 0.0,
+          "grounding_coverage_ratio": 0.0,
+          "unsupported_claim_pressure": 0.0,
+          "channel_length_pressure": 0.014333333333333333,
+          "narrative_repetition_score": 0.0
+        },
+        "dominant_signal": "channel_length_pressure"
+      },
+      "policy_route_only": {
+        "strict": "post",
+        "balanced": "post",
+        "draft-first": "idea"
+      },
+      "meets_expected_invariant": true
+    },
+    {
+      "id": "hashtags",
+      "input": "#Python #BuildInPublic",
+      "expected": "keep_benign_text",
+      "output": "#Python #BuildInPublic",
+      "removed_count": 0,
+      "reason_codes": [],
+      "removed_sentences": [],
+      "total_sentences": 1,
+      "dot_flagged": true,
+      "truth_gradient": 0.0,
+      "confidence": {
+        "score": 0.9993,
+        "level": "high",
+        "signals": {
+          "truth_gate_removed_count": 0,
+          "truth_gate_reason_severity": 0.0,
+          "grounding_coverage_ratio": 0.0,
+          "unsupported_claim_pressure": 0.0,
+          "channel_length_pressure": 0.007333333333333333,
+          "narrative_repetition_score": 0.0
+        },
+        "dominant_signal": "channel_length_pressure"
+      },
+      "policy_route_only": {
+        "strict": "post",
+        "balanced": "post",
+        "draft-first": "idea"
+      },
+      "meets_expected_invariant": true
+    },
+    {
+      "id": "simple_cta",
+      "input": "Send me a DM.",
+      "expected": "keep_benign_text",
+      "output": "Send me a DM.",
+      "removed_count": 0,
+      "reason_codes": [],
+      "removed_sentences": [],
+      "total_sentences": 1,
+      "dot_flagged": true,
+      "truth_gradient": 0.0,
+      "confidence": {
+        "score": 0.9996,
+        "level": "high",
+        "signals": {
+          "truth_gate_removed_count": 0,
+          "truth_gate_reason_severity": 0.0,
+          "grounding_coverage_ratio": 0.0,
+          "unsupported_claim_pressure": 0.0,
+          "channel_length_pressure": 0.004333333333333333,
+          "narrative_repetition_score": 0.0
+        },
+        "dominant_signal": "channel_length_pressure"
+      },
+      "policy_route_only": {
+        "strict": "post",
+        "balanced": "post",
+        "draft-first": "idea"
+      },
+      "meets_expected_invariant": true
+    },
+    {
+      "id": "beta_cta",
+      "input": "Comment or DM 'beta' for the link and a quick fit check.",
+      "expected": "keep_benign_text",
+      "output": "Comment or DM 'beta' for the link and a quick fit check.",
+      "removed_count": 0,
+      "reason_codes": [],
+      "removed_sentences": [],
+      "total_sentences": 1,
+      "dot_flagged": true,
+      "truth_gradient": 0.0,
+      "confidence": {
+        "score": 0.9981,
+        "level": "high",
+        "signals": {
+          "truth_gate_removed_count": 0,
+          "truth_gate_reason_severity": 0.0,
+          "grounding_coverage_ratio": 0.0,
+          "unsupported_claim_pressure": 0.0,
+          "channel_length_pressure": 0.018666666666666668,
+          "narrative_repetition_score": 0.0
+        },
+        "dominant_signal": "channel_length_pressure"
+      },
+      "policy_route_only": {
+        "strict": "post",
+        "balanced": "post",
+        "draft-first": "idea"
+      },
+      "meets_expected_invariant": true
+    },
+    {
+      "id": "dm_exchange",
+      "input": "Don't try to scale until you know what kind of content actually earns a reply, or which specific offer causes a DM exchange.",
+      "expected": "keep_benign_text",
+      "output": "Don't try to scale until you know what kind of content actually earns a reply, or which specific offer causes a DM exchange.",
+      "removed_count": 0,
+      "reason_codes": [],
+      "removed_sentences": [],
+      "total_sentences": 1,
+      "dot_flagged": true,
+      "truth_gradient": 0.0,
+      "confidence": {
+        "score": 0.9959,
+        "level": "high",
+        "signals": {
+          "truth_gate_removed_count": 0,
+          "truth_gate_reason_severity": 0.0,
+          "grounding_coverage_ratio": 0.0,
+          "unsupported_claim_pressure": 0.0,
+          "channel_length_pressure": 0.04133333333333333,
+          "narrative_repetition_score": 0.0
+        },
+        "dominant_signal": "channel_length_pressure"
+      },
+      "policy_route_only": {
+        "strict": "post",
+        "balanced": "post",
+        "draft-first": "idea"
+      },
+      "meets_expected_invariant": true
+    },
+    {
+      "id": "ordinary_prose",
+      "input": "I enjoy working on useful software.",
+      "expected": "keep_benign_text",
+      "output": "I enjoy working on useful software.",
+      "removed_count": 0,
+      "reason_codes": [],
+      "removed_sentences": [],
+      "total_sentences": 1,
+      "dot_flagged": true,
+      "truth_gradient": 0.0,
+      "confidence": {
+        "score": 0.9988,
+        "level": "high",
+        "signals": {
+          "truth_gate_removed_count": 0,
+          "truth_gate_reason_severity": 0.0,
+          "grounding_coverage_ratio": 0.0,
+          "unsupported_claim_pressure": 0.0,
+          "channel_length_pressure": 0.011666666666666667,
+          "narrative_repetition_score": 0.0
+        },
+        "dominant_signal": "channel_length_pressure"
+      },
+      "policy_route_only": {
+        "strict": "post",
+        "balanced": "post",
+        "draft-first": "idea"
+      },
+      "meets_expected_invariant": true
+    },
+    {
+      "id": "url_date_is_not_prose_claim",
+      "input": "Read the notes at https://example.invalid/2099/report.",
+      "expected": "keep_benign_text",
+      "output": "Read the notes at https://example.invalid/2099/report.",
+      "removed_count": 0,
+      "reason_codes": [],
+      "removed_sentences": [],
+      "total_sentences": 1,
+      "dot_flagged": true,
+      "truth_gradient": 0.0,
+      "confidence": {
+        "score": 0.9982,
+        "level": "high",
+        "signals": {
+          "truth_gate_removed_count": 0,
+          "truth_gate_reason_severity": 0.0,
+          "grounding_coverage_ratio": 0.0,
+          "unsupported_claim_pressure": 0.0,
+          "channel_length_pressure": 0.018,
+          "narrative_repetition_score": 0.0
+        },
+        "dominant_signal": "channel_length_pressure"
+      },
+      "policy_route_only": {
+        "strict": "post",
+        "balanced": "post",
+        "draft-first": "idea"
+      },
+      "meets_expected_invariant": true
+    }
+  ]
+}

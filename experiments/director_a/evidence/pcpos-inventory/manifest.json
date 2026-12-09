@@ -1,0 +1,70 @@
+{
+  "README.md": {
+    "bytes": 5682,
+    "sha256": "e9908dc9a7c63c2b5646cdf5d9767d1898a316f6599bd24dc1e33a26e4480f9c"
+  },
+  "help.stderr.txt": {
+    "bytes": 662,
+    "sha256": "c18fc5a4e6df66eca5f413933f68a9a00e3cec8053a457d1c153706346b16626"
+  },
+  "help.stdout.txt": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "live-tools-observation.json": {
+    "bytes": 1231,
+    "sha256": "aa015faaaf9829ce690bea0dfc82c4b70cbf712ad833c92a795025967c4ad2f0"
+  },
+  "live-tools-requests.jsonl": {
+    "bytes": 238,
+    "sha256": "147cdcca3e417c11223fa7562b0e994d9ca2a0f6c67589d353cacf83955af139"
+  },
+  "live-tools.stderr.txt": {
+    "bytes": 193,
+    "sha256": "7e39eed9ba9c7758429dda1423ec9ef812e7c238521a090c6f621d9df2b94767"
+  },
+  "live-tools.stdout.jsonl": {
+    "bytes": 6699,
+    "sha256": "8a863eaf3443788685889614f8ac001f2b94a27102287784b0b6e98743a677e6"
+  },
+  "machine-task.stderr.txt": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "machine-task.stdout.txt": {
+    "bytes": 2592,
+    "sha256": "5e11b031c45040d1fbfaca55147d74e10a71ae5573a954c9801911501017dc86"
+  },
+  "machine-use.stderr.txt": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "machine-use.stdout.txt": {
+    "bytes": 141,
+    "sha256": "39d60cb324eff516bbbb6e477df774f2ef27cf752c35bc1d5dbeaf654ec90ecd"
+  },
+  "method.stderr.txt": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "method.stdout.txt": {
+    "bytes": 176,
+    "sha256": "d2152d85574fbb431bd8d2efcdaef901548dcd26339a755c661886fd524d82c4"
+  },
+  "modules.stderr.txt": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "modules.stdout.txt": {
+    "bytes": 1532,
+    "sha256": "530908cff3f597cce47de36ec3b5bdaa29a0ffbe179799dd0a5a68a810f1deb9"
+  },
+  "observations.json": {
+    "bytes": 2444,
+    "sha256": "41846f9752b3c71de1c85464685d7383a275d7f838cddb84956ab8b70b66b908"
+  },
+  "source-digests.json": {
+    "bytes": 503,
+    "sha256": "1ead5e365c055efb5be89a96b87ee50b3a0d4b6825cc2a02fda98990dfe5f980"
+  }
+}

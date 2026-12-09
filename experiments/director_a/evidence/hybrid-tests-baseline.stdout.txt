@@ -1,0 +1,267 @@
+...FFFFFFF..                                                             [100%]
+=================================== FAILURES ===================================
+______________ test_normalization_range_and_order[raw3-expected3] ______________
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7fd7228de9f0>
+raw = [-1.0, -2.0], expected = [1.0, 0.0]
+
+    @pytest.mark.parametrize(
+        ("raw", "expected"),
+        [
+            ([1.0, 2.0, 0.0], [0.5, 1.0, 0.0]),
+            ([2.0, 2.0], [1.0, 1.0]),
+            ([0.0, 0.0], [0.0, 0.0]),
+            ([-1.0, -2.0], [1.0, 0.0]),
+            ([-2.0, 0.0, 2.0], [0.0, 0.5, 1.0]),
+            ([-2.0, 0.0], [0.0, 1.0]),
+            ([-2.0, -2.0], [0.0, 0.0]),
+            ([-0.5], [0.0]),
+        ],
+    )
+    def test_normalization_range_and_order(
+        monkeypatch: pytest.MonkeyPatch, raw: list[float], expected: list[float]
+    ) -> None:
+        index = Mock()
+        index.get_scores.return_value = np.asarray(raw)
+        monkeypatch.setattr("services.hybrid_retriever._BM25_AVAILABLE", True)
+        monkeypatch.setattr("services.hybrid_retriever._BM25Okapi", lambda corpus: index)
+        facts = [SimpleNamespace(details=f"fact {i}") for i in range(len(raw))]
+    
+        normalized = HybridRetriever()._bm25_scores("fact", facts)
+    
+>       assert normalized == pytest.approx(expected)
+E       assert [1.0, 2.0] == approx([1.0 ±....0 ± 1.0e-12])
+E         
+E         comparison failed. Mismatched elements: 1 / 2:
+E         Max absolute difference: 2.0
+E         Max relative difference: 1.0
+E         Index | Obtained | Expected     
+E         1     | 2.0      | 0.0 ± 1.0e-12
+
+tests/test_hybrid_score_normalization.py:47: AssertionError
+______________ test_normalization_range_and_order[raw4-expected4] ______________
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7fd722902bd0>
+raw = [-2.0, 0.0, 2.0], expected = [0.0, 0.5, 1.0]
+
+    @pytest.mark.parametrize(
+        ("raw", "expected"),
+        [
+            ([1.0, 2.0, 0.0], [0.5, 1.0, 0.0]),
+            ([2.0, 2.0], [1.0, 1.0]),
+            ([0.0, 0.0], [0.0, 0.0]),
+            ([-1.0, -2.0], [1.0, 0.0]),
+            ([-2.0, 0.0, 2.0], [0.0, 0.5, 1.0]),
+            ([-2.0, 0.0], [0.0, 1.0]),
+            ([-2.0, -2.0], [0.0, 0.0]),
+            ([-0.5], [0.0]),
+        ],
+    )
+    def test_normalization_range_and_order(
+        monkeypatch: pytest.MonkeyPatch, raw: list[float], expected: list[float]
+    ) -> None:
+        index = Mock()
+        index.get_scores.return_value = np.asarray(raw)
+        monkeypatch.setattr("services.hybrid_retriever._BM25_AVAILABLE", True)
+        monkeypatch.setattr("services.hybrid_retriever._BM25Okapi", lambda corpus: index)
+        facts = [SimpleNamespace(details=f"fact {i}") for i in range(len(raw))]
+    
+        normalized = HybridRetriever()._bm25_scores("fact", facts)
+    
+>       assert normalized == pytest.approx(expected)
+E       assert [-1.0, 0.0, 1.0] == approx([0.0 ±....0 ± 1.0e-06])
+E         
+E         comparison failed. Mismatched elements: 2 / 3:
+E         Max absolute difference: 1.0
+E         Max relative difference: inf
+E         Index | Obtained | Expected     
+E         0     | -1.0     | 0.0 ± 1.0e-12
+E         1     | 0.0      | 0.5 ± 5.0e-07
+
+tests/test_hybrid_score_normalization.py:47: AssertionError
+______________ test_normalization_range_and_order[raw5-expected5] ______________
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7fd7229ab4a0>
+raw = [-2.0, 0.0], expected = [0.0, 1.0]
+
+    @pytest.mark.parametrize(
+        ("raw", "expected"),
+        [
+            ([1.0, 2.0, 0.0], [0.5, 1.0, 0.0]),
+            ([2.0, 2.0], [1.0, 1.0]),
+            ([0.0, 0.0], [0.0, 0.0]),
+            ([-1.0, -2.0], [1.0, 0.0]),
+            ([-2.0, 0.0, 2.0], [0.0, 0.5, 1.0]),
+            ([-2.0, 0.0], [0.0, 1.0]),
+            ([-2.0, -2.0], [0.0, 0.0]),
+            ([-0.5], [0.0]),
+        ],
+    )
+    def test_normalization_range_and_order(
+        monkeypatch: pytest.MonkeyPatch, raw: list[float], expected: list[float]
+    ) -> None:
+        index = Mock()
+        index.get_scores.return_value = np.asarray(raw)
+        monkeypatch.setattr("services.hybrid_retriever._BM25_AVAILABLE", True)
+        monkeypatch.setattr("services.hybrid_retriever._BM25Okapi", lambda corpus: index)
+        facts = [SimpleNamespace(details=f"fact {i}") for i in range(len(raw))]
+    
+        normalized = HybridRetriever()._bm25_scores("fact", facts)
+    
+>       assert normalized == pytest.approx(expected)
+E       assert [0.0, 0.0] == approx([0.0 ±....0 ± 1.0e-06])
+E         
+E         comparison failed. Mismatched elements: 1 / 2:
+E         Max absolute difference: 1.0
+E         Max relative difference: inf
+E         Index | Obtained | Expected     
+E         1     | 0.0      | 1.0 ± 1.0e-06
+
+tests/test_hybrid_score_normalization.py:47: AssertionError
+______________ test_normalization_range_and_order[raw6-expected6] ______________
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7fd7227b7da0>
+raw = [-2.0, -2.0], expected = [0.0, 0.0]
+
+    @pytest.mark.parametrize(
+        ("raw", "expected"),
+        [
+            ([1.0, 2.0, 0.0], [0.5, 1.0, 0.0]),
+            ([2.0, 2.0], [1.0, 1.0]),
+            ([0.0, 0.0], [0.0, 0.0]),
+            ([-1.0, -2.0], [1.0, 0.0]),
+            ([-2.0, 0.0, 2.0], [0.0, 0.5, 1.0]),
+            ([-2.0, 0.0], [0.0, 1.0]),
+            ([-2.0, -2.0], [0.0, 0.0]),
+            ([-0.5], [0.0]),
+        ],
+    )
+    def test_normalization_range_and_order(
+        monkeypatch: pytest.MonkeyPatch, raw: list[float], expected: list[float]
+    ) -> None:
+        index = Mock()
+        index.get_scores.return_value = np.asarray(raw)
+        monkeypatch.setattr("services.hybrid_retriever._BM25_AVAILABLE", True)
+        monkeypatch.setattr("services.hybrid_retriever._BM25Okapi", lambda corpus: index)
+        facts = [SimpleNamespace(details=f"fact {i}") for i in range(len(raw))]
+    
+        normalized = HybridRetriever()._bm25_scores("fact", facts)
+    
+>       assert normalized == pytest.approx(expected)
+E       assert [1.0, 1.0] == approx([0.0 ±....0 ± 1.0e-12])
+E         
+E         comparison failed. Mismatched elements: 2 / 2:
+E         Max absolute difference: 1.0
+E         Max relative difference: 1.0
+E         Index | Obtained | Expected     
+E         0     | 1.0      | 0.0 ± 1.0e-12
+E         1     | 1.0      | 0.0 ± 1.0e-12
+
+tests/test_hybrid_score_normalization.py:47: AssertionError
+______________ test_normalization_range_and_order[raw7-expected7] ______________
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7fd7227b5a60>
+raw = [-0.5], expected = [0.0]
+
+    @pytest.mark.parametrize(
+        ("raw", "expected"),
+        [
+            ([1.0, 2.0, 0.0], [0.5, 1.0, 0.0]),
+            ([2.0, 2.0], [1.0, 1.0]),
+            ([0.0, 0.0], [0.0, 0.0]),
+            ([-1.0, -2.0], [1.0, 0.0]),
+            ([-2.0, 0.0, 2.0], [0.0, 0.5, 1.0]),
+            ([-2.0, 0.0], [0.0, 1.0]),
+            ([-2.0, -2.0], [0.0, 0.0]),
+            ([-0.5], [0.0]),
+        ],
+    )
+    def test_normalization_range_and_order(
+        monkeypatch: pytest.MonkeyPatch, raw: list[float], expected: list[float]
+    ) -> None:
+        index = Mock()
+        index.get_scores.return_value = np.asarray(raw)
+        monkeypatch.setattr("services.hybrid_retriever._BM25_AVAILABLE", True)
+        monkeypatch.setattr("services.hybrid_retriever._BM25Okapi", lambda corpus: index)
+        facts = [SimpleNamespace(details=f"fact {i}") for i in range(len(raw))]
+    
+        normalized = HybridRetriever()._bm25_scores("fact", facts)
+    
+>       assert normalized == pytest.approx(expected)
+E       assert [1.0] == approx([0.0 ± 1.0e-12])
+E         
+E         comparison failed. Mismatched elements: 1 / 1:
+E         Max absolute difference: 1.0
+E         Max relative difference: 1.0
+E         Index | Obtained | Expected     
+E         0     | 1.0      | 0.0 ± 1.0e-12
+
+tests/test_hybrid_score_normalization.py:47: AssertionError
+_________ test_actual_okapi_negative_scores_keep_order[orchid-texts0] __________
+
+query = 'orchid', texts = ['orchid', 'orchid orchid']
+
+    @pytest.mark.parametrize(
+        ("query", "texts"),
+        [
+            ("orchid", ["orchid", "orchid orchid"]),
+            ("orchid birch", ["orchid birch", "orchid", "orchid orchid"]),
+        ],
+    )
+    def test_actual_okapi_negative_scores_keep_order(query: str, texts: list[str]) -> None:
+        pytest.importorskip("rank_bm25")
+        facts = [SimpleNamespace(details=text) for text in texts]
+        retriever = HybridRetriever()
+    
+        normalized = retriever._bm25_scores(query, facts)
+        raw = retriever._bm25_cache.get_scores(query.split()).tolist()
+    
+        assert any(score < 0.0 for score in raw), "The fixture must reach the adverse score domain"
+>       assert all(0.0 <= score <= 1.0 for score in normalized)
+E       assert False
+E        +  where False = all(<generator object test_actual_okapi_negative_scores_keep_order.<locals>.<genexpr> at 0x7fd722895cb0>)
+
+tests/test_hybrid_score_normalization.py:71: AssertionError
+______ test_actual_okapi_negative_scores_keep_order[orchid birch-texts1] _______
+
+query = 'orchid birch', texts = ['orchid birch', 'orchid', 'orchid orchid']
+
+    @pytest.mark.parametrize(
+        ("query", "texts"),
+        [
+            ("orchid", ["orchid", "orchid orchid"]),
+            ("orchid birch", ["orchid birch", "orchid", "orchid orchid"]),
+        ],
+    )
+    def test_actual_okapi_negative_scores_keep_order(query: str, texts: list[str]) -> None:
+        pytest.importorskip("rank_bm25")
+        facts = [SimpleNamespace(details=text) for text in texts]
+        retriever = HybridRetriever()
+    
+        normalized = retriever._bm25_scores(query, facts)
+        raw = retriever._bm25_cache.get_scores(query.split()).tolist()
+    
+        assert any(score < 0.0 for score in raw), "The fixture must reach the adverse score domain"
+>       assert all(0.0 <= score <= 1.0 for score in normalized)
+E       assert False
+E        +  where False = all(<generator object test_actual_okapi_negative_scores_keep_order.<locals>.<genexpr> at 0x7fd722883100>)
+
+tests/test_hybrid_score_normalization.py:71: AssertionError
+=============================== warnings summary ===============================
+../../../../opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/anyio/pytest_plugin.py:14
+  /opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/anyio/pytest_plugin.py:14: PytestRemovedIn10Warning: _pytest.python.CallSpec2 has been renamed to CallSpec.
+  The CallSpec2 alias will be removed in pytest 10.
+  Update imports to use CallSpec instead.
+  See https://docs.pytest.org/en/stable/deprecations.html#callspec2-renamed
+    from _pytest.python import CallSpec2
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_hybrid_score_normalization.py::test_normalization_range_and_order[raw3-expected3]
+FAILED tests/test_hybrid_score_normalization.py::test_normalization_range_and_order[raw4-expected4]
+FAILED tests/test_hybrid_score_normalization.py::test_normalization_range_and_order[raw5-expected5]
+FAILED tests/test_hybrid_score_normalization.py::test_normalization_range_and_order[raw6-expected6]
+FAILED tests/test_hybrid_score_normalization.py::test_normalization_range_and_order[raw7-expected7]
+FAILED tests/test_hybrid_score_normalization.py::test_actual_okapi_negative_scores_keep_order[orchid-texts0]
+FAILED tests/test_hybrid_score_normalization.py::test_actual_okapi_negative_scores_keep_order[orchid birch-texts1]
+7 failed, 5 passed, 1 warning in 1.08s

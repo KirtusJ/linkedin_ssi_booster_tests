@@ -47,7 +47,20 @@ source .venv/bin/activate && python -m pytest -q tests/ --ignore=tests/test_buff
 
 ---
 
-## Test Coverage and Results (Latest)
+## Director A offline experiment regressions — 2026-12-08
+
+The experiment branch adds **29 truth-gate exemption cases** and **12 hybrid normalization cases**. Its bounded eight-file run produced **231 passed, 7 failed, 0 skipped** (238 total); all 41 new cases passed. The same seven existing truth-gate failures were reproduced on the explicit unmodified source commit `84912b5ec1b9b2542ad038e3866813d26685a1d2`. This is a scoped result and does not update the historical full-suite totals below.
+
+The separate real-function gate matrix improved from 19/27 to 27/27 declared invariants. The real `rank_bm25` retrieval matrix improved from 3/6 to 6/6. Both include adverse and benign controls. Python execution used synthetic persona data and a network audit guard, with Model2Vec disabled and no trained spaCy model installed.
+
+```bash
+python -m experiments.director_a.ssi_gate_probe --output /tmp/ssi-gate.json
+python -m experiments.director_a.run_scoped_tests --output /tmp/ssi-regressions
+```
+
+The second command retains the seven known baseline failures and exits 1 in the recorded environment. Complete outputs, source digests, reproduction instructions, and the precise limitations are in the [experiment record](../experiments/director_a/README.md). Do not replace the recorded baseline or repaired evidence files when rerunning an experiment.
+
+## Test Coverage and Results (Latest historical full-suite run)
 
 Focused launcher validation: 16 cases in `tests/test_run_script.py` cover
 argument preservation, NVIDIA probing, native AMD/Intel/unknown DRM vendor

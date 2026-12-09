@@ -164,10 +164,17 @@ class HybridRetriever:
                 words = set(tokens)
                 raw.append(float(len(q_words & words)))
 
-        max_score = max(raw) if raw else 1.0
-        if max_score == 0.0:
+        # Okapi can return negative scores for terms common to the corpus.
+        # Dividing by a negative maximum reverses their order; mixed signs can
+        # also put normalized scores below zero. Shift only negative domains
+        # so nonnegative scores retain the existing max-normalization.
+        if not raw:
+            return []
+        lower_bound = min(0.0, min(raw))
+        score_range = max(raw) - lower_bound
+        if score_range == 0.0:
             return [0.0] * len(raw)
-        return [s / max_score for s in raw]
+        return [(score - lower_bound) / score_range for score in raw]
 
     def _graph_scores(self, candidates: Sequence[Any]) -> list[float]:
         if self._kg is None or self._persona_id is None:

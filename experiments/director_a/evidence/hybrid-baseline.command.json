@@ -1,0 +1,11 @@
+{
+  "argv": [
+    "/tmp/director-a-ssi-venv/bin/python",
+    "-m",
+    "experiments.director_a.hybrid_probe",
+    "--output",
+    "experiments/director_a/evidence/hybrid-baseline.json"
+  ],
+  "cwd": "/workspace/scratch/3cf51ba7c65b/director-a-ssi-lab",
+  "exit": 0
+}

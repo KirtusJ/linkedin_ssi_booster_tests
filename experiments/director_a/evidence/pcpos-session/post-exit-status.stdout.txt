@@ -1,0 +1,9 @@
+PCP OS    ENTERPRISE edition  [CORE] workspace
+REGISTER  /workspace/scratch/3cf51ba7c65b/director-a-ssi-lab/experiments/director_a/evidence/pcpos-session/register.jsonl  |  10 events  |  head 57a608c860d6c9f9 (prefix; verify prints it in full)
+SYSTEM    not recorded (kept on another system)   USE NOT_IN_USE   LINK OFFLINE (nothing new can be retrieved)
+STANDARD  method NativeOrPinned, model findings AsMethod, human adoption false, two-person change false, fixed tasks false, offline only false
+WORKSPACE Core only (no selection recorded; a specialist module applies when the person directing the work names it)
+ATTENTION nothing needs a response
+REVIEWS   LABEL        PROCEDURE STATE             SES  GATES  NO-FIND OBJECTIONS
+TASKS     ID   LABEL            WORKER   BY         REVIEW     STATE       SPENT/BUDGET  RESULT
+A HALT NOW would close 0 review(s) as incomplete [] and ask their 0 running task(s) to stop []. Asking is not stopping: each stays STOP-ASKED until its end is recorded. ACR is not in use.

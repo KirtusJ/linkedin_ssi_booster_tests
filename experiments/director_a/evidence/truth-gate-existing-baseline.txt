@@ -1,0 +1,321 @@
+{
+  "source_commit": "84912b5ec1b9b2542ad038e3866813d26685a1d2",
+  "source_tree": "5878d4638f46721f63ff2e67fb9c3e8107e3ced7",
+  "source_kind": "unmodified git archive: services, tests/conftest.py, tests/test_truth_gate_dot.py",
+  "utc": "2026-12-09T00:42:09.182224+00:00",
+  "command": [
+    "/tmp/director-a-ssi-venv/bin/python",
+    "-m",
+    "pytest",
+    "tests/test_truth_gate_dot.py",
+    "-q"
+  ],
+  "environment_overrides": {
+    "NO_PROXY": "*",
+    "no_proxy": "*",
+    "MODEL2VEC_ENABLED": "false",
+    "DATABASE_ENABLED": "false"
+  },
+  "source_sha256": {
+    "services/console_grounding/_truth_gate.py": "a441dc8b6f6324ca47afe2a62a58ec3487207a48f519f115b52251e52759895f",
+    "services/console_grounding/_gate_helpers.py": "a5c1251b442cd1a2016a8cf7863e5cabcbf334b8f1883e519d3adaf38907511c",
+    "tests/test_truth_gate_dot.py": "3f84ec04c3b6a54bb83d88c58ccfcfd7b6ae3d29fc4c9574b55cde36b62e8ca1"
+  },
+  "exit_code": 1
+}
+
+........................F.F.................F.F.FF.F.....                [100%]
+=================================== FAILURES ===================================
+__ TestPerSentenceDoTScoring.test_well_supported_sentence_not_flagged_by_dot ___
+
+self = <test_truth_gate_dot.TestPerSentenceDoTScoring object at 0x7f73a2acfb60>
+
+    def test_well_supported_sentence_not_flagged_by_dot(self) -> None:
+        """A sentence well-matched by facts should not be removed by DoT alone."""
+        article = "We built a RAG retrieval pipeline using BM25 and vector search at scale."
+        fact = make_fact(details="Built RAG pipeline with BM25 and vector search")
+        text = "We built a RAG pipeline using BM25."
+    
+        with (
+            patch("services.console_grounding.get_domain_facts_from_avatar_state", return_value=[]),
+            # Return a high BM25 score so BM25 never removes the sentence.
+            # Isolates DoT behaviour — this sentence is well-supported and should pass.
+            patch("services.console_grounding._score_sentence_bm25", return_value=10.0),
+        ):
+            filtered, meta = truth_gate_result(
+                text=text,
+                article_text=article,
+                facts=[fact],
+                interactive=False,
+            )
+        # DoT per-sentence ran and the sentence was kept
+>       assert meta.removed_count == 0
+E       AssertionError: assert 1 == 0
+E        +  where 1 = TruthGateMeta(removed_count=1, total_sentences=1, reason_codes=['weak_evidence_bm25'], removed_sentences=['We built a ...ot computed]. Uncertainty penalty 0.150 (sparse). Final truth gradient: 0.806.', truth_derivative=None, pln_mode=True)).removed_count
+
+tests/test_truth_gate_dot.py:325: AssertionError
+------------------------------ Captured log call -------------------------------
+WARNING  services.avatar_intelligence._loaders:_loaders.py:553 Avatar state load: persona_graph not found at data/avatar/persona_graph.json
+WARNING  services.avatar_intelligence._loaders:_loaders.py:553 Avatar state load: narrative_memory not found at data/avatar/narrative_memory.json
+WARNING  services.avatar_intelligence._loaders:_loaders.py:553 Avatar state load: persona_graph not found at data/avatar/persona_graph.json
+WARNING  services.avatar_intelligence._loaders:_loaders.py:553 Avatar state load: narrative_memory not found at data/avatar/narrative_memory.json
+WARNING  services.avatar_intelligence._loaders:_loaders.py:553 Avatar state load: persona_graph not found at data/avatar/persona_graph.json
+WARNING  services.avatar_intelligence._loaders:_loaders.py:553 Avatar state load: narrative_memory not found at data/avatar/narrative_memory.json
+WARNING  services.spacy_nlp:spacy_nlp.py:143 spacy_nlp: model 'en_core_web_md' not found — run 'python -m spacy download en_core_web_md'
+WARNING  services.spacy_nlp:spacy_nlp.py:143 spacy_nlp: model 'en_core_web_md' not found — run 'python -m spacy download en_core_web_md'
+WARNING  services.spacy_nlp:spacy_nlp.py:143 spacy_nlp: model 'en_core_web_md' not found — run 'python -m spacy download en_core_web_md'
+WARNING  services.spacy_nlp:spacy_nlp.py:143 spacy_nlp: model 'en_core_web_md' not found — run 'python -m spacy download en_core_web_md'
+WARNING  services.spacy_nlp:spacy_nlp.py:143 spacy_nlp: model 'en_core_web_md' not found — run 'python -m spacy download en_core_web_md'
+WARNING  services.spacy_nlp:spacy_nlp.py:143 spacy_nlp: model 'en_core_web_md' not found — run 'python -m spacy download en_core_web_md'
+WARNING  services.spacy_nlp:spacy_nlp.py:143 spacy_nlp: model 'en_core_web_md' not found — run 'python -m spacy download en_core_web_md'
+WARNING  services.spacy_nlp:spacy_nlp.py:143 spacy_nlp: model 'en_core_web_md' not found — run 'python -m spacy download en_core_web_md'
+__ TestPerSentenceDoTScoring.test_project_like_org_phrase_not_flagged_g7_ria ___
+
+self = <test_truth_gate_dot.TestPerSentenceDoTScoring object at 0x7f73a2acf4d0>
+
+    def test_project_like_org_phrase_not_flagged_g7_ria(self) -> None:
+        """Do not flag ORG-like phrases when used as explicit project mentions."""
+        fact = make_fact(
+            project="G7 GovAI Grand Challenge RIA",
+            details="Built bilingual NLP retrieval over Canadian federal law",
+        )
+        text = (
+            "A 397k+ document index with sub-500ms query times is a benchmark worth "
+            "striving for, as seen in our G7 RIA project."
+        )
+    
+        with (
+            patch("services.console_grounding._truth_gate._extract_spacy_orgs", return_value=["G7 RIA"]),
+            patch("services.console_grounding._truth_gate._score_sentence_bm25", return_value=10.0),
+            patch("services.console_grounding._truth_gate.get_domain_facts_from_avatar_state", return_value=[]),
+        ):
+            filtered, meta = truth_gate_result(
+                text=text,
+                article_text="GovTech RIA project retrieval benchmarks",
+                facts=[fact],
+                interactive=False,
+            )
+    
+>       assert meta.removed_count == 0
+E       AssertionError: assert 1 == 0
+E        +  where 1 = TruthGateMeta(removed_count=1, total_sentences=1, reason_codes=['unsupported_numeric'], removed_sentences=['A 397k+ do...not computed]. Uncertainty penalty 0.150 (sparse). Final truth gradient: 0.806.', truth_derivative=0.0, pln_mode=True)).removed_count
+
+tests/test_truth_gate_dot.py:362: AssertionError
+------------------------------ Captured log call -------------------------------
+WARNING  services.avatar_intelligence._loaders:_loaders.py:553 Avatar state load: persona_graph not found at data/avatar/persona_graph.json
+WARNING  services.avatar_intelligence._loaders:_loaders.py:553 Avatar state load: narrative_memory not found at data/avatar/narrative_memory.json
+WARNING  services.avatar_intelligence._loaders:_loaders.py:553 Avatar state load: persona_graph not found at data/avatar/persona_graph.json
+WARNING  services.avatar_intelligence._loaders:_loaders.py:553 Avatar state load: narrative_memory not found at data/avatar/narrative_memory.json
+WARNING  services.spacy_nlp:spacy_nlp.py:143 spacy_nlp: model 'en_core_web_md' not found — run 'python -m spacy download en_core_web_md'
+WARNING  services.spacy_nlp:spacy_nlp.py:143 spacy_nlp: model 'en_core_web_md' not found — run 'python -m spacy download en_core_web_md'
+WARNING  services.spacy_nlp:spacy_nlp.py:143 spacy_nlp: model 'en_core_web_md' not found — run 'python -m spacy download en_core_web_md'
+WARNING  services.spacy_nlp:spacy_nlp.py:143 spacy_nlp: model 'en_core_web_md' not found — run 'python -m spacy download en_core_web_md'
+WARNING  services.spacy_nlp:spacy_nlp.py:143 spacy_nlp: model 'en_core_web_md' not found — run 'python -m spacy download en_core_web_md'
+WARNING  services.spacy_nlp:spacy_nlp.py:143 spacy_nlp: model 'en_core_web_md' not found — run 'python -m spacy download en_core_web_md'
+WARNING  services.spacy_nlp:spacy_nlp.py:143 spacy_nlp: model 'en_core_web_md' not found — run 'python -m spacy download en_core_web_md'
+WARNING  services.spacy_nlp:spacy_nlp.py:143 spacy_nlp: model 'en_core_web_md' not found — run 'python -m spacy download en_core_web_md'
+WARNING  services.spacy_nlp:spacy_nlp.py:143 spacy_nlp: model 'en_core_web_md' not found — run 'python -m spacy download en_core_web_md'
+WARNING  services.spacy_nlp:spacy_nlp.py:143 spacy_nlp: model 'en_core_web_md' not found — run 'python -m spacy download en_core_web_md'
+____ TestTruthGateMetaBackwardCompatibility.test_clean_text_passes_through _____
+
+self = <test_truth_gate_dot.TestTruthGateMetaBackwardCompatibility object at 0x7f73a2ace540>
+
+    def test_clean_text_passes_through(self) -> None:
+        article = "Spring AI enables Java developers to build LLM-powered applications."
+        fact = make_fact(details="Integrated Spring AI for LLM-powered Java microservice")
+        text = "Spring AI helps Java developers build with LLMs."
+    
+        with (
+            patch("services.console_grounding.get_domain_facts_from_avatar_state", return_value=[]),
+            patch("services.console_grounding._score_sentence_bm25", return_value=10.0),
+        ):
+            filtered, meta = truth_gate_result(
+                text=text,
+                article_text=article,
+                facts=[fact],
+                interactive=False,
+            )
+>       assert meta.removed_count == 0
+E       AssertionError: assert 1 == 0
+E        +  where 1 = TruthGateMeta(removed_count=1, total_sentences=1, reason_codes=['weak_evidence_bm25'], removed_sentences=['Spring AI h...not computed]. Uncertainty penalty 0.150 (sparse). Final truth gradient: 0.806.', truth_derivative=0.0, pln_mode=True)).removed_count
+
+tests/test_truth_gate_dot.py:743: AssertionError
+------------------------------ Captured log call -------------------------------
+WARNING  services.avatar_intelligence._loaders:_loaders.py:553 Avatar state load: persona_graph not found at data/avatar/persona_graph.json
+WARNING  services.avatar_intelligence._loaders:_loaders.py:553 Avatar state load: narrative_memory not found at data/avatar/narrative_memory.json
+WARNING  services.avatar_intelligence._loaders:_loaders.py:553 Avatar state load: persona_graph not found at data/avatar/persona_graph.json
+WARNING  services.avatar_intelligence._loaders:_loaders.py:553 Avatar state load: narrative_memory not found at data/avatar/narrative_memory.json
+WARNING  services.avatar_intelligence._loaders:_loaders.py:553 Avatar state load: persona_graph not found at data/avatar/persona_graph.json
+WARNING  services.avatar_intelligence._loaders:_loaders.py:553 Avatar state load: narrative_memory not found at data/avatar/narrative_memory.json
+WARNING  services.spacy_nlp:spacy_nlp.py:143 spacy_nlp: model 'en_core_web_md' not found — run 'python -m spacy download en_core_web_md'
+WARNING  services.spacy_nlp:spacy_nlp.py:143 spacy_nlp: model 'en_core_web_md' not found — run 'python -m spacy download en_core_web_md'
+WARNING  services.spacy_nlp:spacy_nlp.py:143 spacy_nlp: model 'en_core_web_md' not found — run 'python -m spacy download en_core_web_md'
+WARNING  services.spacy_nlp:spacy_nlp.py:143 spacy_nlp: model 'en_core_web_md' not found — run 'python -m spacy download en_core_web_md'
+WARNING  services.spacy_nlp:spacy_nlp.py:143 spacy_nlp: model 'en_core_web_md' not found — run 'python -m spacy download en_core_web_md'
+WARNING  services.spacy_nlp:spacy_nlp.py:143 spacy_nlp: model 'en_core_web_md' not found — run 'python -m spacy download en_core_web_md'
+WARNING  services.spacy_nlp:spacy_nlp.py:143 spacy_nlp: model 'en_core_web_md' not found — run 'python -m spacy download en_core_web_md'
+WARNING  services.spacy_nlp:spacy_nlp.py:143 spacy_nlp: model 'en_core_web_md' not found — run 'python -m spacy download en_core_web_md'
+_ TestPartEFactPoolSpacySim.test_fact_sim_scores_populated_when_facts_present __
+
+self = <test_truth_gate_dot.TestPartEFactPoolSpacySim object at 0x7f73a2acf290>
+
+    def test_fact_sim_scores_populated_when_facts_present(self) -> None:
+        """fact_sim_scores is populated for sentences when facts are available."""
+        fact = make_fact(details="Built RAG pipeline with BM25 and vector search")
+        text = "We built a retrieval pipeline."
+        mock_nlp = self._make_spacy_nlp(0.72)
+    
+        with (
+            patch("services.console_grounding.get_domain_facts_from_avatar_state", return_value=[]),
+            patch("services.console_grounding._score_sentence_bm25", return_value=10.0),
+            patch(self._PATCH_NLP, return_value=mock_nlp),
+        ):
+            _, meta = truth_gate_result(
+                text=text,
+                article_text="",
+                facts=[fact],
+                interactive=False,
+            )
+>       assert len(meta.fact_sim_scores) >= 1
+E       AssertionError: assert 0 >= 1
+E        +  where 0 = len({})
+E        +    where {} = TruthGateMeta(removed_count=1, total_sentences=1, reason_codes=['weak_evidence_bm25'], removed_sentences=['We built a ...not computed]. Uncertainty penalty 0.150 (sparse). Final truth gradient: 0.806.', truth_derivative=0.0, pln_mode=True)).fact_sim_scores
+
+tests/test_truth_gate_dot.py:793: AssertionError
+------------------------------ Captured log call -------------------------------
+WARNING  services.avatar_intelligence._loaders:_loaders.py:553 Avatar state load: persona_graph not found at data/avatar/persona_graph.json
+WARNING  services.avatar_intelligence._loaders:_loaders.py:553 Avatar state load: narrative_memory not found at data/avatar/narrative_memory.json
+WARNING  services.avatar_intelligence._loaders:_loaders.py:553 Avatar state load: persona_graph not found at data/avatar/persona_graph.json
+WARNING  services.avatar_intelligence._loaders:_loaders.py:553 Avatar state load: narrative_memory not found at data/avatar/narrative_memory.json
+WARNING  services.avatar_intelligence._loaders:_loaders.py:553 Avatar state load: persona_graph not found at data/avatar/persona_graph.json
+WARNING  services.avatar_intelligence._loaders:_loaders.py:553 Avatar state load: narrative_memory not found at data/avatar/narrative_memory.json
+__________ TestPartEFactPoolSpacySim.test_low_fact_sim_flags_sentence __________
+
+self = <test_truth_gate_dot.TestPartEFactPoolSpacySim object at 0x7f73a2b00c20>
+
+    def test_low_fact_sim_flags_sentence(self) -> None:
+        """A sentence with best fact sim below the floor is flagged low_fact_similarity."""
+        fact = make_fact(details="Built RAG pipeline with BM25 and vector search")
+        text = "The weather is nice today."
+        # Return a near-zero but non-zero sim so the floor check triggers
+        mock_nlp = self._make_spacy_nlp(0.01)
+    
+        with (
+            patch("services.console_grounding.get_domain_facts_from_avatar_state", return_value=[]),
+            patch("services.console_grounding._score_sentence_bm25", return_value=10.0),
+            patch(self._PATCH_NLP, return_value=mock_nlp),
+            patch.dict("os.environ", {"TRUTH_GATE_FACT_SIM_FLOOR": "0.50"}),
+        ):
+            _, meta = truth_gate_result(
+                text=text,
+                article_text="",
+                facts=[fact],
+                interactive=False,
+            )
+        assert meta.removed_count >= 1
+>       assert "low_fact_similarity" in meta.reason_codes
+E       AssertionError: assert 'low_fact_similarity' in ['weak_evidence_bm25']
+E        +  where ['weak_evidence_bm25'] = TruthGateMeta(removed_count=1, total_sentences=1, reason_codes=['weak_evidence_bm25'], removed_sentences=['The weather...not computed]. Uncertainty penalty 0.150 (sparse). Final truth gradient: 0.806.', truth_derivative=0.0, pln_mode=True)).reason_codes
+
+tests/test_truth_gate_dot.py:833: AssertionError
+------------------------------ Captured log call -------------------------------
+WARNING  services.avatar_intelligence._loaders:_loaders.py:553 Avatar state load: persona_graph not found at data/avatar/persona_graph.json
+WARNING  services.avatar_intelligence._loaders:_loaders.py:553 Avatar state load: narrative_memory not found at data/avatar/narrative_memory.json
+WARNING  services.avatar_intelligence._loaders:_loaders.py:553 Avatar state load: persona_graph not found at data/avatar/persona_graph.json
+WARNING  services.avatar_intelligence._loaders:_loaders.py:553 Avatar state load: narrative_memory not found at data/avatar/narrative_memory.json
+WARNING  services.avatar_intelligence._loaders:_loaders.py:553 Avatar state load: persona_graph not found at data/avatar/persona_graph.json
+WARNING  services.avatar_intelligence._loaders:_loaders.py:553 Avatar state load: narrative_memory not found at data/avatar/narrative_memory.json
+_ TestPartEFactPoolSpacySim.test_model2vec_semantic_similarity_can_rescue_low_spacy_fact_similarity _
+
+self = <test_truth_gate_dot.TestPartEFactPoolSpacySim object at 0x7f73a2b00a40>
+
+    def test_model2vec_semantic_similarity_can_rescue_low_spacy_fact_similarity(self) -> None:
+        """A strong Model2Vec match prevents a false low-spaCy rejection."""
+        fact = make_fact(details="Built RAG pipeline with BM25 and vector search")
+        text = "The weather is nice today."
+        mock_nlp = self._make_spacy_nlp(0.01)
+    
+        with (
+            patch("services.console_grounding.get_domain_facts_from_avatar_state", return_value=[]),
+            patch("services.console_grounding._score_sentence_bm25", return_value=10.0),
+            patch(self._PATCH_NLP, return_value=mock_nlp),
+            patch(
+                "services.console_grounding._truth_gate._get_model2vec_service",
+                return_value=MagicMock(
+                    spec=["semantic_similarity", "batch_semantic_similarity"],
+                    batch_semantic_similarity=MagicMock(return_value=[0.85]),
+                ),
+            ),
+            patch.dict("os.environ", {"TRUTH_GATE_FACT_SIM_FLOOR": "0.50"}),
+        ):
+            filtered, meta = truth_gate_result(
+                text=text,
+                article_text="",
+                facts=[fact],
+                interactive=False,
+            )
+    
+>       assert filtered == text
+E       AssertionError: assert '' == 'The weather is nice today.'
+E         
+E         - The weather is nice today.
+
+tests/test_truth_gate_dot.py:861: AssertionError
+------------------------------ Captured log call -------------------------------
+WARNING  services.avatar_intelligence._loaders:_loaders.py:553 Avatar state load: persona_graph not found at data/avatar/persona_graph.json
+WARNING  services.avatar_intelligence._loaders:_loaders.py:553 Avatar state load: narrative_memory not found at data/avatar/narrative_memory.json
+WARNING  services.avatar_intelligence._loaders:_loaders.py:553 Avatar state load: persona_graph not found at data/avatar/persona_graph.json
+WARNING  services.avatar_intelligence._loaders:_loaders.py:553 Avatar state load: narrative_memory not found at data/avatar/narrative_memory.json
+WARNING  services.avatar_intelligence._loaders:_loaders.py:553 Avatar state load: persona_graph not found at data/avatar/persona_graph.json
+WARNING  services.avatar_intelligence._loaders:_loaders.py:553 Avatar state load: narrative_memory not found at data/avatar/narrative_memory.json
+______ TestPartEFactPoolSpacySim.test_high_fact_sim_sentence_not_removed _______
+
+self = <test_truth_gate_dot.TestPartEFactPoolSpacySim object at 0x7f73a2b00f20>
+
+    def test_high_fact_sim_sentence_not_removed(self) -> None:
+        """A sentence with high fact sim passes Part E and is kept."""
+        fact = make_fact(details="Built RAG pipeline with BM25")
+        text = "We built a RAG pipeline using BM25."
+        mock_nlp = self._make_spacy_nlp(0.88)
+    
+        with (
+            patch("services.console_grounding.get_domain_facts_from_avatar_state", return_value=[]),
+            patch("services.console_grounding._score_sentence_bm25", return_value=10.0),
+            patch(self._PATCH_NLP, return_value=mock_nlp),
+        ):
+            filtered, meta = truth_gate_result(
+                text=text,
+                article_text="",
+                facts=[fact],
+                interactive=False,
+            )
+>       assert meta.removed_count == 0
+E       AssertionError: assert 1 == 0
+E        +  where 1 = TruthGateMeta(removed_count=1, total_sentences=1, reason_codes=['weak_evidence_bm25'], removed_sentences=['We built a ...not computed]. Uncertainty penalty 0.150 (sparse). Final truth gradient: 0.806.', truth_derivative=0.0, pln_mode=True)).removed_count
+
+tests/test_truth_gate_dot.py:901: AssertionError
+------------------------------ Captured log call -------------------------------
+WARNING  services.avatar_intelligence._loaders:_loaders.py:553 Avatar state load: persona_graph not found at data/avatar/persona_graph.json
+WARNING  services.avatar_intelligence._loaders:_loaders.py:553 Avatar state load: narrative_memory not found at data/avatar/narrative_memory.json
+WARNING  services.avatar_intelligence._loaders:_loaders.py:553 Avatar state load: persona_graph not found at data/avatar/persona_graph.json
+WARNING  services.avatar_intelligence._loaders:_loaders.py:553 Avatar state load: narrative_memory not found at data/avatar/narrative_memory.json
+WARNING  services.avatar_intelligence._loaders:_loaders.py:553 Avatar state load: persona_graph not found at data/avatar/persona_graph.json
+WARNING  services.avatar_intelligence._loaders:_loaders.py:553 Avatar state load: narrative_memory not found at data/avatar/narrative_memory.json
+=============================== warnings summary ===============================
+../../opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/anyio/pytest_plugin.py:14
+  /opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/anyio/pytest_plugin.py:14: PytestRemovedIn10Warning: _pytest.python.CallSpec2 has been renamed to CallSpec.
+  The CallSpec2 alias will be removed in pytest 10.
+  Update imports to use CallSpec instead.
+  See https://docs.pytest.org/en/stable/deprecations.html#callspec2-renamed
+    from _pytest.python import CallSpec2
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_truth_gate_dot.py::TestPerSentenceDoTScoring::test_well_supported_sentence_not_flagged_by_dot
+FAILED tests/test_truth_gate_dot.py::TestPerSentenceDoTScoring::test_project_like_org_phrase_not_flagged_g7_ria
+FAILED tests/test_truth_gate_dot.py::TestTruthGateMetaBackwardCompatibility::test_clean_text_passes_through
+FAILED tests/test_truth_gate_dot.py::TestPartEFactPoolSpacySim::test_fact_sim_scores_populated_when_facts_present
+FAILED tests/test_truth_gate_dot.py::TestPartEFactPoolSpacySim::test_low_fact_sim_flags_sentence
+FAILED tests/test_truth_gate_dot.py::TestPartEFactPoolSpacySim::test_model2vec_semantic_similarity_can_rescue_low_spacy_fact_similarity
+FAILED tests/test_truth_gate_dot.py::TestPartEFactPoolSpacySim::test_high_fact_sim_sentence_not_removed
+7 failed, 50 passed, 1 warning in 3.44s

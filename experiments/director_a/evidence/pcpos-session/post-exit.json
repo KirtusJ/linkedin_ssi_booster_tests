@@ -1,0 +1,26 @@
+{
+  "observed_at_utc": "2026-12-09T00:47:37.150708+00:00",
+  "supervisor": "Director A /root",
+  "post_exit_native_checks": [
+    {
+      "operation": "verify",
+      "returncode": 0,
+      "stdout_sha256": "64b29e80957a98989a22375502966bd69cb45fce6ce89903048d7c5d2836e448",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "operation": "status",
+      "returncode": 0,
+      "stdout_sha256": "eb8a5153272838106d4544d7ed5b2ea38d9d4d461d8d20d1ac5138df24c5634a",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "mcp_process_reaped": true,
+  "all_final_requests_accepted": true,
+  "artifact_manifest_sha256": "9ff48da5df3847b12bc90b8d56f40e1f2ed31f9339d0333a8a2458ae08353d9f",
+  "artifact_files_checked": 82,
+  "artifact_mismatches": 0,
+  "register_events": 10,
+  "register_sha256": "aae8022298d4d6a786ee4beee0689005fa10bcc39dd11b403ea184aab1ec8510",
+  "limits": "Chaining and source byte binding; configured actors are not authenticated; semantic findings remain scoped to executed experiments."
+}

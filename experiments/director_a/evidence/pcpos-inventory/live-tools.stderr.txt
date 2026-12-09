@@ -1,0 +1,1 @@
+pcpos mcp: serving registers under /workspace/scratch/3cf51ba7c65b/director-a-pcpos-ssi-inventory/mcp-readonly-probe as participant director_a_inventory_probe (person directing the work: user)

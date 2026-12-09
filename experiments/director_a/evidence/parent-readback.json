@@ -1,0 +1,20 @@
+{
+  "observed_at_utc": "2026-12-09T00:43:11.732015+00:00",
+  "supervisor": "Director A /root",
+  "checks": {
+    "pcpos_inventory_files": 17,
+    "hybrid_files": 19,
+    "localmcplib_files": 6,
+    "digest_mismatches": 0
+  },
+  "same_existing_truth_gate_failures_on_explicit_original_and_repaired": [
+    "FAILED tests/test_truth_gate_dot.py::TestPerSentenceDoTScoring::test_well_supported_sentence_not_flagged_by_dot",
+    "FAILED tests/test_truth_gate_dot.py::TestPerSentenceDoTScoring::test_project_like_org_phrase_not_flagged_g7_ria",
+    "FAILED tests/test_truth_gate_dot.py::TestTruthGateMetaBackwardCompatibility::test_clean_text_passes_through",
+    "FAILED tests/test_truth_gate_dot.py::TestPartEFactPoolSpacySim::test_fact_sim_scores_populated_when_facts_present",
+    "FAILED tests/test_truth_gate_dot.py::TestPartEFactPoolSpacySim::test_low_fact_sim_flags_sentence",
+    "FAILED tests/test_truth_gate_dot.py::TestPartEFactPoolSpacySim::test_model2vec_semantic_similarity_can_rescue_low_spacy_fact_similarity",
+    "FAILED tests/test_truth_gate_dot.py::TestPartEFactPoolSpacySim::test_high_fact_sim_sentence_not_removed"
+  ],
+  "scope": "Post-completion file readback and digest comparison; not identity authentication or independent semantic replication of every worker result."
+}

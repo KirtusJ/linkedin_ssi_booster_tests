@@ -35,6 +35,10 @@ The truth gate evaluates sentences independently and removes only those that con
 
 Project-technology checks combine retrieved evidence with all available persona project details, merging entries for the same project. Other truth-gate checks still use their existing evidence and thresholds.
 
+Standalone URLs remain references. For a sentence mixing a URL with prose, the gate excludes the URL span from assessment and applies the normal checks to the prose; retained output and removal metadata preserve the original sentence. Social calls to action such as "send me a DM" bypass soft relevance checks, but their surrounding prose still receives numeric, year, dollar, organization, and project-technology checks. DM entity exceptions apply to the social entity rather than exempting every organization in the sentence.
+
+Hybrid retrieval normalizes BM25 scores without reversing their order. For a score vector `s`, it subtracts `min(0, min(s))` and divides by the resulting maximum. A zero range produces zeros. This preserves the existing scaling for nonnegative vectors and bounds negative or mixed-sign vectors to `[0, 1]`. These values are ranking contributions, not calibrated probabilities of truth. The [offline experiment record](../experiments/director_a/README.md) contains real-library examples and controls.
+
 The BM25 threshold can be tuned via `TRUTH_GATE_BM25_THRESHOLD` in `.env` (0.5 = permissive, 1.0 = balanced, 2.0 = strict, 5.0 = very strict). The gate does not rewrite text, and it is intentionally conservative rather than acting as a full external fact-checker. The documentation also notes support for an `--interactive` mode that pauses on flagged sentences for manual approval.
 
 ### Deterministic Grounding & Truth Gate Flow
