@@ -1,0 +1,21 @@
+{"case": "01 exact registration replay", "expected": ["replay", 1], "met": true, "observed": ["replay", 1]}
+{"case": "02 conflicting generation reuse", "expected": ["conflict", "linkedin"], "met": true, "observed": ["conflict", "linkedin"]}
+{"case": "03 first binding", "expected": "bound", "met": true, "observed": "bound"}
+{"case": "04 identical binding replay", "expected": "replay", "met": true, "observed": "replay"}
+{"case": "05 different ID cannot overwrite", "expected": ["conflict", "L"], "met": true, "observed": ["conflict", "L"]}
+{"case": "06 blank ID cannot erase", "expected": ["invalid", "L"], "met": true, "observed": ["invalid", "L"]}
+{"case": "07 unknown generation", "expected": "invalid", "met": true, "observed": "invalid"}
+{"case": "08 wrong channel refused", "expected": "conflict", "met": true, "observed": "conflict"}
+{"case": "09 second owner refused", "expected": "conflict", "met": true, "observed": "conflict"}
+{"case": "10 non-SENT remains unknown", "expected": ["unknown", "unknown"], "met": true, "observed": ["unknown", "unknown"]}
+{"case": "11 observation settles only bound generation", "expected": ["observed", "published_exact", "unknown", "unknown"], "met": true, "observed": ["observed", "published_exact", "unknown", "unknown"]}
+{"case": "12 duplicate delivery idempotent", "expected": ["replay", 1], "met": true, "observed": ["replay", 1]}
+{"case": "13 early observation remains unlinked", "expected": "unknown", "met": true, "observed": "unknown"}
+{"case": "14 late exact binding recovers", "expected": "published_exact", "met": true, "observed": "published_exact"}
+{"case": "15 other channel cannot settle", "expected": "unknown", "met": true, "observed": "unknown"}
+{"case": "16 unavailable history leaves pending", "expected": "unknown", "met": true, "observed": "unknown"}
+{"case": "17 missing payload is explicit", "expected": "published_payload_unknown", "met": true, "observed": "published_payload_unknown"}
+{"case": "18 edited payload is not exact", "expected": "published_payload_mismatch", "met": true, "observed": "published_payload_mismatch"}
+{"case": "19 incompatible payload observations remain visible", "expected": ["payload_conflict", 2], "met": true, "observed": ["payload_conflict", 2]}
+{"case": "20 missing later payload cannot erase known payload", "expected": "published_exact", "met": true, "observed": "published_exact"}
+{"met": 20, "scope": "in-memory development prototype", "total": 20}
