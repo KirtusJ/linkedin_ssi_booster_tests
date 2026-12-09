@@ -1,0 +1,41 @@
+{"case": "01 run replay", "expected": "replay", "limitation": false, "met": true, "observed": "replay"}
+{"case": "02 mismatching loader identity", "expected": "invalid", "limitation": false, "met": true, "observed": "invalid"}
+{"case": "03 stream reuse", "expected": "conflict", "limitation": false, "met": true, "observed": "conflict"}
+{"case": "04 attempt replay", "expected": "replay", "limitation": false, "met": true, "observed": "replay"}
+{"case": "05 attempt reused with changed payload", "expected": "conflict", "limitation": false, "met": true, "observed": "conflict"}
+{"case": "06 no registered run", "expected": "invalid", "limitation": false, "met": true, "observed": "invalid"}
+{"case": "07 no observation", "expected": "unknown", "limitation": false, "met": true, "observed": "unknown"}
+{"case": "08 unregistered attempt", "expected": "unattributable", "limitation": false, "met": true, "observed": "unattributable"}
+{"case": "09 wrong capture stream", "expected": "unattributable", "limitation": false, "met": true, "observed": "unattributable"}
+{"case": "10 wrong run", "expected": "unattributable", "limitation": false, "met": true, "observed": "unattributable"}
+{"case": "11 truncated frame", "expected": "invalid", "limitation": false, "met": true, "observed": "invalid"}
+{"case": "12 duplicate JSON key", "expected": "invalid", "limitation": false, "met": true, "observed": "invalid"}
+{"case": "13 version confusion", "expected": "invalid", "limitation": false, "met": true, "observed": "invalid"}
+{"case": "14 declared length mismatch", "expected": "invalid", "limitation": false, "met": true, "observed": "invalid"}
+{"case": "15 body digest mismatch", "expected": "invalid", "limitation": false, "met": true, "observed": "invalid"}
+{"case": "16 concatenated records", "expected": "invalid", "limitation": false, "met": true, "observed": "invalid"}
+{"case": "17 unknown status", "expected": "invalid", "limitation": false, "met": true, "observed": "invalid"}
+{"case": "18 prepared alone", "expected": ["recorded", "unknown"], "limitation": false, "met": true, "observed": ["recorded", "unknown"]}
+{"case": "19 prepared replay", "expected": "replay", "limitation": false, "met": true, "observed": "replay"}
+{"case": "20 matching readback report", "expected": ["recorded", "reported_readback_exact"], "limitation": false, "met": true, "observed": ["recorded", "reported_readback_exact"]}
+{"case": "21 duplicate completion", "expected": "replay", "limitation": false, "met": true, "observed": "replay"}
+{"case": "22 restart preserves receipt and deduplication", "expected": ["reported_readback_exact", "replay"], "limitation": false, "met": true, "observed": ["reported_readback_exact", "replay"]}
+{"case": "23 new attempt does not inherit old report", "expected": ["issued", "replay", "unknown"], "limitation": false, "met": true, "observed": ["issued", "replay", "unknown"]}
+{"case": "24 late contradictory failure invalidates positive", "expected": ["recorded", "conflict"], "limitation": false, "met": true, "observed": ["recorded", "conflict"]}
+{"case": "25 completion alone", "expected": "unknown", "limitation": false, "met": true, "observed": "unknown"}
+{"case": "26 delayed matching prepared report", "expected": "reported_readback_exact", "limitation": false, "met": true, "observed": "reported_readback_exact"}
+{"case": "27 self-consistent substituted payload", "expected": "payload_mismatch", "limitation": false, "met": true, "observed": "payload_mismatch"}
+{"case": "28 mismatching readback digest", "expected": "payload_mismatch", "limitation": false, "met": true, "observed": "payload_mismatch"}
+{"case": "29.1 conflicting readback arrival order", "expected": "conflict", "limitation": false, "met": true, "observed": "conflict"}
+{"case": "29.2 conflicting readback arrival order", "expected": "conflict", "limitation": false, "met": true, "observed": "conflict"}
+{"case": "29.3 conflicting readback arrival order", "expected": "conflict", "limitation": false, "met": true, "observed": "conflict"}
+{"case": "29.4 conflicting readback arrival order", "expected": "conflict", "limitation": false, "met": true, "observed": "conflict"}
+{"case": "29.5 conflicting readback arrival order", "expected": "conflict", "limitation": false, "met": true, "observed": "conflict"}
+{"case": "29.6 conflicting readback arrival order", "expected": "conflict", "limitation": false, "met": true, "observed": "conflict"}
+{"case": "30 attributable refusal report", "expected": "reported_refused", "limitation": false, "met": true, "observed": "reported_refused"}
+{"case": "31 native size boundary", "expected": ["recorded", "recorded", "reported_readback_exact"], "limitation": false, "met": true, "observed": ["recorded", "recorded", "reported_readback_exact"]}
+{"case": "32 oversized payload", "expected": "invalid", "limitation": false, "met": true, "observed": "invalid"}
+{"case": "33 failed transaction does not settle", "expected": [true, "unknown"], "limitation": false, "met": true, "observed": [true, "unknown"]}
+{"case": "L1 invented readback from assigned producer", "expected": "unknown", "limitation": true, "met": false, "observed": "reported_readback_exact"}
+{"case": "L2 relabelled replay at compromised capture boundary", "expected": "unknown", "limitation": true, "met": false, "observed": "reported_readback_exact"}
+{"controls_met": 38, "controls_total": 38, "limitations_demonstrated": 2, "limitations_total": 2}
