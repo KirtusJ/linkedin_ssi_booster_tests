@@ -131,7 +131,7 @@ async def run_case(case, sources):
             if scenario == "null":
                 return "null"
             if scenario == "stale_same_pattern":
-                # Stipulate a prior reply, byte-equivalent to a fresh positive ack.
+                # Stipulate a prior positive reply carrying the same pattern metadata.
                 return json.dumps({"status":"ok", "transport":"mcp-stdio", "metadata":json.loads(ws[-1])["metadata"]})
             raise RuntimeError(f"unknown scenario {scenario}")
     modules["websockets"].connect = lambda *a, **kw: Socket()
