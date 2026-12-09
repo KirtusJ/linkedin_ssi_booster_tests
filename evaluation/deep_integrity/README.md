@@ -6,7 +6,7 @@ Baseline [84912b5ec1b9b2542ad038e3866813d26685a1d2](https://github.com/KirtusJ/l
 
 ## Reproduction and evidence
 
-Python 3.13.5, SQLAlchemy 2.0.50, SQLite 3.46.1. Git checkout failed locally (DNS, exit 128). Extracted nine normalized source blocks from eight original files (see SOURCE-MAP.json); trailing whitespace removed, slices joined with blank line, terminal LF. Eight normalized SHA-256 values verified against connector-retrieved text before execution; the DB model excerpt initially checked by length/FNV, then all nine exact Git blob IDs matched when deposited from pinned connector sources. The runner binds its source snapshots by SHA-256. Original code copyright Shawn Jackson Dyck, 2026; repository MIT license applies to excerpts and intentional contributions. No restricted ACR content included.
+Python 3.13.5, SQLAlchemy 2.0.50, SQLite 3.46.1. Git checkout failed locally (DNS, exit 128). Extracted nine normalized source blocks from nine original files (see SOURCE-MAP.json); trailing whitespace removed, slices joined with blank line, terminal LF. Eight normalized SHA-256 values verified against connector-retrieved text before execution; the DB model excerpt initially checked by length/FNV, then all nine exact Git blob IDs matched when deposited from pinned connector sources. The runner binds its source snapshots by SHA-256. Original code copyright Shawn Jackson Dyck, 2026; repository MIT license applies to excerpts and intentional contributions. No restricted ACR content included.
 
     python probe.py > fresh-results.json
     python db_candidate.py > fresh-db-candidate-results.json
