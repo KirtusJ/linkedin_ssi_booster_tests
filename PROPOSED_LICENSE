@@ -1,0 +1,81 @@
+# Scarlett Research & SSI Booster
+## Licence and Contribution Agreement
+
+**Proposed agreement | Version 1.0 | December 8, 2026**
+
+### 1. Parties
+
+This agreement is between:
+
+- **Kirtus Justus**, publishing as Scarlett Research, hereafter referred to as the Licensor.
+- **Shawn Jackson Dyck**, developer of SSI Booster, hereafter referred to as the Recipient.
+
+The parties intend to facilitate collaborative research, software development and empirical evaluation while retaining their respective intellectual property and operational independence.
+
+### 2. Licence grant
+
+The Licensor grants the Recipient a worldwide, nonexclusive, royalty-free licence to access, reproduce, inspect, modify and apply the covered materials for personal and commercial purposes.
+
+The covered materials initially comprise:
+
+- Adversarial Claim Review (ACR) Core 1.0 and its associated specifications, contracts and documentation.
+- Scarlett Core and all six specialist modules, including their associated materials within the agreed Scarlett distribution.
+- Additional Scarlett, PCP or PCP OS materials expressly identified and supplied under this agreement.
+
+The grant applies only to materials that the Licensor owns or is authorized to license. Third-party materials retain their respective licensing conditions.
+
+The Recipient may use these materials in commercial research, development, consulting and product operations without paying licensing fees to the Licensor.
+
+### 3. Financial terms
+
+| Item | Terms |
+|---|---|
+| Personal-use licence | Free |
+| Commercial-use licence | Free |
+| Royalties | None |
+| Revenue sharing | None |
+| Equity requirements | None |
+| Exclusivity | None |
+| Mandatory purchases | None |
+
+No licensing fee shall become payable as a consequence of commercial success, termination of the experimental collaboration, or unfavorable or inconclusive research findings.
+
+External computing, hosting, API and other operational expenses remain separate and shall be undertaken only by mutual agreement where shared expenditure is involved.
+
+### 4. Distribution and intellectual property
+
+Each party retains ownership of their respective pre-existing intellectual property.
+
+The Recipient may commercially use the covered materials, produce independent implementations and publish original findings arising from their application.
+
+Public redistribution or sublicensing of separately restricted Scarlett materials requires express permission unless already authorized under an existing licence.
+
+Nothing in this agreement restricts rights already granted under the MIT licence, independent ACR reference permission, or other applicable licences.
+
+This agreement does not alter Scarlett's general public licensing arrangements.
+
+### 5. Open-source contributions
+
+New code, tests, documentation and independently authored improvements intentionally contributed to SSI Booster shall be made available under its existing MIT licence, subject to the contributor having authority to grant those rights.
+
+Contributors shall preserve applicable copyright notices, acknowledge third-party dependencies and appropriately identify their contributions.
+
+Neither party is required to accept, merge, maintain or incorporate contributions into their respective projects.
+
+No transfer of ownership over unrelated intellectual property is implied.
+
+### 6. Experimental independence
+
+The initial collaboration shall focus on a bounded comparative evaluation of SSI Booster against an agreed, pinned baseline.
+
+Both parties remain free to conduct independent development and research. Neither party shall be obligated to adopt ACR, integrate Scarlett infrastructure or enter into a broader commercial partnership.
+
+The experimental methodology, acceptance criteria and resource commitments shall be agreed separately before comparative testing.
+
+### 7. Research findings and publication
+
+Both parties may report positive, negative and inconclusive experimental findings, provided that such reporting accurately represents the evidence, methodology, limitations and respective contributions.
+
+Neither party shall be obligated to produce favorable findings or endorse the other's products.
+
+Confidential information, credentials,
