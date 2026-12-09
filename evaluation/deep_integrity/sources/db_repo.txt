@@ -1,0 +1,37 @@
+class ExtractedFactRepository:
+    """Repository for extracted_facts table."""
+
+    @staticmethod
+    def create(
+        session: Session,
+        fact_text: str,
+        source_url: Optional[str] = None,
+        source_title: Optional[str] = None,
+        entities: Optional[List[str]] = None,
+        themes: Optional[List[str]] = None,
+        primary_category: Optional[str] = None,
+        primary_ssi_component: Optional[str] = None,
+        sentiment: Optional[Dict[str, Any]] = None,
+        fact_id: Optional[str] = None,
+        extracted_at: Optional[datetime] = None,
+        extraction_method: Optional[str] = None,
+    ) -> ExtractedFact:
+        """Create a new extracted fact."""
+        from datetime import datetime, UTC
+        sentiment = sentiment or {}
+        fact = ExtractedFact(
+            id=fact_id or f"{source_url}{fact_text}",
+            statement=fact_text,
+            source_url=source_url or "",
+            source_title=source_title or "",
+            extracted_at=extracted_at or datetime.now(UTC),
+            entities=entities or [],
+            tags=themes or [],
+            confidence=sentiment.get("confidence", "medium"),
+            extraction_method=extraction_method or sentiment.get("extraction_method", "spacy_nlp"),
+            primary_category=primary_category or "",
+            primary_ssi_component=primary_ssi_component or "",
+        )
+        session.add(fact)
+        session.flush()
+        return fact

@@ -1,0 +1,145 @@
+{
+  "baseline": "84912b5ec1b9b2542ad038e3866813d26685a1d2",
+  "normalization": "split pinned UTF-8 source on LF; trim trailing whitespace from each line; select inclusive ranges; remove trailing blank lines of each section; join with two LF and append one LF",
+  "files": [
+    {
+      "name": "gpu.txt",
+      "path": "services/flux_capacitor/_pipeline.py",
+      "ranges": [
+        [
+          96,
+          200
+        ]
+      ],
+      "original_git_blob": "a0fbae681a70cd494d3923b86a05dec4188edaa9",
+      "excerpt_git_blob": "39759d5277b781c7591702bd43dfdb130bbe2e31"
+    },
+    {
+      "name": "gpu_model.txt",
+      "path": "services/flux_capacitor/_models.py",
+      "ranges": [
+        [
+          40,
+          45
+        ],
+        [
+          73,
+          84
+        ],
+        [
+          186,
+          194
+        ]
+      ],
+      "original_git_blob": "8b462fc08d1f36bb44b9b883e05f51d0b77eddad",
+      "excerpt_git_blob": "000528b30b053ef7d94f2ad023baa53853dbf0df"
+    },
+    {
+      "name": "db.txt",
+      "path": "services/database/writers.py",
+      "ranges": [
+        [
+          32,
+          42
+        ],
+        [
+          298,
+          344
+        ]
+      ],
+      "original_git_blob": "a37d28ff60295272d522fc9b4ac0b1200c5d3c3e",
+      "excerpt_git_blob": "9220c21c98e54d055b77ec2bfcc998002cef71e8"
+    },
+    {
+      "name": "db_repo.txt",
+      "path": "services/database/repositories.py",
+      "ranges": [
+        [
+          333,
+          369
+        ]
+      ],
+      "original_git_blob": "107d539346e5de3a94aec740803f4279954b79c2",
+      "excerpt_git_blob": "7062271870bf9c71fe740c3b126e69210a7d2759"
+    },
+    {
+      "name": "db_model.txt",
+      "path": "services/database/models.py",
+      "ranges": [
+        [
+          207,
+          223
+        ]
+      ],
+      "original_git_blob": "ecd579356fb6340432c84e89376c66d77361050f",
+      "excerpt_git_blob": "40f15c772f069d508e60ea65406f932dcb40f147"
+    },
+    {
+      "name": "suno.txt",
+      "path": "services/rei_toei/_suno_client.py",
+      "ranges": [
+        [
+          25,
+          29
+        ],
+        [
+          72,
+          150
+        ],
+        [
+          153,
+          249
+        ]
+      ],
+      "original_git_blob": "1a7f63b0e14aff2ea61fde11c4c946f7bf45ab1e",
+      "excerpt_git_blob": "9c4410603de8ae91ec019ed7763cbce4c3a2bb21"
+    },
+    {
+      "name": "suno_submit.txt",
+      "path": "services/rei_toei/_suno_submission.py",
+      "ranges": [
+        [
+          14,
+          100
+        ]
+      ],
+      "original_git_blob": "3606d6b779e3f4453da6ddeeef9f5734fca57cc4",
+      "excerpt_git_blob": "ad2944b97b9278a50d9339de785da6d177a61993"
+    },
+    {
+      "name": "suno_model.txt",
+      "path": "services/rei_toei/_models.py",
+      "ranges": [
+        [
+          75,
+          91
+        ]
+      ],
+      "original_git_blob": "995a209b90b864b3c1b98334be0e77dd9b16e928",
+      "excerpt_git_blob": "55594dd98ad675a3e8c5b73ef59a1381495c2c38"
+    },
+    {
+      "name": "storage.txt",
+      "path": "services/flux_capacitor/_storage.py",
+      "ranges": [
+        [
+          39,
+          86
+        ],
+        [
+          94,
+          140
+        ]
+      ],
+      "original_git_blob": "238c70ec78ea27096a2b0d77dec8b312762ce3f9",
+      "excerpt_git_blob": "61fef8c5af6a4e085416a0d437f5266b4164d201"
+    }
+  ],
+  "executed": {
+    "runner_git_blob": "8a7bab43b1013d21e21948fc4a9afdad570194e6",
+    "baseline_result_git_blob": "f4b3a48ce619e5d7eff50994ec0737cf722f5bf7",
+    "candidate_git_blob": "274ba043a0c0ba0b50f97ef0ce3e0bfb58413110",
+    "candidate_result_git_blob": "07acdc9262c21d9fba1fd70bfcd3126b57dc85a8"
+  },
+  "notes": "GPU excerpt contains class body; runner prepends class header. All code source excerpts are from MIT-licensed SSI Booster."
+}

@@ -1,0 +1,95 @@
+{
+  "observations": [
+    {
+      "case": "unique",
+      "durable_ids": [
+        "A",
+        "B"
+      ],
+      "error": null,
+      "reported_new": 2
+    },
+    {
+      "case": "duplicate first",
+      "durable_ids": [
+        "A",
+        "D"
+      ],
+      "error": null,
+      "reported_new": 1
+    },
+    {
+      "case": "duplicate middle",
+      "durable_ids": [
+        "A",
+        "B",
+        "D"
+      ],
+      "error": null,
+      "reported_new": 2
+    },
+    {
+      "case": "within batch",
+      "durable_ids": [
+        "A",
+        "B"
+      ],
+      "error": null,
+      "reported_new": 2
+    },
+    {
+      "case": "duplicate last",
+      "durable_ids": [
+        "A",
+        "B",
+        "D"
+      ],
+      "error": null,
+      "reported_new": 2
+    },
+    {
+      "case": "all duplicate",
+      "durable_ids": [
+        "D"
+      ],
+      "error": null,
+      "reported_new": 0
+    },
+    {
+      "case": "empty",
+      "durable_ids": [
+        "D"
+      ],
+      "error": null,
+      "reported_new": 0
+    },
+    {
+      "case": "nonduplicate integrity failure rolls back entire new batch",
+      "durable_ids": [
+        "D"
+      ],
+      "error": "IntegrityError",
+      "reported_new": null
+    },
+    {
+      "case": "metadata and ISO timestamp preserved",
+      "durable_ids": [
+        "metadata"
+      ],
+      "error": null,
+      "reported_new": 1
+    },
+    {
+      "case": "existing ID first-wins (conflicting content retained as open policy)",
+      "durable_ids": [
+        "metadata"
+      ],
+      "error": null,
+      "reported_new": 0
+    }
+  ],
+  "postgresql_compilation": "INSERT INTO extracted_facts (id, statement, source_url, extracted_at, entities, tags, confidence, extraction_method, created_at) VALUES (%(id)s, %(statement)s, %(source_url)s, %(extracted_at)s, %(entities)s::JSON, %(tags)s::JSON, %(confidence)s, %(extraction_method)s, now()) ON CONFLICT (id) DO NOTHING RETURNING extracted_facts.id",
+  "postgresql_execution": false,
+  "scope": "evaluation-only candidate; no production patch",
+  "sqlite_cases": 10
+}

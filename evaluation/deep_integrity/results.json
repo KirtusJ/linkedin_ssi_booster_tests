@@ -1,0 +1,418 @@
+{
+  "baseline": "84912b5ec1b9b2542ad038e3866813d26685a1d2",
+  "baseline_reproduced": 28,
+  "cases": 28,
+  "observations": [
+    {
+      "baseline_reproduced": true,
+      "case": "GPU-01 idle grant",
+      "criterion_met": true,
+      "observed": "allowed",
+      "proposed_criterion": "allowed"
+    },
+    {
+      "baseline_reproduced": true,
+      "case": "GPU-02 occupied FLUX blocks second",
+      "criterion_met": true,
+      "observed": "text_only",
+      "proposed_criterion": "text_only"
+    },
+    {
+      "baseline_reproduced": true,
+      "case": "GPU-03 wrong release preserves owner",
+      "criterion_met": true,
+      "observed": "text_only",
+      "proposed_criterion": "text_only"
+    },
+    {
+      "baseline_reproduced": true,
+      "case": "GPU-04 release enables next",
+      "criterion_met": true,
+      "observed": "allowed",
+      "proposed_criterion": "allowed"
+    },
+    {
+      "baseline_reproduced": true,
+      "case": "GPU-05 Ollama blocks FLUX",
+      "criterion_met": true,
+      "observed": "text_only",
+      "proposed_criterion": "text_only"
+    },
+    {
+      "baseline_reproduced": true,
+      "case": "GPU-06 matching done enables FLUX",
+      "criterion_met": true,
+      "observed": "allowed",
+      "proposed_criterion": "allowed"
+    },
+    {
+      "baseline_reproduced": true,
+      "case": "GPU-07 completion of A while B remains active",
+      "criterion_met": false,
+      "observed": "allowed",
+      "proposed_criterion": "text_only"
+    },
+    {
+      "baseline_reproduced": true,
+      "case": "GPU-08 unknown completion while B active",
+      "criterion_met": false,
+      "observed": "allowed",
+      "proposed_criterion": "text_only"
+    },
+    {
+      "baseline_reproduced": true,
+      "case": "GPU-09 first FLUX not released after Ollama lifecycle",
+      "criterion_met": false,
+      "observed": "allowed",
+      "proposed_criterion": "text_only"
+    },
+    {
+      "baseline_reproduced": true,
+      "case": "GPU-10 explicit policy bypass",
+      "criterion_met": true,
+      "observed": "allowed",
+      "proposed_criterion": "allowed"
+    },
+    {
+      "baseline_reproduced": true,
+      "case": "DB-01 unique batch",
+      "criterion_met": true,
+      "observed": {
+        "durable_ids": [
+          "A",
+          "B"
+        ],
+        "reported_new": 2
+      },
+      "proposed_criterion": {
+        "durable_ids": [
+          "A",
+          "B"
+        ],
+        "reported_new": 2
+      }
+    },
+    {
+      "baseline_reproduced": true,
+      "case": "DB-02 duplicate preexisting first",
+      "criterion_met": true,
+      "observed": {
+        "durable_ids": [
+          "A",
+          "D"
+        ],
+        "reported_new": 1
+      },
+      "proposed_criterion": {
+        "durable_ids": [
+          "A",
+          "D"
+        ],
+        "reported_new": 1
+      }
+    },
+    {
+      "baseline_reproduced": true,
+      "case": "DB-03 duplicate preexisting middle",
+      "criterion_met": false,
+      "observed": {
+        "durable_ids": [
+          "B",
+          "D"
+        ],
+        "reported_new": 2
+      },
+      "proposed_criterion": {
+        "durable_ids": [
+          "A",
+          "B",
+          "D"
+        ],
+        "reported_new": 2
+      }
+    },
+    {
+      "baseline_reproduced": true,
+      "case": "DB-04 duplicate within batch",
+      "criterion_met": false,
+      "observed": {
+        "durable_ids": [
+          "B"
+        ],
+        "reported_new": 2
+      },
+      "proposed_criterion": {
+        "durable_ids": [
+          "A",
+          "B"
+        ],
+        "reported_new": 2
+      }
+    },
+    {
+      "baseline_reproduced": true,
+      "case": "DB-05 duplicate preexisting last",
+      "criterion_met": false,
+      "observed": {
+        "durable_ids": [
+          "D"
+        ],
+        "reported_new": 2
+      },
+      "proposed_criterion": {
+        "durable_ids": [
+          "A",
+          "B",
+          "D"
+        ],
+        "reported_new": 2
+      }
+    },
+    {
+      "baseline_reproduced": true,
+      "case": "SUNO-01 matching success",
+      "criterion_met": true,
+      "observed": {
+        "audio": "https://example.invalid/a.mp3",
+        "calls": [
+          "GET"
+        ],
+        "id": "A",
+        "status": "complete"
+      },
+      "proposed_criterion": {
+        "audio": "https://example.invalid/a.mp3",
+        "calls": [
+          "GET"
+        ],
+        "id": "A",
+        "status": "complete"
+      }
+    },
+    {
+      "baseline_reproduced": true,
+      "case": "SUNO-02 wrong task relabeled",
+      "criterion_met": false,
+      "observed": {
+        "audio": "https://example.invalid/b.mp3",
+        "calls": [
+          "GET"
+        ],
+        "id": "A",
+        "status": "complete"
+      },
+      "proposed_criterion": {
+        "audio": null,
+        "calls": [
+          "GET"
+        ],
+        "id": "A",
+        "status": "unknown"
+      }
+    },
+    {
+      "baseline_reproduced": true,
+      "case": "SUNO-03 success with no tracks",
+      "criterion_met": false,
+      "observed": {
+        "audio": null,
+        "calls": [
+          "GET"
+        ],
+        "id": "A",
+        "status": "complete"
+      },
+      "proposed_criterion": {
+        "audio": null,
+        "calls": [
+          "GET"
+        ],
+        "id": "A",
+        "status": "unknown"
+      }
+    },
+    {
+      "baseline_reproduced": true,
+      "case": "SUNO-04 documented pending",
+      "criterion_met": true,
+      "observed": {
+        "audio": "https://example.invalid/a.mp3",
+        "calls": [
+          "GET"
+        ],
+        "id": "A",
+        "status": "pending"
+      },
+      "proposed_criterion": {
+        "audio": "https://example.invalid/a.mp3",
+        "calls": [
+          "GET"
+        ],
+        "id": "A",
+        "status": "pending"
+      }
+    },
+    {
+      "baseline_reproduced": true,
+      "case": "SUNO-05 documented failure",
+      "criterion_met": true,
+      "observed": {
+        "audio": null,
+        "calls": [
+          "GET"
+        ],
+        "id": "A",
+        "status": "error"
+      },
+      "proposed_criterion": {
+        "audio": null,
+        "calls": [
+          "GET"
+        ],
+        "id": "A",
+        "status": "error"
+      }
+    },
+    {
+      "baseline_reproduced": true,
+      "case": "SUNO-06 null ID accepted",
+      "criterion_met": false,
+      "observed": {
+        "calls": [
+          "POST"
+        ],
+        "id": null,
+        "status": "submitted"
+      },
+      "proposed_criterion": {
+        "calls": [
+          "POST"
+        ],
+        "id": null,
+        "status": "unknown"
+      }
+    },
+    {
+      "baseline_reproduced": true,
+      "case": "SUNO-07 complete before deadline",
+      "criterion_met": true,
+      "observed": {
+        "calls": [
+          "POST",
+          "GET"
+        ],
+        "status": "complete"
+      },
+      "proposed_criterion": {
+        "calls": [
+          "POST",
+          "GET"
+        ],
+        "status": "complete"
+      }
+    },
+    {
+      "baseline_reproduced": true,
+      "case": "SUNO-08 terminal observation at deadline",
+      "criterion_met": false,
+      "observed": {
+        "calls": [
+          "POST",
+          "GET",
+          "GET"
+        ],
+        "final_status_in_error": "complete",
+        "returned": "timeout"
+      },
+      "proposed_criterion": {
+        "calls": [
+          "POST",
+          "GET",
+          "GET"
+        ],
+        "returned": "complete"
+      }
+    },
+    {
+      "baseline_reproduced": true,
+      "case": "STORE-01 valid story and sidecar",
+      "criterion_met": true,
+      "observed": [
+        "saved",
+        "first",
+        true
+      ],
+      "proposed_criterion": [
+        "saved",
+        "first",
+        true
+      ]
+    },
+    {
+      "baseline_reproduced": true,
+      "case": "STORE-02 distinct request identity",
+      "criterion_met": true,
+      "observed": true,
+      "proposed_criterion": true
+    },
+    {
+      "baseline_reproduced": true,
+      "case": "STORE-03 same identity conflicting content",
+      "criterion_met": false,
+      "observed": {
+        "original_text": "changed",
+        "same_path": true,
+        "status": "saved"
+      },
+      "proposed_criterion": {
+        "original_text": "first",
+        "same_path": true,
+        "status": "conflict"
+      }
+    },
+    {
+      "baseline_reproduced": true,
+      "case": "STORE-04 sidecar error returns failure but leaves orphan",
+      "criterion_met": false,
+      "observed": {
+        "returned_path": false,
+        "status": "failed",
+        "story_exists": true
+      },
+      "proposed_criterion": {
+        "returned_path": false,
+        "status": "failed",
+        "story_exists": false
+      }
+    },
+    {
+      "baseline_reproduced": true,
+      "case": "STORE-05 blank story skipped",
+      "criterion_met": true,
+      "observed": [
+        null,
+        null,
+        "skipped"
+      ],
+      "proposed_criterion": [
+        null,
+        null,
+        "skipped"
+      ]
+    }
+  ],
+  "proposed_criteria_met": 16,
+  "python": "3.13.5",
+  "source_sha256": {
+    "db": "c85f676846852eda359bf43270635ce7e8f1c850bbdf2e91fe1a496bfea20dde",
+    "db_model": "07aa459ba06fd844807fe38a890b7c46785e169137dee47711d55903bb2e6d0b",
+    "db_repo": "309c62b4ed2f1445406826c986a9d1f1c67819a4c7103b0c0344d34bf899fffa",
+    "gpu": "07d96f60f04baac6208c1fc1a6f1abb0fd192849618382deda4fa2d8c3c0cfa8",
+    "gpu_model": "01fe2a55effddf0d4d5cd9de20a12ff4f8b0b1c95550d6e8d576330c65b5c61d",
+    "storage": "859a9d21b0fb7aef6ee73bae61f0db0619a774fb0c5dfdb24e022b158fcdef57",
+    "suno": "d0b0543c57a9519b7b47213fa63511ff076eb517a9508f1f0b618247834ac366",
+    "suno_model": "b60fe58e109a7c78dc8f86074788b09df3921dabd978d173b9090406f5d17dea",
+    "suno_submit": "3c914d85df1bfa96ff7862ac488f22a03fbdb71be305ca10cdff4a060b9ab799"
+  },
+  "sqlalchemy": "2.0.50"
+}

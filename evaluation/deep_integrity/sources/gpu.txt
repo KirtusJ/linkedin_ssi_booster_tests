@@ -1,0 +1,105 @@
+    def __init__(self, policy: GPUPolicy) -> None:
+        self._policy = policy
+        self._lock = Lock()
+        self._active_job: Optional[GPUJobSlot] = None
+        self._ollama_active: bool = False
+
+    # ------------------------------------------------------------------ #
+    # Ollama lifecycle hooks (called by orchestration code around LLM work)
+    # ------------------------------------------------------------------ #
+
+    def mark_ollama_start(self, job_id: Optional[str] = None) -> str:
+        """Signal that an Ollama GPU job has begun.  Returns the job_id."""
+        jid = job_id or str(uuid.uuid4())[:8]
+        with self._lock:
+            self._ollama_active = True
+            self._active_job = GPUJobSlot(
+                job_id=jid, job_type="ollama", priority=0
+            )
+        logger.debug("GPU orchestrator: Ollama job started (id=%s)", jid)
+        return jid
+
+    def mark_ollama_done(self, job_id: Optional[str] = None) -> None:
+        """Signal that an Ollama GPU job has completed."""
+        with self._lock:
+            self._ollama_active = False
+            if self._active_job and self._active_job.job_type == "ollama":
+                self._active_job.completed_at = datetime.now(UTC)
+                self._active_job = None
+        logger.debug("GPU orchestrator: Ollama job done (id=%s)", job_id)
+
+    # ------------------------------------------------------------------ #
+    # Gate check for FLUX
+    # ------------------------------------------------------------------ #
+
+    def request_flux_slot(
+        self,
+        request_id: str,
+        max_wait_seconds: int,
+    ) -> tuple[GPUGateOutcome, float]:
+        """Attempt to acquire a FLUX GPU slot.
+
+        Waits up to *max_wait_seconds* for Ollama work to drain.
+        Returns (outcome, wait_seconds_elapsed).
+        """
+        if not self._policy.ollama_first:
+            return GPUGateOutcome.ALLOWED, 0.0
+
+        poll_interval = 1.0  # seconds between checks
+        elapsed = 0.0
+
+        while elapsed < max_wait_seconds:
+            with self._lock:
+                if not self._ollama_active and self._active_job is None:
+                    # Slot available — acquire it
+                    self._active_job = GPUJobSlot(
+                        job_id=request_id, job_type="flux", priority=1
+                    )
+                    logger.info(
+                        "GPU gate ALLOWED FLUX request_id=%s (waited %.1fs)",
+                        request_id,
+                        elapsed,
+                    )
+                    return GPUGateOutcome.ALLOWED, elapsed
+
+            time.sleep(poll_interval)
+            elapsed += poll_interval
+            logger.debug(
+                "GPU gate: waiting for Ollama to drain (elapsed=%.1fs, max=%ds)",
+                elapsed,
+                max_wait_seconds,
+            )
+
+        # Timeout — return text-only outcome
+        logger.warning(
+            "GPU gate TIMEOUT for request_id=%s after %.1fs; falling back to TEXT_ONLY.",
+            request_id,
+            elapsed,
+        )
+        return GPUGateOutcome.TEXT_ONLY, elapsed
+
+    def release_flux_slot(self, request_id: str) -> None:
+        """Release a previously acquired FLUX GPU slot."""
+        with self._lock:
+            if self._active_job and self._active_job.job_id == request_id:
+                self._active_job.completed_at = datetime.now(UTC)
+                self._active_job = None
+                logger.debug(
+                    "GPU gate: FLUX slot released (request_id=%s)", request_id
+                )
+
+    @contextmanager
+    def flux_slot(
+        self, request_id: str, max_wait_seconds: int
+    ) -> Generator[tuple[GPUGateOutcome, float], None, None]:
+        """Context manager that acquires and releases a FLUX GPU slot."""
+        outcome, wait = self.request_flux_slot(request_id, max_wait_seconds)
+        try:
+            yield outcome, wait
+        finally:
+            if outcome == GPUGateOutcome.ALLOWED:
+                self.release_flux_slot(request_id)
+
+    @property
+    def ollama_active(self) -> bool:
+        return self._ollama_active

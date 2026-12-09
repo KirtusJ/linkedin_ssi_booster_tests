@@ -1,0 +1,17 @@
+class ExtractedFact(Base):
+    """Fact extracted by NLP pipeline from external article."""
+
+    __tablename__ = "extracted_facts"
+
+    id = Column(String(255), primary_key=True)  # SHA-256[:12] of source_url + statement
+    statement = Column(Text, nullable=False)
+    source_url = Column(Text, nullable=False)
+    source_title = Column(Text)
+    extracted_at = Column(TIMESTAMP, nullable=False)
+    entities = Column(JSONType, default=list)
+    tags = Column(JSONType, default=list)
+    confidence = Column(String(50), default="medium")
+    extraction_method = Column(String(100), default="spacy_nlp")
+    primary_category = Column(String(255))
+    primary_ssi_component = Column(String(255))
+    created_at = Column(TIMESTAMP, default=func.now())

@@ -1,0 +1,29 @@
+class GPUGateOutcome(str, Enum):
+    """Outcome returned by the GPU orchestrator gate."""
+
+    ALLOWED = "allowed"
+    DEFERRED = "deferred"
+    TEXT_ONLY = "text_only"
+
+@dataclass
+class GPUPolicy:
+    """Controls RTX 3060 single-GPU sequencing behavior."""
+
+    ollama_first: bool = True
+    flux_after_ollama: bool = True
+    max_concurrent_gpu_jobs: int = 1
+    queue_wait_timeout_seconds: int = 120
+    defer_to_text_only_after_timeout: bool = True
+    flux_render_width: int = 768
+    flux_render_height: int = 768
+    flux_steps: int = 4
+
+@dataclass
+class GPUJobSlot:
+    """Tracks a single in-flight GPU job inside the orchestrator."""
+
+    job_id: str
+    job_type: str  # "ollama" or "flux"
+    started_at: datetime = field(default_factory=lambda: datetime.now(UTC))
+    completed_at: Optional[datetime] = None
+    priority: int = 0  # lower = higher priority (0 = Ollama, 1 = FLUX)

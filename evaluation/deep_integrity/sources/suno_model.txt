@@ -1,0 +1,16 @@
+@dataclass
+class SunoTask:
+    """Suno generation task from API response"""
+    id: str
+    title: str
+    status: str  # submitted, complete, error
+    image_url: Optional[str] = None
+    lyric: Optional[str] = None
+    audio_url: Optional[str] = None
+    video_url: Optional[str] = None
+    created_at: str = ""
+    model_name: str = ""
+    gpt_description_prompt: Optional[str] = None
+    prompt: Optional[str] = None
+    type: str = "gen"
+    tags: str = ""
