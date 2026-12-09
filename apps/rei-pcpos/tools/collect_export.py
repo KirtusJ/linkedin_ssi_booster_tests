@@ -86,6 +86,8 @@ def scan(log: str) -> tuple[list[Export], list[Rejection]]:
             start, waiting, body = number, False, []
             continue
         if start is None:
+            if line.startswith(("REI_ACTION export_failed ", "REI_ACTION export_refused ")):
+                rejected.append(Rejection(number, number, "guest reported unsuccessful export action"))
             continue
         if waiting:
             try:
@@ -129,7 +131,7 @@ def main():
     print(f"Captured {len(record.text.encode('utf-8'))} bytes from historical lines "
           f"{record.begin_line}-{record.completion_line} into {args.output}")
     for item in rejected:
-        print(f"Rejected frame lines {item.begin_line}-{item.end_line}: {item.reason}")
+        print(f"Rejected frame/action lines {item.begin_line}-{item.end_line}: {item.reason}")
     print("Legacy capture: no authenticated attempt or execution proof.")
 
 
