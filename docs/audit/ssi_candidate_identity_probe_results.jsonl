@@ -1,0 +1,9 @@
+{"base": "84912b5ec1b9b2542ad038e3866813d26685a1d2", "verified_blobs": 7}
+{"case": "unique", "desired": [["a", "linkedin", "L", true], ["b", "x", "X", null]], "observed": [["a", "linkedin", "L", true], ["b", "x", "X", null]], "baseline_reproduced": true, "contract_met": true}
+{"case": "shared", "desired": [["a", "linkedin", "L", null], ["a", "x", "X", true]], "observed": [["a", "linkedin", "X", true], ["a", "x", null, true]], "baseline_reproduced": true, "contract_met": false}
+{"case": "replay", "desired": [["a", "linkedin", "L", true]], "observed": [["a", "linkedin", "L", true], ["a", "linkedin", null, true]], "baseline_reproduced": true, "contract_met": false}
+{"case": "unknown", "desired": [false, []], "observed": [false, []], "baseline_reproduced": true, "contract_met": true}
+{"case": "conflict", "desired": [true, false, "L"], "observed": [true, true, "X"], "baseline_reproduced": true, "contract_met": false}
+{"case": "empty", "desired": [false, "L"], "observed": [true, ""], "baseline_reproduced": true, "contract_met": false}
+{"case": "write_failure", "desired": [false, false, []], "observed": [true, false, []], "baseline_reproduced": true, "contract_met": false}
+{"baseline_reproduced": 7, "contract_met": 2, "total": 7, "network_attempts": 0}
