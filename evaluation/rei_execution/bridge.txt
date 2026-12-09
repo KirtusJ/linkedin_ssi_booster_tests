@@ -1,0 +1,42 @@
+def _json_response(payload: Dict[str, Any]) -> str:
+    return json.dumps(payload, ensure_ascii=True)
+
+async def _handle_message(raw_message: str) -> str:
+    started = time.time()
+
+    try:
+        payload = json.loads(raw_message)
+    except json.JSONDecodeError as exc:
+        return _json_response({"status": "error", "error": f"invalid_json: {exc}"})
+
+    msg_type = str(payload.get("type", "")).strip().lower()
+    if msg_type == "ping":
+        return _json_response({"status": "ok", "type": "pong"})
+
+    if msg_type != "eval":
+        return _json_response({"status": "error", "error": f"unsupported_type: {msg_type or 'missing'}"})
+
+    code = payload.get("code")
+    if not isinstance(code, str) or not code.strip():
+        return _json_response({"status": "error", "error": "missing_code"})
+
+    ok = await asyncio.to_thread(send_to_strudel_mcp, code)
+    elapsed_ms = int((time.time() - started) * 1000)
+
+    if not ok:
+        return _json_response(
+            {
+                "status": "error",
+                "error": "mcp_execution_failed",
+                "elapsed_ms": elapsed_ms,
+            }
+        )
+
+    return _json_response(
+        {
+            "status": "ok",
+            "transport": "mcp-stdio",
+            "elapsed_ms": elapsed_ms,
+            "metadata": payload.get("metadata", {}),
+        }
+    )
