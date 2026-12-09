@@ -1,0 +1,61 @@
+{
+  "schema": "director-a-independent-core-inspection/1",
+  "observed_utc": "2026-12-09T01:31:55.844137+00:00",
+  "repository": "KirtusJ/acr-protocol",
+  "commit": "532032da7f9b6182f3da14076672cb0a590ec90f",
+  "source": "GitHub connector UTF-8 file readback, checked against returned Git blob identities and the pinned descriptor",
+  "records": [
+    {
+      "path": "method/RELEASE/Core_Descriptor.json",
+      "url": "https://github.com/KirtusJ/acr-protocol/blob/532032da7f9b6182f3da14076672cb0a590ec90f/method/RELEASE/Core_Descriptor.json",
+      "git_blob_sha1": "6b32f24b17214958dab350b44f00d6167503387c",
+      "sha256": "9f5998dd75e921afe490687783787847916428f7ee7bcea410a88dad04646fb0",
+      "size": 545,
+      "descriptor_sha256_match": null
+    },
+    {
+      "path": "method/MODULES/01_Core/SOURCE/Specification.md",
+      "url": "https://github.com/KirtusJ/acr-protocol/blob/532032da7f9b6182f3da14076672cb0a590ec90f/method/MODULES/01_Core/SOURCE/Specification.md",
+      "git_blob_sha1": "e9eab2c9fb4a91a3a60fe5c50b6d390537124e24",
+      "sha256": "649211ff2d765e06b5d5eb31dc80af6f97aedea242f2dcb5b77b3fa270ef34d6",
+      "size": 138793,
+      "descriptor_sha256_match": true
+    },
+    {
+      "path": "method/SUPPLEMENTS/Core_Conditional/Record_Contracts.md",
+      "url": "https://github.com/KirtusJ/acr-protocol/blob/532032da7f9b6182f3da14076672cb0a590ec90f/method/SUPPLEMENTS/Core_Conditional/Record_Contracts.md",
+      "git_blob_sha1": "c8f367326796e0517b2b1eb3942ad5181dad1726",
+      "sha256": "7f487b1f0f1c94c702a80b08ec32d24adff9771faefea2440fc7baeff35294b9",
+      "size": 22759,
+      "descriptor_sha256_match": true
+    },
+    {
+      "path": "method/SUPPLEMENTS/Core_Conditional/Methods_Catalog.md",
+      "url": "https://github.com/KirtusJ/acr-protocol/blob/532032da7f9b6182f3da14076672cb0a590ec90f/method/SUPPLEMENTS/Core_Conditional/Methods_Catalog.md",
+      "git_blob_sha1": "b1726621838ba4522f53a093e4f4be41d2cad451",
+      "sha256": "b80d9b7ee61afa93d761ae51c8f07f5eddfad599ba787ed3baae2230954bf621",
+      "size": 13690,
+      "descriptor_sha256_match": true
+    },
+    {
+      "path": "method/SUPPLEMENTS/Core_Conditional/Command_Interface.md",
+      "url": "https://github.com/KirtusJ/acr-protocol/blob/532032da7f9b6182f3da14076672cb0a590ec90f/method/SUPPLEMENTS/Core_Conditional/Command_Interface.md",
+      "git_blob_sha1": "226027a8a78003380c556f34ca3ef0a9e975db90",
+      "sha256": "001871e7e3ffae3314b37c54cd4d923a83bf62331947e9731a60de0da2a0c68b",
+      "size": 12004,
+      "descriptor_sha256_match": true
+    },
+    {
+      "path": "LICENSE.md",
+      "url": "https://github.com/KirtusJ/acr-protocol/blob/532032da7f9b6182f3da14076672cb0a590ec90f/LICENSE.md",
+      "git_blob_sha1": "fddb97353fab1a48ef8c1379ac86aa35528278f6",
+      "sha256": "5db7085b8f1fe5270b22552b0c43c782288f426df765b402db8fd9a604f0084f",
+      "size": 1582,
+      "descriptor_sha256_match": null
+    }
+  ],
+  "descriptor_files_verified": 4,
+  "application_or_comparative_trial_executed": false,
+  "grant_created": false,
+  "scope": "Byte identity and existing-license inspection only; no treatment prompts, runtime adherence, legal identity, or method efficacy established."
+}
