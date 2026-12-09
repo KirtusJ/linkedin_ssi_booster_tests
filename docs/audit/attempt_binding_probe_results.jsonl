@@ -1,0 +1,33 @@
+{"case": "01 registration replay", "expected": "replay", "limitation": false, "met": true, "observed": "replay"}
+{"case": "02 conflicting attempt reuse", "expected": "conflict", "limitation": false, "met": true, "observed": "conflict"}
+{"case": "03 conflicting generation payload", "expected": "conflict", "limitation": false, "met": true, "observed": "conflict"}
+{"case": "04 distinct retry of same generation", "expected": "registered", "limitation": false, "met": true, "observed": "registered"}
+{"case": "05 valid binding", "expected": "bound", "limitation": false, "met": true, "observed": "bound"}
+{"case": "06 identical binding replay", "expected": "replay", "limitation": false, "met": true, "observed": "replay"}
+{"case": "07 binding to wrong generation", "expected": "unattributable", "limitation": false, "met": true, "observed": "unattributable"}
+{"case": "08 binding to wrong namespace", "expected": "unattributable", "limitation": false, "met": true, "observed": "unattributable"}
+{"case": "09 binding to wrong payload", "expected": "unattributable", "limitation": false, "met": true, "observed": "unattributable"}
+{"case": "10 unknown attempt", "expected": "unattributable", "limitation": false, "met": true, "observed": "unattributable"}
+{"case": "11 modified receipt rejected", "expected": "invalid", "limitation": false, "met": true, "observed": "invalid"}
+{"case": "12 observation cannot authorize binding", "expected": "invalid", "limitation": false, "met": true, "observed": "invalid"}
+{"case": "13 timeout or no observation", "expected": ["unknown", "unknown"], "limitation": false, "met": true, "observed": ["unknown", "unknown"]}
+{"case": "14 scheduled is not sent", "expected": ["unknown", "unknown"], "limitation": false, "met": true, "observed": ["unknown", "unknown"]}
+{"case": "15 namespace isolation", "expected": ["observed", "unknown"], "limitation": false, "met": true, "observed": ["observed", "unknown"]}
+{"case": "16 exact publication", "expected": ["observed", "published_exact", "unknown", "unknown"], "limitation": false, "met": true, "observed": ["observed", "published_exact", "unknown", "unknown"]}
+{"case": "17 publication replay", "expected": ["replay", 1], "limitation": false, "met": true, "observed": ["replay", 1]}
+{"case": "18 early observation unbound", "expected": "unknown", "limitation": false, "met": true, "observed": "unknown"}
+{"case": "19 late attributable receipt recovers", "expected": ["bound", "published_exact"], "limitation": false, "met": true, "observed": ["bound", "published_exact"]}
+{"case": "20 sent without payload", "expected": "published_payload_unknown", "limitation": false, "met": true, "observed": "published_payload_unknown"}
+{"case": "21 edited payload", "expected": "published_payload_mismatch", "limitation": false, "met": true, "observed": "published_payload_mismatch"}
+{"case": "22 conflicting observed payloads", "expected": "payload_conflict", "limitation": false, "met": true, "observed": "payload_conflict"}
+{"case": "23 missing later payload cannot erase", "expected": "published_exact", "limitation": false, "met": true, "observed": "published_exact"}
+{"case": "24 second object for same attempt", "expected": "binding_conflict", "limitation": false, "met": true, "observed": "binding_conflict"}
+{"case": "25.1 competing binding permutation", "expected": ["binding_conflict", "binding_conflict"], "limitation": false, "met": true, "observed": ["binding_conflict", "binding_conflict"]}
+{"case": "25.2 competing binding permutation", "expected": ["binding_conflict", "binding_conflict"], "limitation": false, "met": true, "observed": ["binding_conflict", "binding_conflict"]}
+{"case": "25.3 competing binding permutation", "expected": ["binding_conflict", "binding_conflict"], "limitation": false, "met": true, "observed": ["binding_conflict", "binding_conflict"]}
+{"case": "25.4 competing binding permutation", "expected": ["binding_conflict", "binding_conflict"], "limitation": false, "met": true, "observed": ["binding_conflict", "binding_conflict"]}
+{"case": "25.5 competing binding permutation", "expected": ["binding_conflict", "binding_conflict"], "limitation": false, "met": true, "observed": ["binding_conflict", "binding_conflict"]}
+{"case": "25.6 competing binding permutation", "expected": ["binding_conflict", "binding_conflict"], "limitation": false, "met": true, "observed": ["binding_conflict", "binding_conflict"]}
+{"case": "L1 authentic but false binding", "expected": "unknown", "limitation": true, "met": false, "observed": "published_exact"}
+{"case": "L2 remote object ID reused", "expected": "unknown", "limitation": true, "met": false, "observed": "published_exact"}
+{"controls_met": 30, "controls_total": 30, "limitations_demonstrated": 2, "limitations_total": 2}
